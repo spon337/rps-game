@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>가위바위보 한판승부 - 무료 온라인 대전</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #0f172a;
+      font-family: 'Malgun Gothic', -apple-system, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 40px;
+    }
+    .app-wrap {
+      width: 100%;
+      max-width: 460px;
+      background: #1e293b;
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .top-bar {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      padding: 18px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .top-bar h1 { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; }
+    .top-bar p { font-size: 13px; color: #ffedd5; margin-top: 4px; font-weight: 700; }
+
+    /* 도전장 배너 (초대 링크로 접속 시 표시) */
+    .challenge-banner {
+      display: none;
+      background: #fef08a;
+      color: #854d0e;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      border-bottom: 2px solid #eab308;
+    }
+
+    /* 입장 화면 */
+    .entry-box { padding: 36px 24px; text-align: center; }
+    .entry-emoji { font-size: 56px; margin-bottom: 14px; }
+    .entry-box h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .entry-box p { font-size: 14px; color: #94a3b8; margin-bottom: 22px; line-height: 1.5; }
+    .nick-input {
+      width: 100%;
+      padding: 15px 16px;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 12px;
+      border: 2px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .nick-input:focus { border-color: #facc15; }
+    .btn-start {
+      width: 100%;
+      padding: 16px;
+      background: #facc15;
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 900;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+    }
+
+    /* 게임 화면 */
+    .game-box { display: none; padding: 18px; }
+    .player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .btn-edit-nick {
+      background: #334155;
+      color: #cbd5e1;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .score-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .score-card .s-lbl { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .score-card .s-val { font-size: 18px; font-weight: 900; color: #facc15; margin-top: 3px; }
+
+    /* 대결 무대 */
+    .arena {
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .vs-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .hand-slot { width: 110px; }
+    .hand-circle {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 3px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      transition: transform 0.15s;
+    }
+    .hand-circle.shake { animation: handShake 0.35s ease; }
+    @keyframes handShake {
+      0%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-14px) rotate(-8deg); }
+      60% { transform: translateY(6px) rotate(8deg); }
+    }
+    .hand-name { font-size: 13px; font-weight: 800; color: #cbd5e1; }
+    .vs-badge { font-size: 20px; font-weight: 900; color: #ef4444; }
+
+    .result-banner {
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+    .res-win { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
+    .res-lose { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+    .res-draw { background: #713f12; color: #fde047; border: 1px solid #eab308; }
+
+    /* 가위 바위 보 버튼 */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .choice-btn {
+      background: linear-gradient(180deg, #334155, #1e293b);
+      border: 2px solid #64748b;
+      border-radius: 14px;
+      padding: 14px 6px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s, border-color 0.1s;
+    }
+    .choice-btn:active { transform: scale(0.94); border-color: #facc15; background: #334155; }
+    .choice-btn .c-emoji { font-size: 38px; display: block; margin-bottom: 6px; }
+    .choice-btn .c-txt { font-size: 15px; font-weight: 900; }
+
+    /* 친구 초청 버튼 */
+    .btn-invite {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    /* 순위표 */
+    .rank-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .rank-title { font-size: 15px; font-weight: 900; color: #facc15; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px;
+      border-bottom: 1px solid #1e293b;
+      font-size: 13px;
+    }
+    .rank-row:last-child { border-bottom: none; }
+    .rank-row.me { background: rgba(250, 204, 21, 0.12); border-radius: 6px; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <div class="top-bar">
+      <h1>✌️✊🖐️ 가위바위보 한판승부</h1>
+      <p>가입 없이 누구나 무료 · 무제한 연승 도전!</p>
+    </div>
+
+    <div id="challenge-banner" class="challenge-banner"></div>
+
+    <!-- 1. 닉네임 입장 화면 -->
+    <div id="entry-view" class="entry-box">
+      <div class="entry-emoji">🔥</div>
+      <h2>닉네임만 입력하고 바로 시작!</h2>
+      <p>판수 제한 없이 누구나 무제한 도전 가능!<br>연승을 쌓고 친구에게 도전장을 보내보세요.</p>
+      <input type="text" id="nick-input" class="nick-input" maxlength="12" placeholder="사용할 닉네임 입력 (최대 12자)" />
+      <button type="button" class="btn-start" onclick="enterGame()">지금 바로 한판 붙기 ▶</button>
+    </div>
+
+    <!-- 2. 메인 게임 화면 -->
+    <div id="game-view" class="game-box">
+      <div class="player-bar">
+        <span>도전자: <strong id="my-nick-display" style="color:#facc15;">-</strong></span>
+        <button type="button" class="btn-edit-nick" onclick="changeNickname()">닉네임 변경</button>
+      </div>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="s-lbl">현재 연승</div>
+          <div class="s-val" id="stat-streak">0연승</div>
+        </div>
+        <div class="score-card">
+          <div class="s-lbl">최고 연승</div>
+          <div class="s-val" id="stat-best">0연승</div>
+        </div>
+        <div class="score-card">
+          <div class="s-lbl">누적 점수</div>
+          <div class="s-val" id="stat-score">0점</div>
+        </div>
+      </div>
+
+      <div class="arena">
+        <div class="vs-row">
+          <div class="hand-slot">
+            <div class="hand-circle" id="my-hand">❓</div>
+            <div class="hand-name">나의 선택</div>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="hand-slot">
+            <div class="hand-circle" id="cpu-hand">🤖</div>
+            <div class="hand-name" id="rival-name">상대방</div>
+          </div>
+        </div>
+        <div id="result-banner" class="result-banner">아래 가위 · 바위 · 보 중 하나를 선택하세요!</div>
+      </div>
+
+      <div class="choice-grid">
+        <button type="button" class="choice-btn" onclick="playRound('scissors')">
+          <span class="c-emoji">✌️</span>
+          <span class="c-txt">가위</span>
+        </button>
+        <button type="button" class="choice-btn" onclick="playRound('rock')">
+          <span class="c-emoji">✊</span>
+          <span class="c-txt">바위</span>
+        </button>
+        <button type="button" class="choice-btn" onclick="playRound('paper')">
+          <span class="c-emoji">🖐️</span>
+          <span class="c-txt">보</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-invite" onclick="inviteFriend()">📢 친구에게 도전장(초대링크) 보내기</button>
+
+      <div class="rank-box">
+        <div class="rank-title">
+          <span>🏆 실시간 연승 · 점수 랭킹</span>
+          <span style="font-size:11px; color:#94a3b8;">무제한 도전</span>
+        </div>
+        <div id="rank-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    // ★ 본인 수파베이스 프로젝트 URL과 ANON KEY를 입력하세요 ★
+    const SUPABASE_URL = 'https://여기에_프로젝트ID.supabase.co';
+    const SUPABASE_ANON_KEY = '여기에_ANON_KEY_붙여넣기';
+
+    let sb = null;
+    try {
+      if (SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('여기에')) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {}
+
+    const HANDS = {
+      scissors: { emoji: '✌️', name: '가위' },
+      rock:     { emoji: '✊', name: '바위' },
+      paper:    { emoji: '🖐️', name: '보' }
+    };
+    const HAND_KEYS = ['scissors', 'rock', 'paper'];
+
+    let playerState = {
+      player_id: '',
+      nickname: '',
+      current_streak: 0,
+      best_streak: 0,
+      total_score: 0,
+      win_count: 0,
+      play_count: 0
+    };
+    let isBusy = false;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      // 초대 링크(?challenger=홍길동&streak=5) 접속 시 도전장 배너 표시
+      const params = new URLSearchParams(location.search);
+      const challenger = params.get('challenger');
+      const chStreak = params.get('streak');
+      if (challenger) {
+        const banner = document.getElementById('challenge-banner');
+        banner.style.display = 'block';
+        banner.innerText = chStreak && Number(chStreak) > 0
+          ? `🔥 [${challenger}]님이 ${chStreak}연승 기록으로 도전장을 보냈습니다! 기록을 깨보세요!`
+          : `🔥 [${challenger}]님이 가위바위보 한판승부에 초청했습니다!`;
+      }
+
+      // 고유 플레이어 ID 및 저장된 닉네임 복원
+      let savedId = localStorage.getItem('rps_player_id');
+      if (!savedId) {
+        savedId = 'p_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+        localStorage.setItem('rps_player_id', savedId);
+      }
+      playerState.player_id = savedId;
+
+      const savedLocal = localStorage.getItem('rps_player_state');
+      if (savedLocal) {
+        try {
+          const parsed = JSON.parse(savedLocal);
+          playerState = { ...playerState, ...parsed, current_streak: 0 };
+        } catch (e) {}
+      }
+
+      if (playerState.nickname) {
+        document.getElementById('nick-input').value = playerState.nickname;
+        showGameScreen();
+        await syncFromServer();
+      }
+      await loadLeaderboard();
+    });
+
+    async function enterGame() {
+      const nick = document.getElementById('nick-input').value.trim();
+      if (!nick) {
+        alert('사용할 닉네임을 입력해 주세요!');
+        document.getElementById('nick-input').focus();
+        return;
+      }
+      playerState.nickname = nick;
+      saveLocalState();
+      showGameScreen();
+      await saveToServer();
+      await loadLeaderboard();
+    }
+
+    function changeNickname() {
+      const nextNick = prompt('변경할 새 닉네임을 입력하세요 (최대 12자):', playerState.nickname);
+      if (!nextNick || !nextNick.trim()) return;
+      playerState.nickname = nextNick.trim().slice(0, 12);
+      document.getElementById('my-nick-display').innerText = playerState.nickname;
+      saveLocalState();
+      saveToServer().then(loadLeaderboard);
+    }
+
+    function showGameScreen() {
+      document.getElementById('entry-view').style.display = 'none';
+      document.getElementById('game-view').style.display = 'block';
+      document.getElementById('my-nick-display').innerText = playerState.nickname;
+      updateStatUI();
+    }
+
+    function updateStatUI() {
+      document.getElementById('stat-streak').innerText = playerState.current_streak + '연승';
+      document.getElementById('stat-best').innerText = playerState.best_streak + '연승';
+      document.getElementById('stat-score').innerText = playerState.total_score.toLocaleString() + '점';
+    }
+
+    function saveLocalState() {
+      localStorage.setItem('rps_player_state', JSON.stringify(playerState));
+    }
+
+    // 연승 보너스 점수 계산 (1승 10점, 연승할수록 가산점 증가)
+    function calcWinPoints(streak) {
+      if (streak === 1) return 10;
+      if (streak === 2) return 20;
+      if (streak === 3) return 35;
+      if (streak === 4) return 50;
+      return 50 + (streak - 4) * 25;
+    }
+
+    async function playRound(myChoice) {
+      if (isBusy) return;
+      isBusy = true;
+
+      const myCircle = document.getElementById('my-hand');
+      const cpuCircle = document.getElementById('cpu-hand');
+      const resBanner = document.getElementById('result-banner');
+
+      myCircle.innerText = '✊';
+      cpuCircle.innerText = '✊';
+      myCircle.classList.add('shake');
+      cpuCircle.classList.add('shake');
+      resBanner.className = 'result-banner';
+      resBanner.innerText = '가위~ 바위~ 보!';
+
+      if (navigator.vibrate) navigator.vibrate(25);
+
+      setTimeout(async () => {
+        myCircle.classList.remove('shake');
+        cpuCircle.classList.remove('shake');
+
+        const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
+        myCircle.innerText = HANDS[myChoice].emoji;
+        cpuCircle.innerText = HANDS[cpuChoice].emoji;
+
+        playerState.play_count += 1;
+
+        if (myChoice === cpuChoice) {
+          // 무승부 (연승 유지)
+          resBanner.className = 'result-banner res-draw';
+          resBanner.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`;
+        } else if (
+          (myChoice === 'scissors' && cpuChoice === 'paper') ||
+          (myChoice === 'rock' && cpuChoice === 'scissors') ||
+          (myChoice === 'paper' && cpuChoice === 'rock')
+        ) {
+          // 승리!
+          playerState.current_streak += 1;
+          playerState.win_count += 1;
+          if (playerState.current_streak > playerState.best_streak) {
+            playerState.best_streak = playerState.current_streak;
+          }
+          const gained = calcWinPoints(playerState.current_streak);
+          playerState.total_score += gained;
+
+          resBanner.className = 'result-banner res-win';
+          resBanner.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
+          if (navigator.vibrate) navigator.vibrate([40, 40, 80]);
+        } else {
+          // 패배 (연승 초기화)
+          const prevStreak = playerState.current_streak;
+          playerState.current_streak = 0;
+          resBanner.className = 'result-banner res-lose';
+          resBanner.innerText = prevStreak > 0
+            ? `💥 아쉽습니다! ${prevStreak}연승에서 마감`
+            : '💥 졌습니다! 다시 도전하세요!';
+          if (navigator.vibrate) navigator.vibrate(120);
+        }
+
+        updateStatUI();
+        saveLocalState();
+        isBusy = false;
+
+        await saveToServer();
+        await loadLeaderboard();
+      }, 360);
+    }
+
+    async function syncFromServer() {
+      if (!sb || !playerState.player_id) return;
+      const { data } = await sb
+        .from('rps_players')
+        .select('*')
+        .eq('player_id', playerState.player_id)
+        .maybeSingle();
+      if (data) {
+        playerState.best_streak = Math.max(playerState.best_streak, data.best_streak || 0);
+        playerState.total_score = Math.max(playerState.total_score, data.total_score || 0);
+        playerState.win_count = Math.max(playerState.win_count, data.win_count || 0);
+        playerState.play_count = Math.max(playerState.play_count, data.play_count || 0);
+        updateStatUI();
+        saveLocalState();
+      }
+    }
+
+    async function saveToServer() {
+      if (!sb || !playerState.nickname) return;
+      await sb.from('rps_players').upsert({
+        player_id: playerState.player_id,
+        nickname: playerState.nickname,
+        best_streak: playerState.best_streak,
+        total_score: playerState.total_score,
+        win_count: playerState.win_count,
+        play_count: playerState.play_count,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'player_id' });
+    }
+
+    async function loadLeaderboard() {
+      const box = document.getElementById('rank-list');
+      if (!sb) {
+        box.innerHTML = `<div class="rank-row me"><span>1위 · ${playerState.nickname || '나'}</span><span>최고 ${playerState.best_streak}연승 / ${playerState.total_score}점</span></div>`;
+        return;
+      }
+
+      const { data, error } = await sb
+        .from('rps_players')
+        .select('player_id, nickname, best_streak, total_score')
+        .order('total_score', { ascending: false })
+        .order('best_streak', { ascending: false })
+        .limit(10);
+
+      if (error || !data || data.length === 0) {
+        box.innerHTML = '<p style="font-size:13px; color:#94a3b8; text-align:center; padding:10px;">첫 번째 랭킹 주인공이 되어보세요!</p>';
+        return;
+      }
+
+      box.innerHTML = data.map((row, idx) => {
+        const isMe = row.player_id === playerState.player_id;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}위`;
+        return `
+          <div class="rank-row ${isMe ? 'me' : ''}">
+            <span><strong>${medal}</strong> ${row.nickname} ${isMe ? '(나)' : ''}</span>
+            <span style="color:#facc15; font-weight:800;">최고 ${row.best_streak}연승 · ${row.total_score.toLocaleString()}점</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inviteFriend() {
+      const baseUrl = location.origin + location.pathname;
+      const shareUrl = `${baseUrl}?challenger=${encodeURIComponent(playerState.nickname)}&streak=${playerState.best_streak}`;
+      const msg = `[가위바위보 한판승부]\n${playerState.nickname}님이 도전장을 보냈습니다! (최고 ${playerState.best_streak}연승)\n지금 바로 기록 깨러 오세요 👇\n${shareUrl}`;
+
+      if (navigator.share) {
+        navigator.share({ title: '가위바위보 한판승부', text: msg, url: shareUrl }).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(msg).then(() => {
+          alert('도전장 초대 메시지와 링크가 복사되었습니다!\n카카오톡 채팅방에 바로 붙여넣기 하세요.');
+        });
+      } else {
+        prompt('아래 초대 문구를 길게 눌러 복사하세요:', msg);
+      }
+    }
+  </script>
+</body>
+</html>
