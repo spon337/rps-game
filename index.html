@@ -310,40 +310,53 @@
     }
     function saveLocalState() { localStorage.setItem('rps_player_state', JSON.stringify(playerState)); }
     function calcWinPoints(s) { return s === 1 ? 10 : s === 2 ? 20 : s === 3 ? 35 : s === 4 ? 50 : 50 + (s - 4) * 25; }
-  async function playRound(myChoice) {
-    if (isBusy) return; isBusy = true;
-    const myHandEl = document.getElementById('my-hand'), oppHandEl = document.getElementById('opp-hand'), hudMsg = document.getElementById('hud-msg'), centerChar = document.getElementById('center-char');
-    myHandEl.classList.remove('show'); oppHandEl.classList.remove('show');
-    centerChar.className = 'result-char-stage';
-    centerChar.innerHTML = '';
-    hudMsg.className = 'hud-msg'; hudMsg.innerText = '가위~ 바위~ 보!';
-    playTone(640, 0.1);
-    setTimeout(async () => {
-      const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
-      myHandEl.innerText = HANDS[myChoice].emoji; oppHandEl.innerText = HANDS[cpuChoice].emoji;
-      myHandEl.classList.add('show'); oppHandEl.classList.add('show');
-      playerState.play_count += 1;
-      if (myChoice === cpuChoice) {
-        hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`; playTone(480, 0.18);
-      } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
-        playerState.current_streak += 1; playerState.win_count += 1;
-        if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
-        const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
-        hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
-        centerChar.innerHTML = getCharSvg('win');
-        centerChar.className = 'result-char-stage show char-win-anim';
-        launchConfetti(); playWinFanfare();
-      } else {
-        const prev = playerState.current_streak; playerState.current_streak = 0;
-        hudMsg.className = 'hud-msg lose'; hudMsg.innerText = prev > 0 ? `😭 아쉽게 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
-        centerChar.innerHTML = getCharSvg('lose');
-        centerChar.className = 'result-char-stage show char-lose-anim';
-        playLoseSound();
-      }
-      updateStatUI(); saveLocalState(); isBusy = false;
-      await saveToServer(); await loadLeaderboard();
-    }, 260);
-  }
+    async function playRound(myChoice) {
+      if (isBusy) return; isBusy = true;
+      const myHandEl = document.getElementById('my-hand'), oppHandEl = document.getElementById('opp-hand'), hudMsg = document.getElementById('hud-msg'), centerChar = document.getElementById('center-char');
+      myHandEl.classList.remove('show'); oppHandEl.classList.remove('show');
+      centerChar.className = 'result-char-stage';
+      centerChar.innerHTML = '';
+      hudMsg.className = 'hud-msg'; hudMsg.innerText = '가위~ 바위~ 보!';
+      playTone(640, 0.1);
+
+      // 1단계 (0.25초 뒤): 위아래 손 모양이 먼저 출현해 승부를 눈으로 확인!
+      setTimeout(() => {
+        const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
+        myHandEl.innerText = HANDS[myChoice].emoji;
+        oppHandEl.innerText = HANDS[cpuChoice].emoji;
+        myHandEl.classList.add('show');
+        oppHandEl.classList.add('show');
+        playTone(820, 0.12, 'triangle', 0.18);
+
+        // 2단계 (손 확인 후 0.85초 뒤): 승패 판정 + 대형 캐릭터 + 3연속 폭죽 연출!
+        setTimeout(async () => {
+          playerState.play_count += 1;
+          if (myChoice === cpuChoice) {
+            hudMsg.className = 'hud-msg draw';
+            hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`;
+            playTone(480, 0.18);
+          } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
+            playerState.current_streak += 1; playerState.win_count += 1;
+            if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
+            const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
+            hudMsg.className = 'hud-msg win';
+            hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
+            centerChar.innerHTML = getCharSvg('win');
+            centerChar.className = 'result-char-stage show char-win-anim';
+            launchConfetti(); playWinFanfare();
+          } else {
+            const prev = playerState.current_streak; playerState.current_streak = 0;
+            hudMsg.className = 'hud-msg lose';
+            hudMsg.innerText = prev > 0 ? `😭 아쉽게 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
+            centerChar.innerHTML = getCharSvg('lose');
+            centerChar.className = 'result-char-stage show char-lose-anim';
+            playLoseSound();
+          }
+          updateStatUI(); saveLocalState(); isBusy = false;
+          await saveToServer(); await loadLeaderboard();
+        }, 850);
+      }, 250);
+    }
 
     async function syncFromServer() {
       if (!sb || !playerState.player_id) return;
