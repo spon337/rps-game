@@ -204,8 +204,91 @@
         osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
-    function playWinFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'triangle', 0.2), i * 100)); }
-    function playLoseSound() { [392, 349, 311, 261].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'sawtooth', 0.12), i * 130)); }
+    // 승리 시: 팡파레 + 경기장 함성("와아아~!") + 짝짝짝 박수갈채 동시 재생
+    function playWinFanfare() {
+      if (!soundOn) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        // 1. 승리 팡파레 멜로디
+        [523, 659, 784, 1046].forEach((f, i) => {
+          setTimeout(() => playTone(f, 0.28, 'triangle', 0.16), i * 95);
+        });
+
+        // 2. 관중 함성 ("와아아~!" 화음 스윕)
+        [261.6, 329.6, 392.0, 523.2].forEach((baseFreq) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.5);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.05, now + 1.8);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 1100;
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.95);
+        });
+
+        // 3. 여러 사람이 치는 짝짝짝 박수갈채 (18회 랜덤 타격)
+        const bufSize = audioCtx.sampleRate * 0.12;
+        const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+        for (let c = 0; c < 18; c++) {
+          const delay = 0.08 + c * 0.085 + (Math.random() * 0.03);
+          const src = audioCtx.createBufferSource();
+          src.buffer = noiseBuf;
+
+          const band = audioCtx.createBiquadFilter();
+          band.type = 'bandpass';
+          band.frequency.value = 1200 + Math.random() * 700;
+          band.Q.value = 1.6;
+
+          const cGain = audioCtx.createGain();
+          cGain.gain.setValueAtTime(0.18, now + delay);
+          cGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
+
+          src.connect(band);
+          band.connect(cGain);
+          cGain.connect(audioCtx.destination);
+          src.start(now + delay);
+        }
+      } catch (e) {}
+    }
+
+    // 패배 시: 아쉬운 탄식 ("우우~") 효과음
+    function playLoseSound() {
+      if (!soundOn) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        [330, 277].forEach((freq) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.75);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.82);
+        });
+      } catch (e) {}
+    }
     function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
 
     function launchConfetti() {
@@ -354,7 +437,7 @@
           }
           updateStatUI(); saveLocalState(); isBusy = false;
           await saveToServer(); await loadLeaderboard();
-        }, 850);
+        }, 1100);
       }, 250);
     }
 
