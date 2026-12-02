@@ -99,6 +99,29 @@
   .rank-row { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #475569; }
   .rank-row:last-child { border-bottom: none; }
   .rank-row.me { background: #fef9c3; color: #854d0e; border-radius: 8px; font-weight: 700; }
+
+  .toast-popup {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 23, 42, 0.92);
+    color: #fef08a;
+    padding: 12px 18px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+   z-index: 9999;
+    white-space: nowrap;
+  }
+  .toast-popup.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 <body>
@@ -670,13 +693,29 @@
       }).eq('room_code', pvpRoomCode);
     }
 
-    function sharePvpLink() {
-      const url = `${location.origin}${location.pathname}?room=${pvpRoomCode}`;
-      const text = `[가위바위보 한판승부]\n${playerState.nickname}님이 1:1 실시간 맞대결방(${pvpRoomCode})으로 초대했습니다!\n지금 바로 접속해서 한 판 붙어요 👇\n${url}`;
-      if (navigator.share) { navigator.share({ title: '가위바위보 한판승부', text, url }).catch(() => {}); return; }
-      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => alert('1:1 대결 초대링크가 복사되었습니다!\n카카오톡 채팅방에 바로 붙여넣기 하세요.')); }
-      else { prompt('아래 초대 링크를 복사하세요:', url); }
+  function showToast(message) {
+    const toast = document.getElementById('toast-msg');
+    if (!toast) return;
+    toast.innerText = message;
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2500);
+  }
+
+  function sharePvpLink() {
+    const url = `${location.origin}${location.pathname}?room=${pvpRoomCode}`;
+    const text = `[가위바위보 한판승부]\n${playerState.nickname}님이 1:1 실시간 맞대결방(${pvpRoomCode})으로 초대했습니다!\n지금 바로 접속해서 한 판 붙어요 👇\n${url}`;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('📋 복사 완료! 카톡 채팅방에 붙여넣기 하세요.'))
+        .catch(() => prompt('아래 초대 문구를 복사하세요:', text));
+    } else {
+      prompt('아래 초대 문구를 복사하세요:', text);
     }
+  }
 
     function leavePvpRoom() {
       clearInterval(pvpTimer);
@@ -723,5 +762,6 @@
       else { prompt('아래 초대 문구를 길게 눌러 복사하세요:', msg); }
     }
   </script>
+  <div id="toast-msg" class="toast-popup"></div>
 </body>
 </html>
