@@ -6,13 +6,8 @@
   <title>가위바위보 한판승부</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
-  
-  /* 상하좌우 외곽 여백 제거 */
   body { background: #e2e8f0; color: #1e293b; min-height: 100vh; display: flex; justify-content: center; padding: 0; }
-  
-  /* 외곽 박스 라운딩 제거, 하단 끝부분 구분 그림자 추가 */
   .app-shell { width: 100%; max-width: 460px; background: #f8fafc; border-radius: 0; box-shadow: 0 10px 25px rgba(5, 46, 22, 0.35); overflow: hidden; display: flex; flex-direction: column; min-height: 100vh; }
-  
   .header { background: linear-gradient(135deg, #166534 0%, #14532d 100%); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
   .header-icons { font-size: 26px; line-height: 1; letter-spacing: 3px; }
   .sound-btn { background: rgba(255, 255, 255, 0.16); color: #fef08a; border: none; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
@@ -24,27 +19,21 @@
   .btn-main:active { transform: translateY(1px); }
   .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
   
-  /* 내부 간격 압축 */
   .game-view { display: none; flex-direction: column; padding: 10px 12px 16px; }
-  
-  /* 도전자 바: 진한 그림자 + 폰트 1pt 업 (15px) */
   .player-bar { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 15px; font-weight: 700; color: #14532d; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
   .btn-nick { background: #dcfce7; color: #166534; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
   
-  /* 모드 탭: 비활성화 시에도 그림자로 입체감 구분 + 폰트 1pt 업 (16px) */
-  .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-  .tab-btn { padding: 9px 6px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; background: #ffffff; color: #475569; white-space: nowrap; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15); transition: all 0.15s; }
+  .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; width: 100%; }
+  .tab-btn { width: 100%; padding: 9px 6px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; background: #ffffff; color: #475569; white-space: nowrap; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15); }
   .tab-btn.active { background: #166534; color: #fef08a; box-shadow: 0 3px 6px rgba(5, 46, 22, 0.35); }
   
-  /* 연승 기록 카드: 진한 짧은 그림자 */
-  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; width: 100%; }
   .score-card { background: #ffffff; border-radius: 12px; padding: 7px 4px; text-align: center; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
   .score-card .lbl { font-size: 11px; color: #64748b; font-weight: 600; }
   .score-card .val { font-size: 17px; font-weight: 800; color: #15803d; margin-top: 1px; }
   
-  /* 대결 스테이지 높이 최적화 (하단 영역 노출 확보) */
-  .arena-stage { position: relative; height: 245px; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.65), 0 3px 6px rgba(15, 23, 42, 0.18); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; margin-bottom: 8px; }
-  .fighter-zone { display: flex; align-items: center; justify-content: space-between; z-index: 5; }
+  .arena-stage { position: relative; height: 245px; width: 100%; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.65), 0 3px 6px rgba(15, 23, 42, 0.18); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; margin-bottom: 8px; }
+  .fighter-zone { display: flex; align-items: center; justify-content: space-between; z-index: 5; width: 100%; }
   .fighter-badge { background: rgba(5, 46, 22, 0.78); color: #f0fdf4; padding: 4px 10px; border-radius: 16px; font-size: 13px; font-weight: 700; }
   .pill { font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 700; }
   .pill-wait { background: #fef08a; color: #854d0e; }
@@ -69,13 +58,10 @@
   .hud-msg.lose { background: #dc2626; color: #fff; }
   .hud-msg.draw { background: #facc15; color: #14532d; }
   #confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
-
-  </button>
   
-  /* 가위바위보 선택 버튼: 컴팩트 높이 + 진한 그림자 */
-  .choice-bar { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; width: 100% !important; margin-bottom: 10px !important; }
-  .hand-btn { background: #ffffff; border: none; border-radius: 14px; padding: 9px 4px; text-align: center; cursor: pointer; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); transition: all 0.12s; }
-  .hand-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16); }
+  .choice-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; width: 100%; }
+  .hand-btn { width: 100%; background: #ffffff; border: none; border-radius: 14px; padding: 9px 4px; text-align: center; cursor: pointer; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); transition: all 0.12s; }
+  .hand-btn:active:not(:disabled) { transform: translateY(1px); }
   .hand-btn.picked { background: #fef9c3; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.45); transform: translateY(-1px); }
   .hand-btn:disabled { opacity: 0.42; cursor: not-allowed; }
   .hand-btn .em { font-size: 30px; display: block; margin-bottom: 2px; }
@@ -83,76 +69,26 @@
   
   .btn-invite { width: 100%; padding: 11px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 6px rgba(5, 46, 22, 0.25); margin-bottom: 8px; }
   
-  /* 초청승부 방 바: 상단 방 코드 1줄 + 하단 2버튼 나란히 배치 */
-  .room-bar { display: flex; flex-direction: column; gap: 7px; background: #ffffff; border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .room-bar { display: flex; flex-direction: column; gap: 7px; background: #ffffff; border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; width: 100%; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
   .room-code-line { text-align: center; font-size: 14px; font-weight: 700; color: #14532d; letter-spacing: 0.5px; }
   .room-code-line span, .room-code-line b { color: #dc2626; font-weight: 800; }
-  .room-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .room-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
   .mini-btn { width: 100%; background: #16a34a; color: #fff; border: none; padding: 8px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16); white-space: nowrap; }
   .mini-btn.leave { background: #64748b; }
   
-  .pvp-lobby { background: #ffffff; border-radius: 14px; padding: 10px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
-  .join-row { display: flex; gap: 8px; margin-top: 8px; }
+  .pvp-lobby { background: #ffffff; border-radius: 14px; padding: 10px; margin-bottom: 8px; width: 100%; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .join-row { display: flex; gap: 8px; margin-top: 8px; width: 100%; }
   .join-row input { flex: 1; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; padding: 10px; font-size: 15px; }
   .join-row button { width: 95px; padding: 10px 6px; font-size: 14px; background: #16a34a; color: #fff; border: none; border-radius: 10px; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.16); }
   
-  .rank-box { background: #ffffff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .rank-box { background: #ffffff; border-radius: 14px; padding: 10px 12px; width: 100%; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
   .rank-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; color: #14532d; }
   .rank-row { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #475569; }
   .rank-row:last-child { border-bottom: none; }
   .rank-row.me { background: #fef9c3; color: #854d0e; border-radius: 8px; font-weight: 700; }
 
-  .toast-popup {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(15, 23, 42, 0.92);
-    color: #fef08a;
-    padding: 12px 18px;
-    border-radius: 24px;
-    font-size: 14px;
-    font-weight: 700;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s, transform 0.25s;
-   z-index: 9999;
-    white-space: nowrap;
-  }
-  .toast-popup.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-/* 초청승부 영역 및 버튼 크기 강제 복구 */
-.game-view > div, #pvp-lobby-box, #pvp-battle-box {
-  width: 100% !important;
-  max-width: 100% !important;
-  display: block;
-}
-
-#pvp-battle-box .choice-bar {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr 1fr !important;
-  gap: 8px !important;
-  width: 100% !important;
-}
-
-#pvp-battle-box .hand-btn {
-  width: 100% !important;
-  padding: 10px 4px !important;
-}
-
-#pvp-battle-box .hand-btn .em {
-  font-size: 30px !important;
-  display: block !important;
-}
-
-#pvp-battle-box .hand-btn .lb {
-  font-size: 14px !important;
-  display: block !important;
-}
+  .toast-popup { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15, 23, 42, 0.94); color: #fef08a; padding: 12px 18px; border-radius: 24px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 9999; white-space: nowrap; }
+  .toast-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
