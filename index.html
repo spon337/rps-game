@@ -162,7 +162,7 @@
         <!-- B-1. 방 만들기 / 방코드 입장 -->
         <div id="pvp-lobby-box" class="pvp-lobby">
           <div style="font-size:15px; font-weight:900; margin-bottom:6px; text-align:center;">⚔️ 친구와 실시간 1:1 맞대결</div>
-          <p style="font-size:12px; color:#475569; text-align:center; margin-bottom:12px;">방을 만들고 카톡으로 초대링크를 보내면 친구가 바로 입장합니다!</p>
+          <p style="font-size:13px; color:#475569; text-align:center; margin-bottom:12px;">방을 만들고 카톡으로 초대링크를 보내면 친구가 바로 입장합니다!</p>
           <button type="button" class="btn-main" style="background:#facc15;" onclick="createPvpRoom()">🔥 새 1:1 대결방 만들기</button>
           <div class="join-row">
             <input type="text" id="pvp-code-input" class="input-box" maxlength="4" placeholder="방코드 4자리" />
@@ -175,7 +175,7 @@
           <div class="room-bar">
             <span>방코드: <strong id="pvp-room-code" style="color:#dc2626; font-size:14px;">----</strong></span>
             <div style="display:flex; gap:5px;">
-              <button type="button" class="mini-btn" onclick="sharePvpLink()">📢 1:1 초대링크 복사</button>
+              <button type="button" class="mini-btn" onclick="sharePvpLink()">📢 1:1승부 초대하기</button>
               <button type="button" class="mini-btn" style="background:#64748b;" onclick="leavePvpRoom()">방 나가기</button>
             </div>
           </div>
@@ -194,7 +194,7 @@
               <span id="pvp-my-pill" class="pill pill-wait">준비 전</span>
               <div class="fighter-badge" style="background:#1d4ed8;">😎 <span id="pvp-my-name">나</span></div>
             </div>
-            <div class="center-hud"><div id="pvp-hud-msg" class="hud-msg">[1:1 초대링크 복사]를 눌러 친구를 초대하세요!</div></div>
+            <div class="center-hud"><div id="pvp-hud-msg" class="hud-msg">[1:1승부 초대하기]를 눌러 친구를 초대하세요!</div></div>
           </div>
 
           <button type="button" id="pvp-ready-btn" class="btn-main" style="background:#22c55e; color:#fff; margin-bottom:10px;" onclick="pressPvpReady()">🎮 게임 시작 (준비 완료)</button>
@@ -541,7 +541,7 @@
         readyBtn.onclick = pressPvpReady;
         setPvpHandsEnabled(false);
         hudMsg.className = 'hud-msg';
-        if (!oppName) hudMsg.innerText = '[1:1 초대링크 복사]를 눌러 친구를 초대하세요!';
+        if (!oppName) hudMsg.innerText = '[1:1승부 초대하기]를 눌러 친구를 초대하세요!';
         else if (myReady && !oppReady) hudMsg.innerText = '상대방이 준비중 입니다...';
         else if (!myReady && oppReady) hudMsg.innerText = `${oppName}님 준비 완료! [게임 시작]을 누르세요!`;
         else hudMsg.innerText = '둘 다 [게임 시작]을 누르면 5초 카운트다운이 시작됩니다!';
