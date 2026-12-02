@@ -255,19 +255,7 @@
       return '';
     }
 
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playTone(freq, dur, type = 'sine', vol = 0.15) {
-      if (!soundOn) return;
-      try {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = type; osc.frequency.value = freq;
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     function playWinFanfare() {
       if (!soundOn) return;
@@ -304,15 +292,64 @@
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
-        [330, 277].forEach((freq) => {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.75);
-          gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(now); osc.stop(now + 0.82);
+
+        // 1. 약 올리는 4단 하강 멜로디 ("띠-로-리-롱~ 삐~용!")
+        const notes = [
+          { f1: 311.13, f2: 302.00, t: 0.00, d: 0.26 }, // 띠-
+          { f1: 293.66, f2: 285.00, t: 0.28, d: 0.26 }, // 로-
+          { f1: 277.18, f2: 269.00, t: 0.56, d: 0.26 }, // 리-
+          { f1: 261.63, f2: 120.00, t: 0.84, d: 0.90 }  // 롱~ 삐~용! (길게 힘 빠지는 음)
+        ];
+
+        notes.forEach((n, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = 'sawtooth'; // 트럼본처럼 삐죽거리는 쇳소리 질감
+          osc.frequency.setValueAtTime(n.f1, now + n.t);
+          if (idx === 3) {
+            // 마지막 음은 약 올리듯 살짝 치켜올렸다가 바닥까지 쭉 추락
+            osc.frequency.linearRampToValueAtTime(275.00, now + n.t + 0.16);
+          }
+          osc.frequency.exponentialRampToValueAtTime(n.f2, now + n.t + n.d);
+
+          filter.type = 'lowpass';
+          filter.frequency.value = 1200; // 귀 따갑지 않게 부드러운 브라스 톤으로 다듬기
+
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.linearRampToValueAtTime(idx === 3 ? 0.22 : 0.16, now + n.t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d + 0.03);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.05);
+        });
+
+        // 2. 마지막에 약 올리는 짧은 비웃음 ("히힛!" 2연타)
+        [587.33, 493.88].forEach((freq, i) => {
+          const t = now + 1.82 + i * 0.13;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.15, t + 0.09);
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.16, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.10);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.12);
         });
       } catch (e) {}
     }
+
     function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
 
     function launchConfetti(canvasId = 'confetti-canvas') {
