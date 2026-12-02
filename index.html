@@ -8,52 +8,42 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     body { background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 100%); font-family: 'Malgun Gothic', sans-serif; color: #0f172a; min-height: 100vh; display: flex; justify-content: center; padding: 10px 10px 30px; }
     .app-shell { width: 100%; max-width: 440px; background: #fff; border-radius: 24px; box-shadow: 0 14px 36px rgba(15,23,42,0.16); border: 3px solid #0f172a; overflow: hidden; display: flex; flex-direction: column; }
-    .header { background: #0f172a; color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .header h1 { font-size: 17px; font-weight: 900; }
+    .header { background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .header-icons { font-size: 32px; line-height: 1; letter-spacing: 4px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
     .sound-btn { background: #334155; color: #facc15; border: 1px solid #64748b; border-radius: 20px; padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .challenge-banner { display: none; background: #fef08a; color: #854d0e; padding: 10px 14px; font-size: 13px; font-weight: 900; text-align: center; border-bottom: 2px solid #0f172a; }
     .entry-box { padding: 32px 20px; text-align: center; }
     .input-box { width: 100%; padding: 14px; font-size: 17px; font-weight: 800; text-align: center; border: 2.5px solid #0f172a; border-radius: 14px; margin-bottom: 12px; outline: none; }
-    .btn-main { width: 100%; padding: 15px; border: 2.5px solid #0f172a; border-radius: 14px; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0f172a; background: #facc15; color: #0f172a; }
+    .btn-main { width: 100%; padding: 14px; border: 2.5px solid #0f172a; border-radius: 14px; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0f172a; background: #facc15; color: #0f172a; }
+    .btn-main:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f172a; }
+    .btn-main:disabled { opacity: 0.55; cursor: not-allowed; }
     .game-view { display: none; flex-direction: column; padding: 12px; }
     .player-bar { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
     .btn-nick { background: #334155; color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .tab-btn { padding: 10px 6px; border: 2.5px solid #0f172a; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer; background: #e2e8f0; color: #334155; }
+    .tab-btn.active { background: #0f172a; color: #facc15; }
     .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .score-card { background: #f8fafc; border: 2px solid #0f172a; border-radius: 12px; padding: 8px 4px; text-align: center; }
     .score-card .lbl { font-size: 11px; color: #475569; font-weight: 800; }
     .score-card .val { font-size: 17px; font-weight: 900; color: #dc2626; margin-top: 2px; }
-    .arena-stage { position: relative; height: 330px; background: radial-gradient(circle at center, #fff 0%, #f1f5f9 100%); border: 3px solid #0f172a; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; margin-bottom: 12px; }
+    .arena-stage { position: relative; height: 340px; background: radial-gradient(circle at center, #fff 0%, #f1f5f9 100%); border: 3px solid #0f172a; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; margin-bottom: 12px; }
     .fighter-zone { display: flex; align-items: center; justify-content: space-between; z-index: 5; }
     .fighter-badge { background: #0f172a; color: #fff; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 900; }
-
-    /* 중앙 대형 결과 캐릭터 오버레이 */
-    .result-char-stage {
-      position: absolute;
-      top: 46%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      width: 165px;
-      height: 165px;
-      z-index: 12;
-      pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.28));
-    }
+    .pill { font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 800; }
+    .pill-wait { background: #fef08a; color: #854d0e; }
+    .pill-ok { background: #4ade80; color: #052e16; }
+    .result-char-stage { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 165px; height: 165px; z-index: 12; pointer-events: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.28)); }
     .result-char-stage.show { transform: translate(-50%, -50%) scale(1); }
     .char-win-anim { animation: bigHurray 0.42s infinite alternate ease-in-out; }
-    @keyframes bigHurray {
-      0%   { transform: translate(-50%, -46%) scale(1) rotate(-3deg); }
-      100% { transform: translate(-50%, -62%) scale(1.08) rotate(3deg); }
-    }
+    @keyframes bigHurray { 0% { transform: translate(-50%, -46%) scale(1) rotate(-3deg); } 100% { transform: translate(-50%, -62%) scale(1.08) rotate(3deg); } }
     .char-lose-anim { animation: bigCry 0.75s infinite alternate ease-in-out; }
-    @keyframes bigCry {
-      0%   { transform: translate(-50%, -48%) rotate(-2deg); }
-      100% { transform: translate(-50%, -42%) rotate(4deg); }
-    }
+    @keyframes bigCry { 0% { transform: translate(-50%, -48%) rotate(-2deg); } 100% { transform: translate(-50%, -42%) rotate(4deg); } }
     .hand-top { position: absolute; top: -120px; left: 50%; transform: translateX(-50%) rotate(180deg); font-size: 68px; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25)); transition: top 0.28s cubic-bezier(0.22, 1.25, 0.36, 1); z-index: 6; }
-    .hand-top.show { top: 32px; }
+    .hand-top.show { top: 34px; }
     .hand-bottom { position: absolute; bottom: -120px; left: 50%; transform: translateX(-50%); font-size: 68px; filter: drop-shadow(0 -6px 8px rgba(0,0,0,0.25)); transition: bottom 0.28s cubic-bezier(0.22, 1.25, 0.36, 1); z-index: 6; }
-    .hand-bottom.show { bottom: 32px; }
+    .hand-bottom.show { bottom: 34px; }
+    .timer-center { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); font-size: 58px; font-weight: 900; color: #dc2626; text-shadow: 0 3px 0 #fff, 0 6px 14px rgba(220,38,38,0.45); z-index: 14; pointer-events: none; display: none; }
     .center-hud { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 92%; text-align: center; z-index: 15; pointer-events: none; }
     .hud-msg { background: rgba(15,23,42,0.92); color: #fff; padding: 9px 12px; border-radius: 14px; font-size: 14px; font-weight: 900; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
     .hud-msg.win { background: #15803d; border: 2px solid #86efac; }
@@ -63,9 +53,17 @@
     .choice-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .hand-btn { background: #fff; border: 2.5px solid #0f172a; border-radius: 16px; padding: 12px 4px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 #0f172a; }
     .hand-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f172a; }
+    .hand-btn.picked { background: #fef08a; border-color: #dc2626; box-shadow: 0 4px 0 #dc2626; }
+    .hand-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .hand-btn .em { font-size: 36px; display: block; margin-bottom: 4px; }
     .hand-btn .lb { font-size: 15px; font-weight: 900; }
-    .btn-invite { width: 100%; padding: 14px; background: #2563eb; color: #fff; border: 2.5px solid #0f172a; border-radius: 14px; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0f172a; margin-bottom: 14px; }
+    .btn-invite { width: 100%; padding: 14px; background: #2563eb; color: #fff; border: 2.5px solid #0f172a; border-radius: 14px; font-size: 15px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #0f172a; margin-bottom: 12px; }
+    .pvp-lobby { background: #f8fafc; border: 2.5px solid #0f172a; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .join-row { display: flex; gap: 8px; margin-top: 10px; }
+    .join-row input { flex: 1; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; padding: 12px; font-size: 15px; }
+    .join-row button { width: 105px; padding: 12px 6px; font-size: 14px; background: #3b82f6; color: #fff; }
+    .room-bar { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; font-weight: 800; }
+    .mini-btn { background: #2563eb; color: #fff; border: none; padding: 6px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .rank-box { background: #f8fafc; border: 2.5px solid #0f172a; border-radius: 16px; padding: 12px; }
     .rank-title { font-size: 14px; font-weight: 900; margin-bottom: 8px; display: flex; justify-content: space-between; }
     .rank-row { display: flex; justify-content: space-between; padding: 7px 8px; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
@@ -74,43 +72,111 @@
 </head>
 <body>
   <div class="app-shell">
-  <div class="header">
-    <div style="font-size:32px; line-height:1; letter-spacing:4px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4));">✌️✊🖐️</div>
-    <button type="button" id="sound-toggle" class="sound-btn" onclick="toggleSound()">🔊 효과음 ON</button>
-  </div>
+    <div class="header">
+      <div class="header-icons">✌️✊🖐️</div>
+      <button type="button" id="sound-toggle" class="sound-btn" onclick="toggleSound()">🔊 효과음 ON</button>
+    </div>
     <div id="challenge-banner" class="challenge-banner"></div>
+
+    <!-- 1. 닉네임 입장 화면 -->
     <div id="entry-view" class="entry-box">
       <div style="font-size:52px; margin-bottom:10px;">🔥</div>
       <h2 style="font-size:22px; font-weight:900; margin-bottom:6px;">닉네임만 입력하고 바로 시작!</h2>
-      <p style="font-size:13px; color:#475569; margin-bottom:18px; line-height:1.5;">가입 없이 누구나 무료 · 무제한 연승 도전!<br>실전처럼 위아래에서 손이 출현합니다!</p>
+      <p style="font-size:13px; color:#475569; margin-bottom:18px; line-height:1.5;">혼자 무제한 연승 도전 & 친구와 실시간 1:1 맞대결!</p>
       <input type="text" id="nick-input" class="input-box" maxlength="12" placeholder="사용할 닉네임 입력 (최대 12자)" />
-      <button type="button" class="btn-main" onclick="enterGame()">지금 바로 한판 붙기 ▶</button>
+      <button type="button" class="btn-main" onclick="enterGame()">지금 바로 입장하기 ▶</button>
     </div>
+
+    <!-- 2. 메인 통합 게임 화면 -->
     <div id="game-view" class="game-view">
       <div class="player-bar">
         <span>도전자: <strong id="my-nick-display" style="color:#1d4ed8;">-</strong></span>
         <button type="button" class="btn-nick" onclick="changeNickname()">닉네임 변경</button>
       </div>
+
+      <!-- 모드 전환 탭 -->
+      <div class="mode-tabs">
+        <button type="button" id="tab-solo" class="tab-btn active" onclick="switchMode('solo')">🔥 혼자 연승전</button>
+        <button type="button" id="tab-pvp" class="tab-btn" onclick="switchMode('pvp')">⚔️ 친구와 1:1 맞대결</button>
+      </div>
+
+      <!-- 공통 전적/점수판 -->
       <div class="score-grid">
         <div class="score-card"><div class="lbl">현재 연승</div><div class="val" id="stat-streak">0연승</div></div>
         <div class="score-card"><div class="lbl">최고 연승</div><div class="val" id="stat-best">0연승</div></div>
         <div class="score-card"><div class="lbl">누적 점수</div><div class="val" id="stat-score">0점</div></div>
       </div>
-      <div class="arena-stage">
-        <canvas id="confetti-canvas"></canvas>
-        <div class="fighter-zone"><div class="fighter-badge">🤖 상대방</div></div>
-        <div id="opp-hand" class="hand-top">✊</div>
-        <div id="center-char" class="result-char-stage"></div>
-        <div id="my-hand" class="hand-bottom">✊</div>
-        <div class="fighter-zone" style="justify-content:flex-end;"><div class="fighter-badge" style="background:#1d4ed8;">😎 <span id="my-badge-nick">나</span></div></div>
-        <div class="center-hud"><div id="hud-msg" class="hud-msg">아래 가위 · 바위 · 보 중 하나를 선택하세요!</div></div>
+
+      <!-- [모드 A] 혼자 연승전 영역 -->
+      <div id="solo-section">
+        <div class="arena-stage">
+          <canvas id="confetti-canvas"></canvas>
+          <div class="fighter-zone"><div class="fighter-badge">🤖 상대방</div></div>
+          <div id="opp-hand" class="hand-top">✊</div>
+          <div id="center-char" class="result-char-stage"></div>
+          <div id="my-hand" class="hand-bottom">✊</div>
+          <div class="fighter-zone" style="justify-content:flex-end;"><div class="fighter-badge" style="background:#1d4ed8;">😎 <span id="my-badge-nick">나</span></div></div>
+          <div class="center-hud"><div id="hud-msg" class="hud-msg">아래 가위 · 바위 · 보 중 하나를 선택하세요!</div></div>
+        </div>
+        <div class="choice-bar">
+          <button type="button" class="hand-btn" onclick="playRound('scissors')"><span class="em">✌️</span><span class="lb">가위</span></button>
+          <button type="button" class="hand-btn" onclick="playRound('rock')"><span class="em">✊</span><span class="lb">바위</span></button>
+          <button type="button" class="hand-btn" onclick="playRound('paper')"><span class="em">🖐️</span><span class="lb">보</span></button>
+        </div>
+        <button type="button" class="btn-invite" onclick="inviteFriend()">📢 친구에게 기록 도전장 보내기</button>
       </div>
-      <div class="choice-bar">
-        <button type="button" class="hand-btn" onclick="playRound('scissors')"><span class="em">✌️</span><span class="lb">가위</span></button>
-        <button type="button" class="hand-btn" onclick="playRound('rock')"><span class="em">✊</span><span class="lb">바위</span></button>
-        <button type="button" class="hand-btn" onclick="playRound('paper')"><span class="em">🖐️</span><span class="lb">보</span></button>
+
+      <!-- [모드 B] 친구와 1:1 실시간 맞대결 영역 -->
+      <div id="pvp-section" style="display:none;">
+        <!-- B-1. 방 만들기 / 방코드 입장 -->
+        <div id="pvp-lobby-box" class="pvp-lobby">
+          <div style="font-size:15px; font-weight:900; margin-bottom:6px; text-align:center;">⚔️ 친구와 실시간 1:1 맞대결</div>
+          <p style="font-size:12px; color:#475569; text-align:center; margin-bottom:12px;">방을 만들고 카톡으로 초대링크를 보내면 친구가 바로 입장합니다!</p>
+          <button type="button" class="btn-main" style="background:#facc15;" onclick="createPvpRoom()">🔥 새 1:1 대결방 만들기</button>
+          <div class="join-row">
+            <input type="text" id="pvp-code-input" class="input-box" maxlength="4" placeholder="방코드 4자리" />
+            <button type="button" class="btn-main" onclick="joinPvpByInput()">입장</button>
+          </div>
+        </div>
+
+        <!-- B-2. 실시간 1:1 대전 무대 -->
+        <div id="pvp-battle-box" style="display:none;">
+          <div class="room-bar">
+            <span>방코드: <strong id="pvp-room-code" style="color:#dc2626; font-size:14px;">----</strong></span>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="mini-btn" onclick="sharePvpLink()">📢 1:1 초대링크 복사</button>
+              <button type="button" class="mini-btn" style="background:#64748b;" onclick="leavePvpRoom()">방 나가기</button>
+            </div>
+          </div>
+
+          <div class="arena-stage">
+            <canvas id="pvp-confetti"></canvas>
+            <div class="fighter-zone">
+              <div class="fighter-badge">👤 <span id="pvp-opp-name">상대방 대기중</span></div>
+              <span id="pvp-opp-pill" class="pill pill-wait">입장 대기</span>
+            </div>
+            <div id="pvp-opp-hand" class="hand-top">✊</div>
+            <div id="pvp-center-char" class="result-char-stage"></div>
+            <div id="pvp-timer" class="timer-center">5</div>
+            <div id="pvp-my-hand" class="hand-bottom">✊</div>
+            <div class="fighter-zone">
+              <span id="pvp-my-pill" class="pill pill-wait">준비 전</span>
+              <div class="fighter-badge" style="background:#1d4ed8;">😎 <span id="pvp-my-name">나</span></div>
+            </div>
+            <div class="center-hud"><div id="pvp-hud-msg" class="hud-msg">[1:1 초대링크 복사]를 눌러 친구를 초대하세요!</div></div>
+          </div>
+
+          <button type="button" id="pvp-ready-btn" class="btn-main" style="background:#22c55e; color:#fff; margin-bottom:10px;" onclick="pressPvpReady()">🎮 게임 시작 (준비 완료)</button>
+
+          <div class="choice-bar">
+            <button type="button" class="hand-btn" id="pvp-btn-scissors" onclick="pickPvpHand('scissors')" disabled><span class="em">✌️</span><span class="lb">가위</span></button>
+            <button type="button" class="hand-btn" id="pvp-btn-rock" onclick="pickPvpHand('rock')" disabled><span class="em">✊</span><span class="lb">바위</span></button>
+            <button type="button" class="hand-btn" id="pvp-btn-paper" onclick="pickPvpHand('paper')" disabled><span class="em">🖐️</span><span class="lb">보</span></button>
+          </div>
+        </div>
       </div>
-      <button type="button" class="btn-invite" onclick="inviteFriend()">📢 친구에게 도전장(초대링크) 보내기</button>
+
+      <!-- 하단 실시간 랭킹표 -->
       <div class="rank-box">
         <div class="rank-title"><span>🏆 실시간 연승 · 점수 랭킹</span><span style="font-size:11px; color:#64748b;">무제한 도전</span></div>
         <div id="rank-list"></div>
@@ -138,59 +204,35 @@
     function getCharSvg(state) {
       if (state === 'win') {
         return `<svg viewBox="0 0 160 160" width="165" height="165">
-          <!-- 반짝이 별 -->
-          <text x="14" y="42" font-size="22">✨</text>
-          <text x="124" y="38" font-size="22">⭐</text>
-          <!-- 왕관 -->
+          <text x="14" y="42" font-size="22">✨</text><text x="124" y="38" font-size="22">⭐</text>
           <path d="M56 32 L64 16 L80 28 L96 16 L104 32 Z" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
-          <!-- 양팔 만세 -->
-          <path d="M52 102 Q24 72 22 44" stroke="#fde047" stroke-width="15" stroke-linecap="round" fill="none"/>
-          <path d="M52 102 Q24 72 22 44" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M52 102 Q24 72 22 44 M108 102 Q136 72 138 44" stroke="#fde047" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <path d="M52 102 Q24 72 22 44 M108 102 Q136 72 138 44" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
           <circle cx="22" cy="42" r="9" fill="#fde047" stroke="#0f172a" stroke-width="3.5"/>
-          <path d="M108 102 Q136 72 138 44" stroke="#fde047" stroke-width="15" stroke-linecap="round" fill="none"/>
-          <path d="M108 102 Q136 72 138 44" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
           <circle cx="138" cy="42" r="9" fill="#fde047" stroke="#0f172a" stroke-width="3.5"/>
-          <!-- 몸통 -->
           <rect x="52" y="96" width="56" height="44" rx="18" fill="#3b82f6" stroke="#0f172a" stroke-width="4"/>
           <path d="M72 96 L80 112 L88 96" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
-          <!-- 얼굴 -->
           <circle cx="80" cy="66" r="34" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
-          <!-- 볼 홍조 -->
-          <ellipse cx="58" cy="72" rx="6" ry="4" fill="#fb7185" opacity="0.75"/>
-          <ellipse cx="102" cy="72" rx="6" ry="4" fill="#fb7185" opacity="0.75"/>
-          <!-- 웃는 눈 & 환한 입 -->
-          <path d="M62 62 Q68 53 74 62" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M86 62 Q92 53 98 62" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="58" cy="72" rx="6" ry="4" fill="#fb7185" opacity="0.75"/><ellipse cx="102" cy="72" rx="6" ry="4" fill="#fb7185" opacity="0.75"/>
+          <path d="M62 62 Q68 53 74 62 M86 62 Q92 53 98 62" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
           <path d="M67 74 Q80 92 93 74 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
         </svg>`;
       }
       if (state === 'lose') {
         return `<svg viewBox="0 0 160 160" width="165" height="165">
-          <!-- 먹구름 -->
           <text x="64" y="26" font-size="24">🌧️</text>
-          <!-- 축 처진 양팔 -->
-          <path d="M52 106 Q36 126 42 144" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" fill="none"/>
-          <path d="M52 106 Q36 126 42 144" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M108 106 Q124 126 118 144" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" fill="none"/>
-          <path d="M108 106 Q124 126 118 144" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <!-- 몸통 -->
+          <path d="M52 106 Q36 126 42 144 M108 106 Q124 126 118 144" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M52 106 Q36 126 42 144 M108 106 Q124 126 118 144" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
           <rect x="52" y="100" width="56" height="42" rx="18" fill="#64748b" stroke="#0f172a" stroke-width="4"/>
-          <!-- 고개 숙인 얼굴 -->
           <circle cx="80" cy="72" r="34" fill="#e2e8f0" stroke="#0f172a" stroke-width="4"/>
-          <!-- 우는 눈 (> <) & 폭포 눈물 -->
-          <path d="M60 64 L71 70 L60 76" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M100 64 L89 70 L100 76" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M62 77 Q56 105 60 132" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <path d="M98 77 Q104 105 100 132" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <!-- 삐죽 우는 입 -->
+          <path d="M60 64 L71 70 L60 76 M100 64 L89 70 L100 76" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M62 77 Q56 105 60 132 M98 77 Q104 105 100 132" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none"/>
           <path d="M69 89 Q80 80 91 89" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
         </svg>`;
       }
       return '';
     }
-    function playWinFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'triangle', 0.2), i * 100)); }
-    function playLoseSound() { [392, 349, 311, 261].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'sawtooth', 0.12), i * 130)); }
-    function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
+
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, dur, type = 'sine', vol = 0.15) {
       if (!soundOn) return;
@@ -204,169 +246,121 @@
         osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
-    // 승리 시: 팡파레 + 경기장 함성("와아아~!") + 짝짝짝 박수갈채 동시 재생
+
     function playWinFanfare() {
       if (!soundOn) return;
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
-
-        // 1. 승리 팡파레 멜로디
-        [523, 659, 784, 1046].forEach((f, i) => {
-          setTimeout(() => playTone(f, 0.28, 'triangle', 0.16), i * 95);
-        });
-
-        // 2. 관중 함성 ("와아아~!" 화음 스윕)
+        [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'triangle', 0.16), i * 95));
         [261.6, 329.6, 392.0, 523.2].forEach((baseFreq) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), filter = audioCtx.createBiquadFilter();
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(baseFreq * 0.85, now);
           osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.5);
-          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.05, now + 1.8);
-
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.value = 1100;
-
+          filter.type = 'lowpass'; filter.frequency.value = 1100;
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.linearRampToValueAtTime(0.045, now + 0.25);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 1.95);
+          osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 1.95);
         });
-
-        // 3. 여러 사람이 치는 짝짝짝 박수갈채 (18회 랜덤 타격)
-        const bufSize = audioCtx.sampleRate * 0.12;
-        const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
+        const bufSize = audioCtx.sampleRate * 0.12, noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate), data = noiseBuf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-
         for (let c = 0; c < 18; c++) {
-          const delay = 0.08 + c * 0.085 + (Math.random() * 0.03);
-          const src = audioCtx.createBufferSource();
-          src.buffer = noiseBuf;
-
-          const band = audioCtx.createBiquadFilter();
-          band.type = 'bandpass';
-          band.frequency.value = 1200 + Math.random() * 700;
-          band.Q.value = 1.6;
-
-          const cGain = audioCtx.createGain();
-          cGain.gain.setValueAtTime(0.18, now + delay);
-          cGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
-
-          src.connect(band);
-          band.connect(cGain);
-          cGain.connect(audioCtx.destination);
+          const delay = 0.08 + c * 0.085 + (Math.random() * 0.03), src = audioCtx.createBufferSource(), band = audioCtx.createBiquadFilter(), cGain = audioCtx.createGain();
+          src.buffer = noiseBuf; band.type = 'bandpass'; band.frequency.value = 1200 + Math.random() * 700; band.Q.value = 1.6;
+          cGain.gain.setValueAtTime(0.18, now + delay); cGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
+          src.connect(band); band.connect(cGain); cGain.connect(audioCtx.destination);
           src.start(now + delay);
         }
       } catch (e) {}
     }
 
-    // 패배 시: 아쉬운 탄식 ("우우~") 효과음
     function playLoseSound() {
       if (!soundOn) return;
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
         [330, 277].forEach((freq) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.75);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.82);
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now); osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.75);
+          gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.82);
         });
       } catch (e) {}
     }
     function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
 
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas'), ctx = canvas.getContext('2d');
+    function launchConfetti(canvasId = 'confetti-canvas') {
+      const canvas = document.getElementById(canvasId), ctx = canvas.getContext('2d');
       canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
-      const colors = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#a855f7', '#f97316'];
+      const colors = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#a855f7'];
       let particles = [];
-
       function burst(cx, cy, count) {
         for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 9 + 3;
-          particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 3,
-            size: Math.random() * 8 + 5,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            rot: Math.random() * 360,
-            vrot: (Math.random() - 0.5) * 14,
-            life: 140
-          });
+          const angle = Math.random() * Math.PI * 2, speed = Math.random() * 9 + 3;
+          particles.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 3, size: Math.random() * 8 + 5, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 140 });
         }
       }
-
-      // 3연속 폭죽 발사 (중앙 → 좌상단 → 우상단)
-      burst(canvas.width * 0.5, canvas.height * 0.45, 75);
-      setTimeout(() => burst(canvas.width * 0.28, canvas.height * 0.35, 55), 350);
-      setTimeout(() => burst(canvas.width * 0.72, canvas.height * 0.35, 55), 700);
-
+      burst(canvas.width * 0.5, canvas.height * 0.45, 70);
+      setTimeout(() => burst(canvas.width * 0.28, canvas.height * 0.35, 50), 350);
+      setTimeout(() => burst(canvas.width * 0.72, canvas.height * 0.35, 50), 700);
       function frame() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = false;
         particles.forEach(p => {
           if (p.life <= 0) return;
-          alive = true;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.16;
-          p.vx *= 0.985;
-          p.rot += p.vrot;
-          p.life -= 1;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot * Math.PI) / 180);
-          ctx.globalAlpha = Math.min(1, p.life / 30);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-          ctx.restore();
+          alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vx *= 0.985; p.rot += p.vrot; p.life -= 1;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180); ctx.globalAlpha = Math.min(1, p.life / 30); ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65); ctx.restore();
         });
-        if (alive) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (alive) requestAnimationFrame(frame); else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       frame();
     }
+    let pvpRoomCode = '', pvpRole = '', pvpData = null, pvpChannel = null, pvpTimer = null, pvpLastRound = 0, pvpAwardedRound = 0;
 
     window.addEventListener('DOMContentLoaded', async () => {
       const params = new URLSearchParams(location.search);
       const challenger = params.get('challenger'), chStreak = params.get('streak');
+      const roomParam = (params.get('room') || '').trim().toUpperCase();
+
       if (challenger) {
         const banner = document.getElementById('challenge-banner');
         banner.style.display = 'block';
         banner.innerText = chStreak && Number(chStreak) > 0 ? `🔥 [${challenger}]님이 ${chStreak}연승 기록으로 도전장을 보냈습니다! 기록을 깨보세요!` : `🔥 [${challenger}]님이 가위바위보 한판승부에 초청했습니다!`;
       }
+
       let savedId = localStorage.getItem('rps_player_id');
       if (!savedId) { savedId = 'p_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8); localStorage.setItem('rps_player_id', savedId); }
       playerState.player_id = savedId;
+
       const savedLocal = localStorage.getItem('rps_player_state');
       if (savedLocal) { try { playerState = { ...playerState, ...JSON.parse(savedLocal), current_streak: 0 }; } catch (e) {} }
-      if (playerState.nickname) { document.getElementById('nick-input').value = playerState.nickname; showGameScreen(); await syncFromServer(); }
+
+      if (playerState.nickname) {
+        document.getElementById('nick-input').value = playerState.nickname;
+        showGameScreen();
+        await syncFromServer();
+        if (roomParam) {
+          switchMode('pvp');
+          document.getElementById('pvp-code-input').value = roomParam;
+          await joinPvpRoom(roomParam);
+        }
+      } else if (roomParam) {
+        document.getElementById('pvp-code-input').value = roomParam;
+      }
       await loadLeaderboard();
     });
 
     async function enterGame() {
       const nick = document.getElementById('nick-input').value.trim();
       if (!nick) { alert('사용할 닉네임을 입력해 주세요!'); return; }
-      playerState.nickname = nick; saveLocalState(); showGameScreen(); await saveToServer(); await loadLeaderboard();
+      playerState.nickname = nick; saveLocalState(); showGameScreen();
+      await saveToServer(); await loadLeaderboard();
+      const roomParam = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
+      if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
     }
 
     function changeNickname() {
@@ -375,6 +369,7 @@
       playerState.nickname = nextNick.trim().slice(0, 12);
       document.getElementById('my-nick-display').innerText = playerState.nickname;
       document.getElementById('my-badge-nick').innerText = playerState.nickname;
+      document.getElementById('pvp-my-name').innerText = playerState.nickname;
       saveLocalState(); saveToServer().then(loadLeaderboard);
     }
 
@@ -383,7 +378,15 @@
       document.getElementById('game-view').style.display = 'flex';
       document.getElementById('my-nick-display').innerText = playerState.nickname;
       document.getElementById('my-badge-nick').innerText = playerState.nickname;
+      document.getElementById('pvp-my-name').innerText = playerState.nickname;
       updateStatUI();
+    }
+
+    function switchMode(mode) {
+      document.getElementById('tab-solo').classList.toggle('active', mode === 'solo');
+      document.getElementById('tab-pvp').classList.toggle('active', mode === 'pvp');
+      document.getElementById('solo-section').style.display = (mode === 'solo') ? 'block' : 'none';
+      document.getElementById('pvp-section').style.display = (mode === 'pvp') ? 'block' : 'none';
     }
 
     function updateStatUI() {
@@ -393,52 +396,263 @@
     }
     function saveLocalState() { localStorage.setItem('rps_player_state', JSON.stringify(playerState)); }
     function calcWinPoints(s) { return s === 1 ? 10 : s === 2 ? 20 : s === 3 ? 35 : s === 4 ? 50 : 50 + (s - 4) * 25; }
+
     async function playRound(myChoice) {
       if (isBusy) return; isBusy = true;
       const myHandEl = document.getElementById('my-hand'), oppHandEl = document.getElementById('opp-hand'), hudMsg = document.getElementById('hud-msg'), centerChar = document.getElementById('center-char');
       myHandEl.classList.remove('show'); oppHandEl.classList.remove('show');
-      centerChar.className = 'result-char-stage';
-      centerChar.innerHTML = '';
+      centerChar.className = 'result-char-stage'; centerChar.innerHTML = '';
       hudMsg.className = 'hud-msg'; hudMsg.innerText = '가위~ 바위~ 보!';
       playTone(640, 0.1);
 
-      // 1단계 (0.25초 뒤): 위아래 손 모양이 먼저 출현해 승부를 눈으로 확인!
       setTimeout(() => {
         const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
-        myHandEl.innerText = HANDS[myChoice].emoji;
-        oppHandEl.innerText = HANDS[cpuChoice].emoji;
-        myHandEl.classList.add('show');
-        oppHandEl.classList.add('show');
+        myHandEl.innerText = HANDS[myChoice].emoji; oppHandEl.innerText = HANDS[cpuChoice].emoji;
+        myHandEl.classList.add('show'); oppHandEl.classList.add('show');
         playTone(820, 0.12, 'triangle', 0.18);
 
-        // 2단계 (손 확인 후 0.85초 뒤): 승패 판정 + 대형 캐릭터 + 3연속 폭죽 연출!
         setTimeout(async () => {
           playerState.play_count += 1;
           if (myChoice === cpuChoice) {
-            hudMsg.className = 'hud-msg draw';
-            hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`;
-            playTone(480, 0.18);
+            hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`; playTone(480, 0.18);
           } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
             playerState.current_streak += 1; playerState.win_count += 1;
             if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
             const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
-            hudMsg.className = 'hud-msg win';
-            hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
-            centerChar.innerHTML = getCharSvg('win');
-            centerChar.className = 'result-char-stage show char-win-anim';
-            launchConfetti(); playWinFanfare();
+            hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
+            centerChar.innerHTML = getCharSvg('win'); centerChar.className = 'result-char-stage show char-win-anim';
+            launchConfetti('confetti-canvas'); playWinFanfare();
           } else {
             const prev = playerState.current_streak; playerState.current_streak = 0;
-            hudMsg.className = 'hud-msg lose';
-            hudMsg.innerText = prev > 0 ? `😭 아쉽게 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
-            centerChar.innerHTML = getCharSvg('lose');
-            centerChar.className = 'result-char-stage show char-lose-anim';
+            hudMsg.className = 'hud-msg lose'; hudMsg.innerText = prev > 0 ? `😭 아쉽게 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
+            centerChar.innerHTML = getCharSvg('lose'); centerChar.className = 'result-char-stage show char-lose-anim';
             playLoseSound();
           }
           updateStatUI(); saveLocalState(); isBusy = false;
           await saveToServer(); await loadLeaderboard();
         }, 1100);
       }, 250);
+    }
+    // --- [모드 B] 친구와 1:1 실시간 맞대결 로직 ---
+    async function createPvpRoom() {
+      if (!sb) { alert('수파베이스 키가 연결되어야 1:1 대결방 생성이 가능합니다.'); return; }
+      const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const { data, error } = await sb.from('rps_rooms').insert([{
+        room_code: code, host_id: playerState.player_id, host_name: playerState.nickname, status: 'waiting'
+      }]).select().single();
+      if (error) { alert('방 생성 오류: ' + error.message); return; }
+      pvpRole = 'host';
+      enterPvpBattle(data);
+    }
+
+    function joinPvpByInput() {
+      const code = document.getElementById('pvp-code-input').value.trim().toUpperCase();
+      if (code.length < 4) { alert('4자리 방 코드를 입력해 주세요.'); return; }
+      joinPvpRoom(code);
+    }
+
+    async function joinPvpRoom(code) {
+      if (!sb) return;
+      const { data: room, error } = await sb.from('rps_rooms').select('*').eq('room_code', code).maybeSingle();
+      if (error || !room) { alert('존재하지 않거나 종료된 방 코드입니다.'); return; }
+      if (room.host_id === playerState.player_id) {
+        pvpRole = 'host';
+      } else if (!room.guest_id || room.guest_id === playerState.player_id) {
+        pvpRole = 'guest';
+        const { data: updated } = await sb.from('rps_rooms')
+          .update({ guest_id: playerState.player_id, guest_name: playerState.nickname, guest_ready: false })
+          .eq('room_code', code).select().single();
+        enterPvpBattle(updated || room);
+        return;
+      } else {
+        alert('이미 2명이 대전 중인 방입니다.');
+        return;
+      }
+      enterPvpBattle(room);
+    }
+
+    function enterPvpBattle(room) {
+      pvpRoomCode = room.room_code;
+      pvpLastRound = 0; pvpAwardedRound = 0;
+      document.getElementById('pvp-lobby-box').style.display = 'none';
+      document.getElementById('pvp-battle-box').style.display = 'block';
+      document.getElementById('pvp-room-code').innerText = pvpRoomCode;
+
+      if (pvpChannel) sb.removeChannel(pvpChannel);
+      pvpChannel = sb.channel('pvp_' + pvpRoomCode)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'rps_rooms', filter: 'room_code=eq.' + pvpRoomCode },
+          payload => { if (payload.new) syncPvpState(payload.new); })
+        .subscribe();
+
+      syncPvpState(room);
+    }
+
+    function syncPvpState(room) {
+      pvpData = room;
+      const isHost = (pvpRole === 'host');
+      const oppName = isHost ? room.guest_name : room.host_name;
+      const myReady = isHost ? room.host_ready : room.guest_ready;
+      const oppReady = isHost ? room.guest_ready : room.host_ready;
+
+      document.getElementById('pvp-my-name').innerText = playerState.nickname;
+      document.getElementById('pvp-opp-name').innerText = oppName || '상대방 대기중';
+
+      const myPill = document.getElementById('pvp-my-pill'), oppPill = document.getElementById('pvp-opp-pill');
+      myPill.innerText = myReady ? '준비 완료!' : '준비 전';
+      myPill.className = 'pill ' + (myReady ? 'pill-ok' : 'pill-wait');
+      oppPill.innerText = !oppName ? '입장 대기' : (oppReady ? '준비 완료!' : '준비중');
+      oppPill.className = 'pill ' + (oppName && oppReady ? 'pill-ok' : 'pill-wait');
+
+      const readyBtn = document.getElementById('pvp-ready-btn'), hudMsg = document.getElementById('pvp-hud-msg');
+      if (room.status === 'waiting') {
+        readyBtn.style.display = 'block'; readyBtn.disabled = myReady;
+        readyBtn.innerText = myReady ? '⏳ 상대방 준비를 기다리는 중...' : '🎮 게임 시작 (준비 완료)';
+        readyBtn.onclick = pressPvpReady;
+        setPvpHandsEnabled(false);
+        hudMsg.className = 'hud-msg';
+        if (!oppName) hudMsg.innerText = '[1:1 초대링크 복사]를 눌러 친구를 초대하세요!';
+        else if (myReady && !oppReady) hudMsg.innerText = '상대방이 준비중 입니다...';
+        else if (!myReady && oppReady) hudMsg.innerText = `${oppName}님 준비 완료! [게임 시작]을 누르세요!`;
+        else hudMsg.innerText = '둘 다 [게임 시작]을 누르면 5초 카운트다운이 시작됩니다!';
+      }
+
+      if (room.status === 'waiting' && room.host_ready && room.guest_ready && isHost) {
+        sb.from('rps_rooms').update({ status: 'countdown', host_choice: null, guest_choice: null }).eq('room_code', pvpRoomCode).then();
+      }
+      if (room.status === 'countdown' && pvpLastRound !== room.round_num) {
+        pvpLastRound = room.round_num;
+        startPvpCountdown();
+      }
+      if (room.status === 'result') showPvpResult(room);
+    }
+
+    function setPvpHandsEnabled(en) {
+      ['scissors', 'rock', 'paper'].forEach(k => {
+        const b = document.getElementById('pvp-btn-' + k);
+        b.disabled = !en;
+        if (en) b.classList.remove('picked');
+      });
+    }
+
+    async function pressPvpReady() {
+      playTone(580, 0.12);
+      const field = (pvpRole === 'host') ? { host_ready: true } : { guest_ready: true };
+      await sb.from('rps_rooms').update(field).eq('room_code', pvpRoomCode);
+    }
+
+    function startPvpCountdown() {
+      clearInterval(pvpTimer);
+      document.getElementById('pvp-ready-btn').style.display = 'none';
+      document.getElementById('pvp-my-hand').classList.remove('show');
+      document.getElementById('pvp-opp-hand').classList.remove('show');
+      const charEl = document.getElementById('pvp-center-char');
+      charEl.className = 'result-char-stage'; charEl.innerHTML = '';
+      setPvpHandsEnabled(true);
+
+      const hudMsg = document.getElementById('pvp-hud-msg'), timerEl = document.getElementById('pvp-timer');
+      hudMsg.className = 'hud-msg'; hudMsg.innerText = '게임을 시작합니다! 5초 안에 선택하세요!';
+      timerEl.style.display = 'block';
+
+      let sec = 5; timerEl.innerText = sec; playTone(660, 0.12, 'triangle', 0.18);
+      pvpTimer = setInterval(async () => {
+        sec -= 1;
+        if (sec > 0) {
+          timerEl.innerText = sec;
+          playTone(sec <= 2 ? 980 : 660, 0.12, 'triangle', 0.18);
+        } else {
+          clearInterval(pvpTimer); timerEl.innerText = '0';
+          playTone(1100, 0.25, 'square', 0.2);
+          setPvpHandsEnabled(false);
+          if (pvpRole === 'host') {
+            setTimeout(async () => {
+              const { data: latest } = await sb.from('rps_rooms').select('*').eq('room_code', pvpRoomCode).single();
+              if (latest && latest.status === 'countdown') {
+                await sb.from('rps_rooms').update({ status: 'result' }).eq('room_code', pvpRoomCode);
+              }
+            }, 350);
+          }
+        }
+      }, 1000);
+    }
+
+    async function pickPvpHand(choice) {
+      playTone(720, 0.1);
+      ['scissors', 'rock', 'paper'].forEach(k => document.getElementById('pvp-btn-' + k).classList.toggle('picked', k === choice));
+      const field = (pvpRole === 'host') ? { host_choice: choice } : { guest_choice: choice };
+      await sb.from('rps_rooms').update(field).eq('room_code', pvpRoomCode);
+    }
+
+    function showPvpResult(room) {
+      clearInterval(pvpTimer);
+      document.getElementById('pvp-timer').style.display = 'none';
+      setPvpHandsEnabled(false);
+
+      const isHost = (pvpRole === 'host');
+      const myPick = isHost ? room.host_choice : room.guest_choice;
+      const oppPick = isHost ? room.guest_choice : room.host_choice;
+      const myHandEl = document.getElementById('pvp-my-hand'), oppHandEl = document.getElementById('pvp-opp-hand');
+      myHandEl.innerText = myPick ? HANDS[myPick].emoji : '❌';
+      oppHandEl.innerText = oppPick ? HANDS[oppPick].emoji : '❌';
+      myHandEl.classList.add('show'); oppHandEl.classList.add('show');
+
+      let outcome = 'draw';
+      if (!myPick && !oppPick) outcome = 'draw';
+      else if (myPick && !oppPick) outcome = 'win';
+      else if (!myPick && oppPick) outcome = 'lose';
+      else if (myPick === oppPick) outcome = 'draw';
+      else if ((myPick === 'scissors' && oppPick === 'paper') || (myPick === 'rock' && oppPick === 'scissors') || (myPick === 'paper' && oppPick === 'rock')) outcome = 'win';
+      else outcome = 'lose';
+
+      // 1.1초 동안 손 모양 확인 후 대형 캐릭터 + 함성/박수 + 폭죽 연출!
+      setTimeout(async () => {
+        const hudMsg = document.getElementById('pvp-hud-msg'), charEl = document.getElementById('pvp-center-char');
+        if (outcome === 'win') {
+          hudMsg.className = 'hud-msg win'; hudMsg.innerText = '🎉 1:1 대결 승리! (+30점 보너스)';
+          charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
+          launchConfetti('pvp-confetti'); playWinFanfare();
+          if (pvpAwardedRound !== room.round_num) {
+            pvpAwardedRound = room.round_num;
+            playerState.win_count += 1; playerState.play_count += 1; playerState.total_score += 30;
+            updateStatUI(); saveLocalState(); await saveToServer(); await loadLeaderboard();
+          }
+        } else if (outcome === 'lose') {
+          hudMsg.className = 'hud-msg lose'; hudMsg.innerText = myPick ? '😭 아쉽게 패배했습니다...' : '⏰ 시간 초과로 패배했습니다...';
+          charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
+          playLoseSound();
+        } else {
+          hudMsg.className = 'hud-msg draw'; hudMsg.innerText = '🤝 비겼습니다! 한 판 더!';
+        }
+
+        const readyBtn = document.getElementById('pvp-ready-btn');
+        readyBtn.style.display = 'block'; readyBtn.disabled = false;
+        readyBtn.innerText = '🔄 다시 한 판 하기 (준비)';
+        readyBtn.onclick = resetPvpRound;
+      }, 1100);
+    }
+
+    async function resetPvpRound() {
+      const nextRound = (pvpData?.round_num || 1) + 1;
+      await sb.from('rps_rooms').update({
+        status: 'waiting', round_num: nextRound,
+        host_ready: pvpRole === 'host', guest_ready: pvpRole === 'guest',
+        host_choice: null, guest_choice: null
+      }).eq('room_code', pvpRoomCode);
+    }
+
+    function sharePvpLink() {
+      const url = `${location.origin}${location.pathname}?room=${pvpRoomCode}`;
+      const text = `[가위바위보 한판승부]\n${playerState.nickname}님이 1:1 실시간 맞대결방(${pvpRoomCode})으로 초대했습니다!\n지금 바로 접속해서 한 판 붙어요 👇\n${url}`;
+      if (navigator.share) { navigator.share({ title: '가위바위보 한판승부', text, url }).catch(() => {}); return; }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(() => alert('1:1 대결 초대링크가 복사되었습니다!\n카카오톡 채팅방에 바로 붙여넣기 하세요.')); }
+      else { prompt('아래 초대 링크를 복사하세요:', url); }
+    }
+
+    function leavePvpRoom() {
+      clearInterval(pvpTimer);
+      if (pvpChannel) sb.removeChannel(pvpChannel);
+      pvpRoomCode = '';
+      document.getElementById('pvp-battle-box').style.display = 'none';
+      document.getElementById('pvp-lobby-box').style.display = 'block';
     }
 
     async function syncFromServer() {
