@@ -191,6 +191,22 @@
     function playWinFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'triangle', 0.2), i * 100)); }
     function playLoseSound() { [392, 349, 311, 261].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'sawtooth', 0.12), i * 130)); }
     function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, dur, type = 'sine', vol = 0.15) {
+      if (!soundOn) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playWinFanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'triangle', 0.2), i * 100)); }
+    function playLoseSound() { [392, 349, 311, 261].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'sawtooth', 0.12), i * 130)); }
+    function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
 
     function launchConfetti() {
       const canvas = document.getElementById('confetti-canvas'), ctx = canvas.getContext('2d');
