@@ -6,70 +6,99 @@
   <title>가위바위보 한판승부</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
-  body { background: radial-gradient(circle at 50% 0%, #15803d 0%, #14532d 70%, #052e16 100%); color: #1e293b; min-height: 100vh; display: flex; justify-content: center; padding: 14px 12px 32px; }
-  .app-shell { width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.96); border-radius: 28px; box-shadow: 0 20px 45px rgba(5, 46, 22, 0.45); border: 1px solid rgba(255, 255, 255, 0.6); overflow: hidden; display: flex; flex-direction: column; }
-  .header { background: linear-gradient(135deg, #166534 0%, #14532d 100%); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .header-icons { font-size: 30px; line-height: 1; letter-spacing: 4px; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25)); }
-  .sound-btn { background: rgba(255, 255, 255, 0.15); color: #fef08a; border: 1px solid rgba(254, 240, 138, 0.4); border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .challenge-banner { display: none; background: #fef9c3; color: #854d0e; padding: 10px 14px; font-size: 14px; font-weight: 700; text-align: center; border-bottom: 1px solid #fef08a; }
-  .entry-box { padding: 36px 22px; text-align: center; }
-  .input-box { width: 100%; padding: 15px; font-size: 17px; font-weight: 600; text-align: center; background: #f8fafc; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 16px; margin-bottom: 14px; outline: none; transition: all 0.2s; }
-  .input-box:focus { background: #fff; border-color: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14); }
-  .btn-main { width: 100%; padding: 15px; border: none; border-radius: 16px; font-size: 17px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #14532d; box-shadow: 0 8px 20px -4px rgba(234, 179, 8, 0.45); transition: transform 0.15s; }
-  .btn-main:active { transform: scale(0.98); }
-  .btn-main:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-  .game-view { display: none; flex-direction: column; padding: 14px; }
-  .player-bar { display: flex; justify-content: space-between; align-items: center; background: #f0fdf4; border: 1px solid #dcfce7; border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #14532d; }
-  .btn-nick { background: #dcfce7; color: #166534; border: none; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; background: #f1f5f9; padding: 4px; border-radius: 14px; }
-  .tab-btn { padding: 10px 6px; border: none; border-radius: 11px; font-size: 15px; font-weight: 600; cursor: pointer; background: transparent; color: #64748b; white-space: nowrap; transition: all 0.2s; }
-  .tab-btn.active { background: #166534; color: #fef08a; font-weight: 700; box-shadow: 0 2px 8px rgba(22, 101, 52, 0.25); }
-  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .score-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 10px 4px; text-align: center; }
-  .score-card .lbl { font-size: 12px; color: #64748b; font-weight: 500; }
-  .score-card .val { font-size: 19px; font-weight: 700; color: #15803d; margin-top: 2px; }
-  .arena-stage { position: relative; height: 340px; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); border: 2px solid #bbf7d0; box-shadow: inset 0 0 35px rgba(5, 46, 22, 0.65); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; margin-bottom: 14px; }
+  
+  /* 상하좌우 외곽 여백 제거 */
+  body { background: #e2e8f0; color: #1e293b; min-height: 100vh; display: flex; justify-content: center; padding: 0; }
+  
+  /* 외곽 박스 라운딩 제거, 하단 끝부분 구분 그림자 추가 */
+  .app-shell { width: 100%; max-width: 460px; background: #f8fafc; border-radius: 0; box-shadow: 0 10px 25px rgba(5, 46, 22, 0.35); overflow: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+  
+  .header { background: linear-gradient(135deg, #166534 0%, #14532d 100%); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .header-icons { font-size: 26px; line-height: 1; letter-spacing: 3px; }
+  .sound-btn { background: rgba(255, 255, 255, 0.16); color: #fef08a; border: none; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .challenge-banner { display: none; background: #fef9c3; color: #854d0e; padding: 8px 12px; font-size: 13px; font-weight: 700; text-align: center; }
+  
+  .entry-box { padding: 32px 18px; text-align: center; }
+  .input-box { width: 100%; padding: 13px; font-size: 16px; font-weight: 600; text-align: center; background: #fff; color: #0f172a; border: none; border-radius: 12px; margin-bottom: 12px; outline: none; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
+  .btn-main { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #14532d; box-shadow: 0 3px 6px rgba(15, 23, 42, 0.18); }
+  .btn-main:active { transform: translateY(1px); }
+  .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
+  
+  /* 내부 간격 압축 */
+  .game-view { display: none; flex-direction: column; padding: 10px 12px 16px; }
+  
+  /* 도전자 바: 진한 그림자 + 폰트 1pt 업 (15px) */
+  .player-bar { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 15px; font-weight: 700; color: #14532d; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .btn-nick { background: #dcfce7; color: #166534; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  
+  /* 모드 탭: 비활성화 시에도 그림자로 입체감 구분 + 폰트 1pt 업 (16px) */
+  .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .tab-btn { padding: 9px 6px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; background: #ffffff; color: #475569; white-space: nowrap; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.15); transition: all 0.15s; }
+  .tab-btn.active { background: #166534; color: #fef08a; box-shadow: 0 3px 6px rgba(5, 46, 22, 0.35); }
+  
+  /* 연승 기록 카드: 진한 짧은 그림자 */
+  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .score-card { background: #ffffff; border-radius: 12px; padding: 7px 4px; text-align: center; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .score-card .lbl { font-size: 11px; color: #64748b; font-weight: 600; }
+  .score-card .val { font-size: 17px; font-weight: 800; color: #15803d; margin-top: 1px; }
+  
+  /* 대결 스테이지 높이 최적화 (하단 영역 노출 확보) */
+  .arena-stage { position: relative; height: 245px; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.65), 0 3px 6px rgba(15, 23, 42, 0.18); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; margin-bottom: 8px; }
   .fighter-zone { display: flex; align-items: center; justify-content: space-between; z-index: 5; }
-  .fighter-badge { background: rgba(5, 46, 22, 0.75); color: #f0fdf4; border: 1px solid rgba(255, 255, 255, 0.2); padding: 6px 13px; border-radius: 20px; font-size: 14px; font-weight: 700; }
-  .pill { font-size: 12px; padding: 4px 10px; border-radius: 12px; font-weight: 700; }
+  .fighter-badge { background: rgba(5, 46, 22, 0.78); color: #f0fdf4; padding: 4px 10px; border-radius: 16px; font-size: 13px; font-weight: 700; }
+  .pill { font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 700; }
   .pill-wait { background: #fef08a; color: #854d0e; }
   .pill-ok { background: #4ade80; color: #052e16; }
-  .result-char-stage { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 165px; height: 165px; z-index: 12; pointer-events: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35)); }
+  
+  .result-char-stage { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 135px; height: 135px; z-index: 12; pointer-events: none; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .result-char-stage.show { transform: translate(-50%, -50%) scale(1); }
   .char-win-anim { animation: bigHurray 0.42s infinite alternate ease-in-out; }
   @keyframes bigHurray { 0% { transform: translate(-50%, -46%) scale(1) rotate(-3deg); } 100% { transform: translate(-50%, -62%) scale(1.08) rotate(3deg); } }
   .char-lose-anim { animation: bigCry 0.75s infinite alternate ease-in-out; }
   @keyframes bigCry { 0% { transform: translate(-50%, -48%) rotate(-2deg); } 100% { transform: translate(-50%, -42%) rotate(4deg); } }
-  .hand-top { position: absolute; top: -120px; left: 50%; transform: translateX(-50%) rotate(180deg); font-size: 68px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35)); transition: top 0.28s cubic-bezier(0.22, 1.25, 0.36, 1); z-index: 6; }
-  .hand-top.show { top: 34px; }
-  .hand-bottom { position: absolute; bottom: -120px; left: 50%; transform: translateX(-50%); font-size: 68px; filter: drop-shadow(0 -6px 12px rgba(0,0,0,0.35)); transition: bottom 0.28s cubic-bezier(0.22, 1.25, 0.36, 1); z-index: 6; }
-  .hand-bottom.show { bottom: 34px; }
-  .timer-center { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); font-size: 62px; font-weight: 800; color: #fef08a; text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); z-index: 14; pointer-events: none; display: none; }
-  .center-hud { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: 92%; text-align: center; z-index: 15; pointer-events: none; }
-  .hud-msg { background: rgba(5, 46, 22, 0.88); color: #f0fdf4; border: 1px solid rgba(255,255,255,0.18); padding: 10px 14px; border-radius: 14px; font-size: 15px; font-weight: 600; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28); }
-  .hud-msg.win { background: #16a34a; border-color: #86efac; color: #fff; font-weight: 700; }
-  .hud-msg.lose { background: #dc2626; border-color: #fca5a5; color: #fff; font-weight: 700; }
-  .hud-msg.draw { background: #facc15; border-color: #fef08a; color: #14532d; font-weight: 700; }
+  
+  .hand-top { position: absolute; top: -100px; left: 50%; transform: translateX(-50%) rotate(180deg); font-size: 56px; transition: top 0.28s cubic-bezier(0.22, 1.25, 0.36, 1); z-index: 6; }
+  .hand-top.show { top: 26px; }
+  .hand-bottom { position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%); font-size: 56px; transition: bottom 0.28s cubic-bezier(0.22, 1.25, 0.36, 1); z-index: 6; }
+  .hand-bottom.show { bottom: 26px; }
+  
+  .timer-center { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); font-size: 52px; font-weight: 800; color: #fef08a; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); z-index: 14; pointer-events: none; display: none; }
+  .center-hud { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 94%; text-align: center; z-index: 15; pointer-events: none; }
+  .hud-msg { background: rgba(5, 46, 22, 0.9); color: #f0fdf4; padding: 8px 10px; border-radius: 12px; font-size: 13.5px; font-weight: 700; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28); white-space: nowrap; }
+  .hud-msg.win { background: #16a34a; color: #fff; }
+  .hud-msg.lose { background: #dc2626; color: #fff; }
+  .hud-msg.draw { background: #facc15; color: #14532d; }
   #confetti-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
-  .choice-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-  .hand-btn { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 14px 4px; text-align: center; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); transition: all 0.15s; }
-  .hand-btn:active:not(:disabled) { transform: scale(0.95); }
-  .hand-btn.picked { background: #fef9c3; border-color: #eab308; box-shadow: 0 6px 16px rgba(234, 179, 8, 0.3); transform: translateY(-2px); }
-  .hand-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .hand-btn .em { font-size: 36px; display: block; margin-bottom: 4px; }
-  .hand-btn .lb { font-size: 15px; font-weight: 700; color: #1e293b; }
-  .btn-invite { width: 100%; padding: 15px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #fff; border: none; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px -4px rgba(22, 163, 74, 0.4); margin-bottom: 14px; }
-  .pvp-lobby { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 14px; margin-bottom: 14px; }
-  .join-row { display: flex; gap: 8px; margin-top: 10px; }
-  .join-row input { flex: 1; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; padding: 12px; font-size: 16px; }
-  .join-row button { width: 105px; padding: 12px 6px; font-size: 15px; background: #16a34a; color: #fff; border: none; border-radius: 14px; font-weight: 700; }
-  .room-bar { display: flex; justify-content: space-between; align-items: center; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: #166534; }
-  .mini-btn { background: #16a34a; color: #fff; border: none; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .rank-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 14px; }
-  .rank-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; color: #14532d; }
-  .rank-row { display: flex; justify-content: space-between; padding: 9px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; font-weight: 500; color: #475569; }
+  
+  /* 가위바위보 선택 버튼: 컴팩트 높이 + 진한 그림자 */
+  .choice-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .hand-btn { background: #ffffff; border: none; border-radius: 14px; padding: 9px 4px; text-align: center; cursor: pointer; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.16); transition: all 0.12s; }
+  .hand-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16); }
+  .hand-btn.picked { background: #fef9c3; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.45); transform: translateY(-1px); }
+  .hand-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .hand-btn .em { font-size: 30px; display: block; margin-bottom: 2px; }
+  .hand-btn .lb { font-size: 14px; font-weight: 700; color: #1e293b; }
+  
+  .btn-invite { width: 100%; padding: 11px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 6px rgba(5, 46, 22, 0.25); margin-bottom: 8px; }
+  
+  /* 초청승부 방 바: 상단 방 코드 1줄 + 하단 2버튼 나란히 배치 */
+  .room-bar { display: flex; flex-direction: column; gap: 7px; background: #ffffff; border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .room-code-line { text-align: center; font-size: 14px; font-weight: 700; color: #14532d; letter-spacing: 0.5px; }
+  .room-code-line span, .room-code-line b { color: #dc2626; font-weight: 800; }
+  .room-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mini-btn { width: 100%; background: #16a34a; color: #fff; border: none; padding: 8px 6px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.16); white-space: nowrap; }
+  .mini-btn.leave { background: #64748b; }
+  
+  .pvp-lobby { background: #ffffff; border-radius: 14px; padding: 10px; margin-bottom: 8px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .join-row { display: flex; gap: 8px; margin-top: 8px; }
+  .join-row input { flex: 1; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; padding: 10px; font-size: 15px; }
+  .join-row button { width: 95px; padding: 10px 6px; font-size: 14px; background: #16a34a; color: #fff; border: none; border-radius: 10px; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.16); }
+  
+  .rank-box { background: #ffffff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .rank-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; color: #14532d; }
+  .rank-row { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 600; color: #475569; }
   .rank-row:last-child { border-bottom: none; }
-  .rank-row.me { background: #fef9c3; color: #854d0e; border-radius: 10px; font-weight: 700; }
+  .rank-row.me { background: #fef9c3; color: #854d0e; border-radius: 8px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -118,7 +147,7 @@
           <div id="center-char" class="result-char-stage"></div>
           <div id="my-hand" class="hand-bottom">✊</div>
           <div class="fighter-zone" style="justify-content:flex-end;"><div class="fighter-badge" style="background:#1d4ed8;">😎 <span id="my-badge-nick">나</span></div></div>
-          <div class="center-hud"><div id="hud-msg" class="hud-msg">아래 가위 · 바위 · 보 중 하나를 선택하세요!</div></div>
+          <div class="center-hud"><div id="hud-msg" class="hud-msg">아래 버튼 중 하나를 선택하세요!</div></div>
         </div>
         <div class="choice-bar">
           <button type="button" class="hand-btn" onclick="playRound('scissors')"><span class="em">✌️</span><span class="lb">가위</span></button>
