@@ -167,9 +167,8 @@
   html[data-boot] #pvp-section { display: block !important; }
   html[data-boot="room"] #mode-tabs,
   html[data-boot="room"] #pvp-lobby-box { display: none !important; }
-  html[data-boot="room"] #pvp-battle-box { display: block !important; }
-  html[data-boot="pvp"] #tab-solo { background: rgba(255,255,255,0.08) !important; color: #94a3b8 !important; border-color: rgba(255,255,255,0.12) !important; box-shadow: none !important; }
-  html[data-boot="pvp"] #tab-pvp { background: linear-gradient(135deg, #ec4899, #db2777) !important; color: #ffffff !important; border-color: #f472b6 !important; }
+  html[data-boot="room"] #pvp-battle-box,
+  html[data-boot="room"] #pvp-center-box { display: block !important; }
 </style>
 <script>
   (function(){
@@ -519,7 +518,7 @@
         await syncFromServer();
         if (roomParam || savedRoom) await joinPvpRoom(roomParam || savedRoom);
       }
-      delete document.documentElement.dataset.boot;
+      setTimeout(() => { delete document.documentElement.dataset.boot; }, 50);
       await loadLeaderboards();
     });
 
