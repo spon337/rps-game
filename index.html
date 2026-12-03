@@ -158,16 +158,17 @@
   .toast-popup { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15, 23, 42, 0.95); color: #fef08a; padding: 11px 18px; border-radius: 24px; font-size: 13.5px; font-weight: 600; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 9999; white-space: nowrap; }
   .toast-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  #pvp-lobby-box { display: none; }
   html[data-boot], html[data-boot] body { background: #0f172a !important; }
   html[data-boot] .app-shell { background: #1e1b4b !important; border-color: #ec4899 !important; }
+  html[data-boot] #game-view > div { background-color: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
   html[data-boot] #entry-view { display: none !important; }
   html[data-boot] #game-view { display: flex !important; }
   html[data-boot="pvp"] #solo-section,
   html[data-boot="room"] #solo-section,
   html[data-boot="room"] #mode-tabs,
   html[data-boot="room"] #pvp-lobby-box { display: none !important; }
-  html[data-boot="pvp"] #pvp-section,
-  html[data-boot="room"] #pvp-section,
+  html[data-boot="pvp"] #pvp-lobby-box,
   html[data-boot="room"] #pvp-battle-box { display: block !important; }
 </style>
 <script>
@@ -258,7 +259,7 @@
 
         <div id="pvp-battle-box" style="display:none;">
           <div class="room-bar">
-            <div class="room-title-line">방이름 - <strong id="pvp-room-title">전설의 승부사</strong></div>
+          <div class="room-title-line">방이름 - <strong id="pvp-room-title">&nbsp;</strong></div>
             <div class="room-btn-row">
               <button type="button" class="room-big-btn invite" onclick="sharePvpLink()">📢 초대하기</button>
               <button type="button" class="room-big-btn leave" onclick="leavePvpRoom()">🚪 방 나가기</button>
