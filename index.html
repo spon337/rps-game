@@ -13,103 +13,96 @@
   .header { background: linear-gradient(135deg, #166534 0%, #14532d 100%); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; }
   .app-shell.pvp-theme .header { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border-bottom: 1px solid rgba(56, 189, 248, 0.35); }
   .header-icons { font-size: 26px; line-height: 1; letter-spacing: 3px; }
-  .sound-btn { background: rgba(255, 255, 255, 0.16); color: #fef08a; border: none; border-radius: 16px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .sound-btn { background: rgba(255, 255, 255, 0.16); color: #fef08a; border: none; border-radius: 16px; padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
   .entry-box { padding: 36px 18px; text-align: center; }
-  .input-box { width: 100%; padding: 13px; font-size: 15px; font-weight: 700; text-align: center; background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px; margin-bottom: 12px; outline: none; }
-  .btn-main { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #14532d; box-shadow: 0 3px 6px rgba(15, 23, 42, 0.18); }
+  .input-box { width: 100%; padding: 13px; font-size: 15px; font-weight: 700; text-align: center; background: #fff; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 12px; margin-bottom: 12px; outline: none; }
+  .btn-main { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #14532d; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2); }
   .btn-main:active { transform: translateY(1px); }
   .btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  .game-view { display: none; flex-direction: column; padding: 10px 12px 20px; }
+  .game-view { display: none; flex-direction: column; padding: 10px 12px 22px; }
   .player-bar { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 15px; font-weight: 800; color: #14532d; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12); }
-  .app-shell.pvp-theme .player-bar { background: #111827; color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.3); }
-  .btn-nick { background: #dcfce7; color: #166534; border: none; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .app-shell.pvp-theme .player-bar { background: #111827; color: #e2e8f0; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .nick-highlight { color: #0284c7; font-weight: 900; }
+  .app-shell.pvp-theme .nick-highlight { color: #38bdf8; }
+  .btn-setting { background: #dcfce7; color: #166534; border: none; padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .app-shell.pvp-theme .btn-setting { background: #1e293b; color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
 
   .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; width: 100%; }
-  .tab-btn { width: 100%; padding: 10px 6px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; background: #ffffff; color: #475569; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
+  .tab-btn { width: 100%; padding: 10px 6px; border: none; border-radius: 12px; font-size: 15px; font-weight: 900; cursor: pointer; background: #ffffff; color: #475569; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
   .tab-btn.active { background: #166534; color: #fef08a; box-shadow: 0 3px 8px rgba(5, 46, 22, 0.35); }
-  .tab-btn.pvp-tab.active { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); color: #fff; box-shadow: 0 0 12px rgba(124, 58, 237, 0.6); }
+  .tab-btn.pvp-tab.active { background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); color: #fff; box-shadow: 0 0 14px rgba(124, 58, 237, 0.65); }
 
-  /* 전적 요약 카드 */
-  .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; width: 100%; }
-  .score-card { background: #ffffff; border-radius: 12px; padding: 7px 4px; text-align: center; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12); }
-  .score-card .lbl { font-size: 11px; color: #64748b; font-weight: 700; }
-  .score-card .val { font-size: 16px; font-weight: 900; color: #15803d; margin-top: 2px; }
+  /* 전적 요약 3박스 (유동 비율 그리드 + 꺾임 방지) */
+  .score-grid { display: grid; grid-template-columns: 1.45fr 1.15fr 0.9fr; gap: 6px; margin-bottom: 8px; width: 100%; }
+  .score-grid.pvp-score-grid { grid-template-columns: 1.5fr 0.72fr 0.88fr; }
+  .score-card { background: #ffffff; border-radius: 12px; padding: 7px 5px; text-align: center; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12); min-width: 0; }
+  .score-card .lbl { font-size: 11px; color: #64748b; font-weight: 800; white-space: nowrap; }
+  .score-card .val { font-size: clamp(12.5px, 3.6vw, 15.5px); font-weight: 900; color: #15803d; margin-top: 2px; white-space: nowrap; letter-spacing: -0.3px; }
   .pvp-score-grid .score-card { background: #111827; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 0 10px rgba(56, 189, 248, 0.15); }
   .pvp-score-grid .score-card .lbl { color: #94a3b8; }
   .pvp-score-grid .score-card .val { color: #38bdf8; }
 
   /* 방 상단 정보 바 & 큰 버튼 */
-  .room-bar { display: flex; flex-direction: column; gap: 8px; background: #111827; border: 1px solid rgba(236, 72, 153, 0.45); border-radius: 14px; padding: 10px; margin-bottom: 8px; box-shadow: 0 0 15px rgba(236, 72, 153, 0.2); }
+  .room-bar { display: flex; flex-direction: column; gap: 8px; background: #111827; border: 1.5px solid #ec4899; border-radius: 14px; padding: 10px; margin-bottom: 8px; box-shadow: 0 0 16px rgba(236, 72, 153, 0.28); }
   .room-title-line { text-align: center; font-size: 15px; font-weight: 900; color: #f8fafc; }
   .room-title-line span { color: #facc15; }
   .room-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .room-big-btn { width: 100%; padding: 10px 6px; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; color: #fff; }
+  .room-big-btn { width: 100%; padding: 10px 6px; border: none; border-radius: 12px; font-size: 15px; font-weight: 900; cursor: pointer; color: #fff; }
   .room-big-btn.invite { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); box-shadow: 0 3px 8px rgba(22, 163, 74, 0.4); }
   .room-big-btn.leave { background: #475569; }
-
-  /* 경기장 무대 (상하단 HUD 띠 + 좌상/좌하 전적 + 우측 결과 캐릭터) */
-  .arena-stage { position: relative; height: 275px; width: 100%; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.7), 0 4px 10px rgba(15, 23, 42, 0.22); border-radius: 16px; overflow: hidden; margin-bottom: 8px; }
+  /* 경기장 무대 */
+  .arena-stage { position: relative; height: 280px; width: 100%; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.7), 0 4px 10px rgba(15, 23, 42, 0.22); border-radius: 16px; overflow: hidden; margin-bottom: 8px; transition: box-shadow 0.3s; }
   .arena-stage.pvp-arena { background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 85%, #020617 100%); border: 1.5px solid rgba(56, 189, 248, 0.5); box-shadow: 0 0 18px rgba(56, 189, 248, 0.25); }
+  .arena-stage.victory-glow { box-shadow: inset 0 0 35px rgba(250, 204, 21, 0.85), 0 0 24px rgba(250, 204, 21, 0.9); border: 2px solid #facc15; }
   .arena-shake { animation: stageShake 0.28s ease-in-out; }
   @keyframes stageShake { 0%, 100% { transform: translate(0,0); } 25% { transform: translate(-4px, 4px); } 50% { transform: translate(4px, -3px); } 75% { transform: translate(-3px, -2px); } }
 
-  /* 상단 닉네임 HUD 띠 (하단 안내 띠와 동일 규격) */
+  .victory-banner { position: absolute; top: 46px; left: 48%; transform: translateX(-50%) scale(0); background: linear-gradient(135deg, #facc15 0%, #f97316 100%); color: #14532d; font-size: 16px; font-weight: 900; padding: 4px 16px; border-radius: 20px; z-index: 20; box-shadow: 0 4px 15px rgba(250, 204, 21, 0.7); pointer-events: none; white-space: nowrap; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .victory-banner.show { transform: translateX(-50%) scale(1); }
+
   .top-hud { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 94%; z-index: 15; pointer-events: none; }
   .top-hud-bar { background: rgba(5, 46, 22, 0.92); color: #f0fdf4; padding: 7px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); }
   .arena-stage.pvp-arena .top-hud-bar { background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(56, 189, 248, 0.4); }
 
-  /* 좌상단 & 좌하단 전적 배지 */
-  .record-badge { position: absolute; left: 12px; background: rgba(0, 0, 0, 0.58); color: #fef08a; padding: 4px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; z-index: 14; backdrop-filter: blur(2px); }
+  .record-badge { position: absolute; left: 12px; background: rgba(0, 0, 0, 0.6); color: #fef08a; padding: 4px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; z-index: 14; }
   .record-badge.opp { top: 48px; }
   .record-badge.me { bottom: 48px; color: #93c5fd; }
 
-  /* 하단 안내 HUD 띠 */
   .center-hud { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 94%; text-align: center; z-index: 15; pointer-events: none; }
   .hud-msg { background: rgba(5, 46, 22, 0.92); color: #f0fdf4; padding: 8px 10px; border-radius: 12px; font-size: 13.5px; font-weight: 800; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hud-msg.win { background: #16a34a; color: #fff; }
   .hud-msg.lose { background: #dc2626; color: #fff; }
   .hud-msg.draw { background: #facc15; color: #14532d; }
 
-  /* 경기장 중앙 통합 상태창 (대기/연습/시작/다시하기) */
-  .center-action-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 84%; background: rgba(15, 23, 42, 0.92); border: 1.5px solid #38bdf8; border-radius: 16px; padding: 14px 12px; text-align: center; z-index: 18; box-shadow: 0 8px 24px rgba(0,0,0,0.65); display: none; }
-  .center-status-txt { font-size: 14px; font-weight: 800; color: #f8fafc; margin-bottom: 10px; line-height: 1.4; }
+  .center-action-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 84%; background: rgba(15, 23, 42, 0.94); border: 1.5px solid #38bdf8; border-radius: 16px; padding: 14px 12px; text-align: center; z-index: 18; box-shadow: 0 8px 24px rgba(0,0,0,0.7); display: none; }
+  .center-status-txt { font-size: 14px; font-weight: 800; color: #f8fafc; margin-bottom: 10px; line-height: 1.45; white-space: pre-line; }
   .btn-center-start { width: 100%; padding: 11px; border: none; border-radius: 11px; font-size: 15px; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: #fff; box-shadow: 0 3px 10px rgba(34, 197, 94, 0.45); }
   .btn-center-start:disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-center-practice { width: 100%; padding: 10px; border: 1px solid #facc15; border-radius: 11px; font-size: 14px; font-weight: 800; cursor: pointer; background: rgba(250, 204, 21, 0.16); color: #fef08a; margin-top: 6px; }
   .practice-banner { position: absolute; top: 48px; right: 10px; background: #facc15; color: #14532d; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 8px; z-index: 16; display: none; }
 
-  /* 원근감 대각선 주먹 스윙 애니메이션 */
-  .hand-top, .hand-bottom { position: absolute; font-size: 76px; line-height: 1; z-index: 8; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); opacity: 0; }
-  .hand-top { top: 42px; left: 38%; transform: translate(-50%, 0) rotate(180deg) scale(1); }
-  .hand-bottom { bottom: 42px; left: 46%; transform: translate(-50%, 0) scale(1); }
+  /* 3박자 대각선 원근감 주먹 스윙 (1:가위 -> 2:바위 -> 3:보 중앙 착지) */
+  .hand-top, .hand-bottom { position: absolute; font-size: 76px; line-height: 1; z-index: 8; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45)); opacity: 0; transition: all 0.18s cubic-bezier(0.22, 1.35, 0.4, 1); }
+  .hand-top.beat-up { opacity: 1; top: 20px; left: 26%; transform: translate(-50%, 0) rotate(168deg) scale(1.44); }
+  .hand-top.beat-down { opacity: 1; top: 56px; left: 48%; transform: translate(-50%, 0) rotate(184deg) scale(1.06); }
+  .hand-top.show { opacity: 1; top: 56px; left: 49%; transform: translate(-50%, 0) rotate(180deg) scale(1.14); }
 
-  /* 흔들기(어깨 위로 크게 올렸다 내리는 동작) */
-  .hand-top.swinging { opacity: 1; animation: swingTopDiag 0.34s infinite alternate ease-in-out; }
-  @keyframes swingTopDiag {
-    0% { top: 22px; left: 22%; transform: translate(-50%, 0) rotate(168deg) scale(1.42); }
-    100% { top: 58px; left: 40%; transform: translate(-50%, 0) rotate(185deg) scale(1.05); }
-  }
-  .hand-bottom.swinging { opacity: 1; animation: swingBottomDiag 0.34s infinite alternate ease-in-out; }
-  @keyframes swingBottomDiag {
-    0% { bottom: 18px; left: 64%; transform: translate(-50%, 0) rotate(12deg) scale(1.45); }
-    100% { bottom: 58px; left: 44%; transform: translate(-50%, 0) rotate(-6deg) scale(1.05); }
-  }
-  /* 결과 공개(중앙에 내리꽂힘) */
-  .hand-top.show { opacity: 1; top: 54px; left: 41%; transform: translate(-50%, 0) rotate(180deg) scale(1.12); transition: all 0.16s cubic-bezier(0.18, 1.4, 0.4, 1); }
-  .hand-bottom.show { opacity: 1; bottom: 54px; left: 43%; transform: translate(-50%, 0) scale(1.12); transition: all 0.16s cubic-bezier(0.18, 1.4, 0.4, 1); }
+  .hand-bottom.beat-up { opacity: 1; bottom: 18px; left: 70%; transform: translate(-50%, 0) rotate(12deg) scale(1.46); }
+  .hand-bottom.beat-down { opacity: 1; bottom: 56px; left: 50%; transform: translate(-50%, 0) rotate(-5deg) scale(1.06); }
+  .hand-bottom.show { opacity: 1; bottom: 56px; left: 49%; transform: translate(-50%, 0) scale(1.14); }
 
-  /* 우측 결과 캐릭터 배치 (양손을 가리지 않음) */
-  .result-char-stage { position: absolute; top: 50%; right: 8px; left: auto; transform: translateY(-50%) scale(0); width: 118px; height: 118px; z-index: 12; pointer-events: none; transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .result-char-stage svg { width: 118px; height: 118px; }
+  /* 우측 결과 캐릭터 배치 */
+  .result-char-stage { position: absolute; top: 52%; right: 6px; left: auto; transform: translateY(-50%) scale(0); width: 114px; height: 114px; z-index: 12; pointer-events: none; transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .result-char-stage svg { width: 114px; height: 114px; }
   .result-char-stage.show { transform: translateY(-50%) scale(1); }
-  .char-win-anim { animation: rightHurray 0.42s infinite alternate ease-in-out; }
-  @keyframes rightHurray { 0% { transform: translateY(-46%) scale(1) rotate(-3deg); } 100% { transform: translateY(-58%) scale(1.06) rotate(3deg); } }
+  .char-win-anim { animation: rightHurray 0.36s infinite alternate ease-in-out; }
+  @keyframes rightHurray { 0% { transform: translateY(-44%) scale(1) rotate(-4deg); } 100% { transform: translateY(-62%) scale(1.09) rotate(4deg); } }
   .char-lose-anim { animation: rightCry 0.75s infinite alternate ease-in-out; }
   @keyframes rightCry { 0% { transform: translateY(-48%) rotate(-2deg); } 100% { transform: translateY(-43%) rotate(4deg); } }
 
-  .timer-center { position: absolute; top: 50%; left: 42%; transform: translate(-50%, -50%); font-size: 56px; font-weight: 900; color: #fef08a; text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75); z-index: 16; pointer-events: none; display: none; }
+  .timer-center { position: absolute; top: 50%; left: 49%; transform: translate(-50%, -50%); font-size: 56px; font-weight: 900; color: #fef08a; text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75); z-index: 16; pointer-events: none; display: none; }
   #confetti-canvas, #pvp-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
 
   .choice-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; width: 100%; }
@@ -120,27 +113,35 @@
   .hand-btn .em { font-size: 32px; display: block; margin-bottom: 2px; }
   .hand-btn .lb { font-size: 14px; font-weight: 800; color: #1e293b; }
 
-  /* 대결방 만들기 & 대기방 목록 */
-  .pvp-lobby { background: #111827; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 12px; margin-bottom: 10px; color: #f8fafc; }
-  .join-row { display: flex; gap: 8px; margin-top: 8px; }
-  .join-row input { flex: 1; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; padding: 11px; }
-  .join-row button { width: 90px; background: #2563eb; color: #fff; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; }
-  .open-rooms-box { margin-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.25); padding-top: 10px; }
-  .open-room-item { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 9px 11px; border-radius: 10px; margin-bottom: 6px; border: 1px solid rgba(56, 189, 248, 0.25); }
+  /* PVP 대결방 만들기 박스 (네온 핑크 결투장 테마) */
+  .pvp-lobby { background: linear-gradient(145deg, #111827 0%, #1f1024 100%); border: 1.5px solid #ec4899; box-shadow: 0 0 18px rgba(236, 72, 153, 0.32), inset 0 0 12px rgba(236, 72, 153, 0.14); border-radius: 14px; padding: 14px 12px; margin-bottom: 10px; color: #f8fafc; }
+  .pvp-lobby-title { font-size: 18px; font-weight: 900; margin-bottom: 10px; text-align: center; color: #ec4899; text-shadow: 0 0 10px rgba(236, 72, 153, 0.75); letter-spacing: 0.5px; }
+  .btn-pvp-enter { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, #ec4899 0%, #dc2626 100%); color: #fff; box-shadow: 0 4px 14px rgba(236, 72, 153, 0.5); }
+  .btn-pvp-enter:active { transform: translateY(1px); }
+  .open-rooms-box { margin-top: 12px; border-top: 1px solid rgba(236, 72, 153, 0.3); padding-top: 10px; }
+  .open-room-item { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 9px 11px; border-radius: 10px; margin-bottom: 6px; border: 1px solid rgba(236, 72, 153, 0.35); }
   .btn-join-mini { background: #22c55e; color: #052e16; border: none; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 900; cursor: pointer; }
 
-  /* 랭킹판 (혼자연승전 vs 네온사인 초청승부 랭킹) */
   .rank-box { background: #ffffff; border-radius: 14px; padding: 11px 12px; width: 100%; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14); }
   .rank-title { font-size: 14px; font-weight: 800; margin-bottom: 7px; display: flex; justify-content: space-between; color: #14532d; }
   .rank-row { display: flex; justify-content: space-between; padding: 7px 8px; border-bottom: 1px solid #f1f5f9; font-size: 13px; font-weight: 700; color: #475569; }
   .rank-row:last-child { border-bottom: none; }
   .rank-row.me { background: #fef9c3; color: #854d0e; border-radius: 8px; }
 
-  /* 네온사인 초청승부 전용 랭킹 */
   .rank-box.neon-rank { background: linear-gradient(145deg, #090d16 0%, #17123b 100%); border: 1.5px solid #ec4899; box-shadow: 0 0 18px rgba(236, 72, 153, 0.35), inset 0 0 12px rgba(56, 189, 248, 0.2); color: #f8fafc; }
   .rank-box.neon-rank .rank-title { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.8); }
   .rank-box.neon-rank .rank-row { border-bottom: 1px solid rgba(148, 163, 184, 0.18); color: #e2e8f0; }
   .rank-box.neon-rank .rank-row.me { background: rgba(236, 72, 153, 0.22); border: 1px solid rgba(236, 72, 153, 0.6); color: #fef08a; }
+
+  /* 통합 설정 팝업 모달 */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); display: none; justify-content: center; align-items: center; z-index: 9000; padding: 16px; }
+  .modal-card { width: 100%; max-width: 380px; background: #ffffff; color: #0f172a; border-radius: 18px; padding: 18px 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.45); }
+  .modal-title { font-size: 17px; font-weight: 900; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; color: #14532d; }
+  .setting-group { margin-bottom: 14px; }
+  .setting-label { font-size: 12.5px; font-weight: 800; color: #475569; margin-bottom: 6px; display: block; }
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .voice-opt { padding: 9px 4px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-size: 13px; font-weight: 800; cursor: pointer; color: #334155; }
+  .voice-opt.active { border-color: #16a34a; background: #dcfce7; color: #14532d; }
 
   .toast-popup { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15, 23, 42, 0.95); color: #fef08a; padding: 12px 18px; border-radius: 24px; font-size: 14px; font-weight: 800; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 9999; white-space: nowrap; }
   .toast-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -156,32 +157,33 @@
     <div id="entry-view" class="entry-box">
       <div style="font-size:52px; margin-bottom:10px;">🔥</div>
       <h2 style="font-size:22px; font-weight:900; margin-bottom:6px;">닉네임만 입력하고 바로 시작!</h2>
-      <p style="font-size:13px; color:#475569; margin-bottom:18px; line-height:1.5;">혼자 무제한 연승전 & 친구와 실시간 초청 승부!</p>
+      <p style="font-size:13px; color:#475569; margin-bottom:18px; line-height:1.5;">AI 연승 도전 & 친구와 실시간 초청 승부!</p>
       <input type="text" id="nick-input" class="input-box" maxlength="12" placeholder="사용할 닉네임 입력 (최대 12자)" />
       <button type="button" class="btn-main" onclick="enterGame()">지금 바로 입장하기 ▶</button>
     </div>
 
     <div id="game-view" class="game-view">
       <div class="player-bar">
-        <span>도전자: <strong id="my-nick-display" style="color:#2563eb;">-</strong></span>
-        <button type="button" class="btn-nick" onclick="changeNickname()">닉네임 변경</button>
+        <span>도전자: <strong id="my-nick-display" class="nick-highlight">-</strong></span>
+        <button type="button" class="btn-setting" onclick="openSettingsModal()">⚙️ 설정</button>
       </div>
 
       <div id="mode-tabs" class="mode-tabs">
-        <button type="button" id="tab-solo" class="tab-btn active" onclick="switchMode('solo')">🔥 혼자 연승전</button>
+        <button type="button" id="tab-solo" class="tab-btn active" onclick="switchMode('solo')">🤖 AI 연승 도전</button>
         <button type="button" id="tab-pvp" class="tab-btn pvp-tab" onclick="switchMode('pvp')">⚔️ 초청 승부</button>
       </div>
-      <!-- [모드 A] 혼자 연승전 -->
+
       <div id="solo-section">
         <div class="score-grid">
           <div class="score-card"><div class="lbl">현재 / 최고 연승</div><div class="val" id="stat-streak">0연승 / 0연승</div></div>
-          <div class="score-card"><div class="lbl">혼자 전적</div><div class="val" id="stat-solo-record">0승 0무 0패</div></div>
-          <div class="score-card"><div class="lbl">혼자 누적점수</div><div class="val" id="stat-score">0점</div></div>
+          <div class="score-card"><div class="lbl">AI 전적</div><div class="val" id="stat-solo-record">0승 0무 0패</div></div>
+          <div class="score-card"><div class="lbl">누적 점수</div><div class="val" id="stat-score">0점</div></div>
         </div>
 
         <div id="solo-arena" class="arena-stage">
           <canvas id="confetti-canvas"></canvas>
-          <div class="top-hud"><div class="top-hud-bar"><span>🤖 AI 상대방</span><span style="font-size:11px; color:#fef08a;">무제한 연승전</span></div></div>
+          <div id="solo-victory-banner" class="victory-banner">🎉 VICTORY! 🎉</div>
+          <div class="top-hud"><div class="top-hud-bar"><span>🤖 AI 상대방</span><span style="font-size:11px; color:#fef08a;">무제한 연승 도전</span></div></div>
           <div class="record-badge opp">AI 전적: <span id="solo-ai-rec">0승 0무 0패</span></div>
           <div id="opp-hand" class="hand-top">✊</div>
           <div id="center-char" class="result-char-stage"></div>
@@ -197,27 +199,21 @@
         </div>
 
         <div class="rank-box">
-          <div class="rank-title"><span>🏆 혼자 연승전 랭킹</span><span style="font-size:11px; color:#64748b;">TOP 10</span></div>
+          <div class="rank-title"><span>🏆 AI 연승 도전 랭킹</span><span style="font-size:11px; color:#64748b;">TOP 10</span></div>
           <div id="solo-rank-list"></div>
         </div>
       </div>
-
-      <!-- [모드 B] 초청 승부 -->
       <div id="pvp-section" style="display:none;">
         <div class="score-grid pvp-score-grid">
-          <div class="score-card"><div class="lbl">초청 승부 전적</div><div class="val" id="stat-pvp-record">0승 0무 0패</div></div>
+          <div class="score-card"><div class="lbl">초청 전적</div><div class="val" id="stat-pvp-record">0승 0무 0패</div></div>
           <div class="score-card"><div class="lbl">초청 승률</div><div class="val" id="stat-pvp-rate">0%</div></div>
-          <div class="score-card"><div class="lbl">초청 승부 점수</div><div class="val" id="stat-pvp-score">0점</div></div>
+          <div class="score-card"><div class="lbl">초청 점수</div><div class="val" id="stat-pvp-score">0점</div></div>
         </div>
 
         <div id="pvp-lobby-box" class="pvp-lobby">
-          <div style="font-size:15px; font-weight:900; margin-bottom:8px; text-align:center; color:#38bdf8;">⚔️ 1:1 대결방 만들기</div>
-          <input type="text" id="pvp-title-input" class="input-box" maxlength="18" placeholder="방 제목 입력 (예: 한판 붙자! 질 자신 없음)" style="margin-bottom:8px;" />
-          <button type="button" class="btn-main" onclick="createPvpRoom()">🔥 새 1:1 대결방 만들기</button>
-          <div class="join-row">
-            <input type="text" id="pvp-code-input" class="input-box" maxlength="4" placeholder="방코드 4자리" />
-            <button type="button" onclick="joinPvpByInput()">코드 입장</button>
-          </div>
+          <div class="pvp-lobby-title">⚔️ 1:1 대결방 만들기</div>
+          <input type="text" id="pvp-title-input" class="input-box" maxlength="18" placeholder="방 제목 미입력 시 랜덤 자동 생성!" style="margin-bottom:10px;" />
+          <button type="button" class="btn-pvp-enter" onclick="createPvpRoom()">🔥 대결방 입장하기</button>
 
           <div class="open-rooms-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -239,14 +235,15 @@
 
           <div id="pvp-arena" class="arena-stage pvp-arena">
             <canvas id="pvp-confetti"></canvas>
+            <div id="pvp-victory-banner" class="victory-banner">🎉 VICTORY! 🎉</div>
             <div class="top-hud"><div class="top-hud-bar"><span>👤 <strong id="pvp-opp-name">상대방 대기중</strong></span><span id="pvp-opp-pill" style="font-size:11px; color:#facc15;">입장 대기</span></div></div>
             <div class="record-badge opp">상대 전적: <span id="pvp-opp-rec">-</span></div>
-            <div id="practice-badge" class="practice-banner">🎯 방 안 연습중 (혼자연승전 기록)</div>
+            <div id="practice-badge" class="practice-banner">🎯 방 안 연습중 (AI 연승 기록)</div>
 
             <div id="pvp-center-box" class="center-action-box">
               <div id="pvp-center-msg" class="center-status-txt">상대를 기다리는 중입니다.</div>
               <button type="button" id="pvp-center-btn" class="btn-center-start" style="display:none;"></button>
-              <button type="button" id="pvp-practice-btn" class="btn-center-practice" style="display:none;" onclick="startRoomPractice()">🎯 연습하기 (혼자연승전 기록)</button>
+              <button type="button" id="pvp-practice-btn" class="btn-center-practice" style="display:none;" onclick="startRoomPractice()">🎯 AI 연승 연습하기 (연승 기록 반영)</button>
             </div>
 
             <div id="pvp-opp-hand" class="hand-top">✊</div>
@@ -271,6 +268,29 @@
       </div>
     </div>
   </div>
+
+  <!-- 통합 설정 팝업 모달 -->
+  <div id="settings-modal" class="modal-backdrop" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card">
+      <div class="modal-title"><span>⚙️ 게임 설정</span><button type="button" onclick="closeSettingsModal()" style="background:none; border:none; font-size:18px; font-weight:900; cursor:pointer;">✕</button></div>
+      <div class="setting-group">
+        <label class="setting-label">도전자 닉네임 변경 (전적·랭킹 자동 승계)</label>
+        <input type="text" id="setting-nick-input" class="input-box" maxlength="12" style="margin-bottom:0;" />
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">구호 목소리 선택 ("가위~ 바위~ 보!")</label>
+        <div class="voice-grid">
+          <button type="button" id="v-opt-female" class="voice-opt" onclick="selectVoiceOpt('female')">👩 여성</button>
+          <button type="button" id="v-opt-male" class="voice-opt" onclick="selectVoiceOpt('male')">👨 남성</button>
+          <button type="button" id="v-opt-off" class="voice-opt" onclick="selectVoiceOpt('off')">🔇 끄기</button>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px;">
+        <button type="button" class="btn-setting" style="padding:11px; font-size:14px;" onclick="previewVoiceChant()">🔊 미리듣기</button>
+        <button type="button" class="btn-main" style="padding:11px; font-size:15px;" onclick="saveSettings()">설정 저장하기</button>
+      </div>
+    </div>
+  </div>
   <div id="toast-msg" class="toast-popup"></div>
   <script src="supabase.min.js"></script>
   <script>
@@ -286,13 +306,13 @@
       current_streak: 0, best_streak: 0, total_score: 0, win_count: 0, loss_count: 0, draw_count: 0, play_count: 0,
       pvp_win: 0, pvp_loss: 0, pvp_draw: 0, pvp_score: 0
     };
-    let isBusy = false, soundOn = true;
+    let isBusy = false, soundOn = true, voiceGender = localStorage.getItem('rps_voice_gender') || 'female', tempVoiceGender = voiceGender;
     let pvpRoomCode = '', pvpRole = '', pvpData = null, pvpChannel = null, pvpTimer = null, pvpLastRound = 0, pvpAwardedRound = 0;
-    let isRoomPractice = false, openRoomsTimer = null;
+    let isRoomPractice = false, cachedOpenTitles = [];
 
     function getCharSvg(state) {
       if (state === 'win') {
-        return `<svg viewBox="0 0 160 160" width="118" height="118">
+        return `<svg viewBox="0 0 160 160" width="114" height="114">
           <text x="14" y="42" font-size="22">✨</text><text x="124" y="38" font-size="22">⭐</text>
           <path d="M56 32 L64 16 L80 28 L96 16 L104 32 Z" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
           <path d="M52 102 Q24 72 22 44 M108 102 Q136 72 138 44" stroke="#fde047" stroke-width="15" stroke-linecap="round" fill="none"/>
@@ -307,7 +327,7 @@
         </svg>`;
       }
       if (state === 'lose') {
-        return `<svg viewBox="0 0 160 160" width="118" height="118">
+        return `<svg viewBox="0 0 160 160" width="114" height="114">
           <text x="64" y="26" font-size="24">🌧️</text>
           <path d="M52 106 Q36 126 42 144 M108 106 Q124 126 118 144" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" fill="none"/>
           <path d="M52 106 Q36 126 42 144 M108 106 Q124 126 118 144" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
@@ -334,38 +354,124 @@
         osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
-    function playWinFanfare() { if (soundOn) [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'triangle', 0.16), i * 95)); }
+
+    // 음성 구호 엔진 ("가위~"(작게) -> "바위~"(작게) -> "보!"(크고 강하게))
+    function speakChantWord(word, isFinal = false, overrideGender = null) {
+      const g = overrideGender || voiceGender;
+      if (!soundOn || g === 'off' || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'ko-KR';
+        const voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().includes('ko'));
+        if (voices.length > 0) {
+          const picked = g === 'male'
+            ? voices.find(v => /male|남|hyun|joon|man/i.test(v.name)) || voices[voices.length - 1]
+            : voices.find(v => /female|여|yuna|sora|heami|woman/i.test(v.name)) || voices[0];
+          if (picked) u.voice = picked;
+        }
+        u.pitch = g === 'male' ? (isFinal ? 0.92 : 0.78) : (isFinal ? 1.32 : 1.12);
+        u.rate = isFinal ? 1.18 : 1.05;
+        u.volume = isFinal ? 1.0 : 0.42;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
+    function playWinFanfare() {
+      if (!soundOn) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => playTone(f, 0.3, 'triangle', 0.18), i * 85));
+        const bufSize = audioCtx.sampleRate * 0.12, noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate), data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+        for (let c = 0; c < 18; c++) {
+          const delay = 0.06 + c * 0.08, src = audioCtx.createBufferSource(), band = audioCtx.createBiquadFilter(), cGain = audioCtx.createGain();
+          src.buffer = noiseBuf; band.type = 'bandpass'; band.frequency.value = 1300 + Math.random() * 700; band.Q.value = 1.6;
+          cGain.gain.setValueAtTime(0.18, now + delay); cGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
+          src.connect(band); band.connect(cGain); cGain.connect(audioCtx.destination); src.start(now + delay);
+        }
+      } catch (e) {}
+    }
+
     function playLoseSound() {
       if (!soundOn) return;
-      [{ f1: 311, f2: 302, t: 0, d: 0.24 }, { f1: 293, f2: 285, t: 0.26, d: 0.24 }, { f1: 277, f2: 269, t: 0.52, d: 0.24 }, { f1: 261, f2: 120, t: 0.78, d: 0.8 }].forEach((n, idx) => {
-        setTimeout(() => playTone(n.f2, n.d, 'sawtooth', idx === 3 ? 0.2 : 0.14), n.t * 1000);
+      [{ f: 302, t: 0, d: 0.22 }, { f: 285, t: 0.24, d: 0.22 }, { f: 269, t: 0.48, d: 0.22 }, { f: 125, t: 0.72, d: 0.75 }].forEach((n, i) => {
+        setTimeout(() => playTone(n.f, n.d, 'sawtooth', i === 3 ? 0.2 : 0.14), n.t * 1000);
       });
     }
+
     function toggleSound() { soundOn = !soundOn; document.getElementById('sound-toggle').innerText = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF'; }
     function showToast(msg) {
       const t = document.getElementById('toast-msg'); if (!t) return;
       t.innerText = msg; t.classList.add('show');
       clearTimeout(window._toastT); window._toastT = setTimeout(() => t.classList.remove('show'), 2500);
     }
-    function launchConfetti(canvasId = 'confetti-canvas') {
+
+    // 승리 3연발 대형 폭죽 + 황금 꽃가루 + 승리 테두리 세레머니
+    function triggerVictoryCeremony(canvasId, arenaId, bannerId) {
+      const arena = document.getElementById(arenaId), banner = document.getElementById(bannerId);
+      if (arena) { arena.classList.add('victory-glow'); setTimeout(() => arena.classList.remove('victory-glow'), 2200); }
+      if (banner) { banner.classList.add('show'); setTimeout(() => banner.classList.remove('show'), 2100); }
+
       const canvas = document.getElementById(canvasId); if (!canvas) return;
       const ctx = canvas.getContext('2d'); canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
-      const colors = ['#ef4444', '#facc15', '#22c55e', '#3b82f6', '#ec4899'];
-      let particles = Array.from({ length: 75 }, (_, i) => {
-        const a = Math.random() * Math.PI * 2, s = Math.random() * 9 + 3;
-        return { x: canvas.width * 0.45, y: canvas.height * 0.45, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, size: Math.random() * 7 + 4, color: colors[i % 5], life: 110 };
-      });
+      const colors = ['#facc15', '#ef4444', '#22c55e', '#38bdf8', '#ec4899', '#a855f7', '#ffffff'];
+      let particles = [];
+      function burst(cx, cy, count) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2, s = Math.random() * 10 + 3.5;
+          particles.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3.5, size: Math.random() * 9 + 4, color: colors[i % colors.length], rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 16, life: 145 });
+        }
+      }
+      burst(canvas.width * 0.48, canvas.height * 0.44, 85);
+      setTimeout(() => burst(canvas.width * 0.25, canvas.height * 0.34, 65), 320);
+      setTimeout(() => burst(canvas.width * 0.72, canvas.height * 0.36, 65), 640);
+
       function frame() {
         ctx.clearRect(0, 0, canvas.width, canvas.height); let alive = false;
         particles.forEach(p => {
-          if (p.life <= 0) return; alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 1;
-          ctx.globalAlpha = Math.min(1, p.life / 30); ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
+          if (p.life <= 0) return; alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.vx *= 0.985; p.rot += p.vrot; p.life -= 1;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.globalAlpha = Math.min(1, p.life / 30); ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65); ctx.restore();
         });
         if (alive) requestAnimationFrame(frame);
       }
       frame();
     }
 
+    // 통합 설정 팝업 제어
+    function openSettingsModal() {
+      document.getElementById('setting-nick-input').value = playerState.nickname;
+      tempVoiceGender = voiceGender;
+      updateVoiceOptUI();
+      document.getElementById('settings-modal').style.display = 'flex';
+    }
+    function closeSettingsModal() { document.getElementById('settings-modal').style.display = 'none'; }
+    function selectVoiceOpt(g) { tempVoiceGender = g; updateVoiceOptUI(); }
+    function updateVoiceOptUI() {
+      ['female', 'male', 'off'].forEach(k => document.getElementById('v-opt-' + k).classList.toggle('active', tempVoiceGender === k));
+    }
+    function previewVoiceChant() {
+      const g = tempVoiceGender === 'off' ? 'female' : tempVoiceGender;
+      speakChantWord('가위', false, g);
+      setTimeout(() => speakChantWord('바위', false, g), 430);
+      setTimeout(() => speakChantWord('보!', true, g), 860);
+    }
+    async function saveSettings() {
+      const nextNick = document.getElementById('setting-nick-input').value.trim().slice(0, 12);
+      if (!nextNick) { alert('닉네임을 입력해 주세요!'); return; }
+      playerState.nickname = nextNick;
+      voiceGender = tempVoiceGender;
+      localStorage.setItem('rps_voice_gender', voiceGender);
+      document.getElementById('my-nick-display').innerText = playerState.nickname;
+      saveLocalState();
+      closeSettingsModal();
+      showToast('✅ 설정이 저장되었습니다!');
+      await saveToServer();
+      await loadLeaderboards();
+    }
     window.addEventListener('DOMContentLoaded', async () => {
       const roomParam = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
       let savedId = localStorage.getItem('rps_player_id');
@@ -384,20 +490,12 @@
     });
 
     async function enterGame() {
-      const nick = document.getElementById('nick-input').value.trim();
+      const nick = document.getElementById('nick-input').value.trim().slice(0, 12);
       if (!nick) { alert('사용할 닉네임을 입력해 주세요!'); return; }
       playerState.nickname = nick; saveLocalState(); showGameScreen();
       await saveToServer(); await loadLeaderboards();
       const roomParam = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
       if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
-    }
-
-    function changeNickname() {
-      const nextNick = prompt('변경할 새 닉네임을 입력하세요 (최대 12자):', playerState.nickname);
-      if (!nextNick || !nextNick.trim()) return;
-      playerState.nickname = nextNick.trim().slice(0, 12);
-      document.getElementById('my-nick-display').innerText = playerState.nickname;
-      saveLocalState(); saveToServer().then(loadLeaderboards);
     }
 
     function showGameScreen() {
@@ -406,6 +504,7 @@
       document.getElementById('my-nick-display').innerText = playerState.nickname;
       updateStatUI();
     }
+
     function switchMode(mode) {
       document.getElementById('tab-solo').classList.toggle('active', mode === 'solo');
       document.getElementById('tab-pvp').classList.toggle('active', mode === 'pvp');
@@ -442,75 +541,67 @@
     function saveLocalState() { localStorage.setItem('rps_player_state', JSON.stringify(playerState)); }
     function calcWinPoints(s) { return s === 1 ? 10 : s === 2 ? 20 : s === 3 ? 35 : s === 4 ? 50 : 50 + (s - 4) * 25; }
 
-    // 공통 대각선 원근감 주먹 스윙 연출 헬퍼
-    function runSwingAnimation(myHandEl, oppHandEl, charEl, arenaEl, myChoice, oppChoice, onFinish) {
-      myHandEl.className = 'hand-bottom swinging';
-      oppHandEl.className = 'hand-top swinging';
-      myHandEl.innerText = '✊';
-      oppHandEl.innerText = '✊';
-      charEl.className = 'result-char-stage';
-      charEl.innerHTML = '';
-      playTone(620, 0.1);
-      setTimeout(() => playTone(680, 0.1), 340);
+    // 3박자 리듬 연출: 1박자("가위~") -> 2박자("바위~") -> 3박자("보!"와 동시에 손 공개)
+    function runThreeBeatSwing(myHandEl, oppHandEl, charEl, arenaEl, hudEl, prefix, myChoice, oppChoice, onFinish) {
+      charEl.className = 'result-char-stage'; charEl.innerHTML = '';
+      myHandEl.innerText = '✊'; oppHandEl.innerText = '✊';
 
+      // [1박자] 가위~ (1회 흔들기)
+      myHandEl.className = 'hand-bottom beat-up'; oppHandEl.className = 'hand-top beat-up';
+      if (hudEl) { hudEl.className = 'hud-msg'; hudEl.innerText = `${prefix}가위~!`; }
+      speakChantWord('가위', false); playTone(560, 0.09);
+      setTimeout(() => { myHandEl.className = 'hand-bottom beat-down'; oppHandEl.className = 'hand-top beat-down'; }, 210);
+
+      // [2박자] 바위~ (2회 흔들기)
+      setTimeout(() => {
+        myHandEl.className = 'hand-bottom beat-up'; oppHandEl.className = 'hand-top beat-up';
+        if (hudEl) hudEl.innerText = `${prefix}바위~!`;
+        speakChantWord('바위', false); playTone(640, 0.09);
+        setTimeout(() => { myHandEl.className = 'hand-bottom beat-down'; oppHandEl.className = 'hand-top beat-down'; }, 210);
+      }, 430);
+
+      // [3박자] 보! (3번째 내리꽂힘과 동시에 결과 공개!)
       setTimeout(() => {
         myHandEl.innerText = myChoice ? HANDS[myChoice].emoji : '❌';
         oppHandEl.innerText = oppChoice ? HANDS[oppChoice].emoji : '❌';
-        myHandEl.className = 'hand-bottom show';
-        oppHandEl.className = 'hand-top show';
-        if (arenaEl) {
-          arenaEl.classList.remove('arena-shake');
-          void arenaEl.offsetWidth;
-          arenaEl.classList.add('arena-shake');
-        }
-        playTone(860, 0.14, 'triangle', 0.2);
-        setTimeout(onFinish, 450);
-      }, 720);
+        myHandEl.className = 'hand-bottom show'; oppHandEl.className = 'hand-top show';
+        if (hudEl) hudEl.innerText = `${prefix}보!`;
+        speakChantWord('보!', true); playTone(880, 0.14, 'triangle', 0.22);
+        if (arenaEl) { arenaEl.classList.remove('arena-shake'); void arenaEl.offsetWidth; arenaEl.classList.add('arena-shake'); }
+        setTimeout(onFinish, 420);
+      }, 860);
     }
 
-    // [모드 A] 혼자 연승전 실행
+    // [모드 A] AI 연승 도전 실행
     async function playRound(myChoice) {
       if (isBusy) return;
       isBusy = true;
       const hudMsg = document.getElementById('hud-msg');
-      hudMsg.className = 'hud-msg';
-      hudMsg.innerText = '가위~ 바위~ 보!';
-
       const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
-      runSwingAnimation(
-        document.getElementById('my-hand'),
-        document.getElementById('opp-hand'),
-        document.getElementById('center-char'),
-        document.getElementById('solo-arena'),
-        myChoice, cpuChoice,
+
+      runThreeBeatSwing(
+        document.getElementById('my-hand'), document.getElementById('opp-hand'),
+        document.getElementById('center-char'), document.getElementById('solo-arena'),
+        hudMsg, '', myChoice, cpuChoice,
         async () => {
           playerState.play_count += 1;
           const charEl = document.getElementById('center-char');
           if (myChoice === cpuChoice) {
             playerState.draw_count += 1;
-            hudMsg.className = 'hud-msg draw';
-            hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`;
+            hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`;
             playTone(480, 0.18);
           } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
-            playerState.current_streak += 1;
-            playerState.win_count += 1;
+            playerState.current_streak += 1; playerState.win_count += 1;
             if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
-            const gained = calcWinPoints(playerState.current_streak);
-            playerState.total_score += gained;
-            hudMsg.className = 'hud-msg win';
-            hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
-            charEl.innerHTML = getCharSvg('win');
-            charEl.className = 'result-char-stage show char-win-anim';
-            launchConfetti('confetti-canvas');
+            const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
+            hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
+            charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
+            triggerVictoryCeremony('confetti-canvas', 'solo-arena', 'solo-victory-banner');
             playWinFanfare();
           } else {
-            const prev = playerState.current_streak;
-            playerState.current_streak = 0;
-            playerState.loss_count += 1;
-            hudMsg.className = 'hud-msg lose';
-            hudMsg.innerText = prev > 0 ? `😭 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
-            charEl.innerHTML = getCharSvg('lose');
-            charEl.className = 'result-char-stage show char-lose-anim';
+            const prev = playerState.current_streak; playerState.current_streak = 0; playerState.loss_count += 1;
+            hudMsg.className = 'hud-msg lose'; hudMsg.innerText = prev > 0 ? `😭 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
+            charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
             playLoseSound();
           }
           updateStatUI(); saveLocalState(); isBusy = false;
@@ -518,6 +609,171 @@
         }
       );
     }
+    // 중복 없는 PVP 방 제목 144종 자동 생성
+    function generateUniqueRoomTitle() {
+      const prefixes = ['피튀기는', '자존심 건', '주먹만 믿는', '연승 파괴자', '전설의', '무자비한', '초고수 전용', '손모가지 건', '짜릿한', '한방 역전', '불꽃 튀는', '진검승부'];
+      const suffixes = ['1:1 단판 승부!', '가위바위보 혈투장', '맞대결 덤벼라!', '챔피언 결정전', '최후의 결투장', '스피드 한판승!', '승부사 집합소', '끝장 대결방', '쫄지 말고 입장!', '가위바위보 정면승부', '자존심 대격돌!', '왕좌 쟁탈전'];
+      for (let i = 0; i < 40; i++) {
+        const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+        const s = suffixes[Math.floor(Math.random() * suffixes.length)];
+        const candidate = `${p} ${s}`;
+        if (!cachedOpenTitles.includes(candidate)) return candidate;
+      }
+      return `${playerState.nickname}님의 1:1 혈투장 #${Math.floor(10 + Math.random() * 89)}`;
+    }
+
+    async function loadOpenRooms() {
+      const box = document.getElementById('open-rooms-list');
+      if (!sb || !box) return;
+      const since = new Date(Date.now() - 1000 * 60 * 30).toISOString();
+      const { data, error } = await sb.from('rps_rooms')
+        .select('*')
+        .eq('status', 'waiting')
+        .is('guest_id', null)
+        .gte('created_at', since)
+        .order('created_at', { ascending: false })
+        .limit(10);
+
+      if (error || !data || data.length === 0) {
+        cachedOpenTitles = [];
+        box.innerHTML = '<p style="font-size:12px; color:#94a3b8; text-align:center; padding:8px;">현재 대기 중인 방이 없습니다.</p>';
+        return;
+      }
+      cachedOpenTitles = data.map(r => r.room_title || '');
+      box.innerHTML = data.map(r => `
+        <div class="open-room-item">
+          <div>
+            <div style="font-size:13.5px; font-weight:900; color:#f8fafc;">${r.room_title || (r.host_name + '님의 1:1 한판승부')}</div>
+            <div style="font-size:11.5px; color:#94a3b8;">방장: <strong style="color:#38bdf8;">${r.host_name}</strong> · 코드: <strong style="color:#facc15;">${r.room_code}</strong></div>
+          </div>
+          <button type="button" class="btn-join-mini" onclick="joinPvpRoom('${r.room_code}')">입장</button>
+        </div>
+      `).join('');
+    }
+
+    // 대결방 생성 & 입장 (DB 컬럼 유무와 무관하게 100% 입장 성공 이중 안전장치)
+    async function createPvpRoom() {
+      if (!sb) { alert('DB 연결을 확인해 주세요.'); return; }
+      const titleInput = document.getElementById('pvp-title-input').value.trim();
+      const roomTitle = titleInput || generateUniqueRoomTitle();
+      const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+
+      let res = await sb.from('rps_rooms').insert([{
+        room_code: code, room_title: roomTitle, host_id: playerState.player_id, host_name: playerState.nickname, status: 'waiting'
+      }]).select().single();
+
+      // 만약 DB에 room_title 컬럼이 아직 없더라도 에러 없이 즉시 방 생성!
+      if (res.error && res.error.message && res.error.message.includes('room_title')) {
+        res = await sb.from('rps_rooms').insert([{
+          room_code: code, host_id: playerState.player_id, host_name: playerState.nickname, status: 'waiting'
+        }]).select().single();
+      }
+
+      if (res.error || !res.data) {
+        alert('방 생성 오류: ' + (res.error ? res.error.message : '알 수 없는 오류'));
+        return;
+      }
+      pvpRole = 'host';
+      enterPvpBattle({ ...res.data, room_title: res.data.room_title || roomTitle });
+    }
+
+    async function joinPvpRoom(code) {
+      if (!sb) return;
+      const { data: room, error } = await sb.from('rps_rooms').select('*').eq('room_code', code).maybeSingle();
+      if (error || !room || room.status === 'closed') { alert('존재하지 않거나 종료된 방입니다.'); loadOpenRooms(); return; }
+      if (room.host_id === playerState.player_id) {
+        pvpRole = 'host';
+      } else if (!room.guest_id || room.guest_id === playerState.player_id) {
+        pvpRole = 'guest';
+        const { data: updated } = await sb.from('rps_rooms')
+          .update({ guest_id: playerState.player_id, guest_name: playerState.nickname, guest_ready: false })
+          .eq('room_code', code).select().single();
+        enterPvpBattle(updated || room);
+        return;
+      } else {
+        alert('이미 2명이 대전 중인 방입니다.'); return;
+      }
+      enterPvpBattle(room);
+    }
+
+    function enterPvpBattle(room) {
+      pvpRoomCode = room.room_code;
+      pvpLastRound = 0; pvpAwardedRound = 0; isRoomPractice = false;
+      document.getElementById('mode-tabs').style.display = 'none';
+      document.getElementById('pvp-lobby-box').style.display = 'none';
+      document.getElementById('pvp-battle-box').style.display = 'block';
+      document.getElementById('pvp-room-title').innerText = room.room_title || `${room.host_name}님의 1:1 한판승부`;
+      document.getElementById('pvp-room-code').innerText = pvpRoomCode;
+      document.getElementById('practice-badge').style.display = 'none';
+
+      if (pvpChannel) sb.removeChannel(pvpChannel);
+      pvpChannel = sb.channel('pvp_' + pvpRoomCode)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'rps_rooms', filter: 'room_code=eq.' + pvpRoomCode },
+          payload => { if (payload.new) syncPvpState(payload.new); })
+        .subscribe();
+
+      syncPvpState(room);
+    }
+    async function loadOpponentRecord(oppId) {
+      if (!sb || !oppId) return;
+      const { data } = await sb.from('rps_players').select('pvp_win, pvp_draw, pvp_loss').eq('player_id', oppId).maybeSingle();
+      const el = document.getElementById('pvp-opp-rec');
+      if (el && data) el.innerText = `${data.pvp_win || 0}승 ${data.pvp_draw || 0}무 ${data.pvp_loss || 0}패`;
+    }
+
+    function startRoomPractice() {
+      isRoomPractice = true;
+      document.getElementById('pvp-center-box').style.display = 'none';
+      document.getElementById('practice-badge').style.display = 'block';
+      document.getElementById('pvp-opp-name').innerText = '🤖 연습용 AI (상대 대기중)';
+      document.getElementById('pvp-hud-msg').className = 'hud-msg';
+      document.getElementById('pvp-hud-msg').innerText = 'AI 연승 연습 모드! 가위·바위·보를 선택하세요.';
+      setPvpHandsEnabled(true);
+    }
+
+    function handlePvpArenaChoice(choice) {
+      if (isRoomPractice) playRoomPracticeRound(choice);
+      else pickPvpHand(choice);
+    }
+
+    async function playRoomPracticeRound(myChoice) {
+      if (isBusy || !isRoomPractice) return;
+      isBusy = true;
+      const hudMsg = document.getElementById('pvp-hud-msg');
+      const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
+
+      runThreeBeatSwing(
+        document.getElementById('pvp-my-hand'), document.getElementById('pvp-opp-hand'),
+        document.getElementById('pvp-center-char'), document.getElementById('pvp-arena'),
+        hudMsg, '[연습] ', myChoice, cpuChoice,
+        async () => {
+          if (!isRoomPractice) { isBusy = false; return; }
+          playerState.play_count += 1;
+          const charEl = document.getElementById('pvp-center-char');
+          if (myChoice === cpuChoice) {
+            playerState.draw_count += 1;
+            hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 [연습] 무승부! (${playerState.current_streak}연승 유지)`;
+            playTone(480, 0.18);
+          } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
+            playerState.current_streak += 1; playerState.win_count += 1;
+            if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
+            const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
+            hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 [연습] 승리! AI ${playerState.current_streak}연승 (+${gained}점)`;
+            charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
+            triggerVictoryCeremony('pvp-confetti', 'pvp-arena', 'pvp-victory-banner');
+            playWinFanfare();
+          } else {
+            playerState.current_streak = 0; playerState.loss_count += 1;
+            hudMsg.className = 'hud-msg lose'; hudMsg.innerText = '😭 [연습] 패배! 다시 골라보세요.';
+            charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
+            playLoseSound();
+          }
+          updateStatUI(); saveLocalState(); isBusy = false;
+          await saveToServer(); await loadLeaderboards();
+        }
+      );
+    }
+
     function syncPvpState(room) {
       pvpData = room;
       const isHost = (pvpRole === 'host');
@@ -526,7 +782,6 @@
       const myReady = isHost ? room.host_ready : room.guest_ready;
       const oppReady = isHost ? room.guest_ready : room.host_ready;
 
-      // 상대방이 입장하면 연습 모드 자동 종료!
       if (oppId && isRoomPractice) {
         isRoomPractice = false; isBusy = false;
         document.getElementById('practice-badge').style.display = 'none';
@@ -536,19 +791,13 @@
         showToast('🎉 상대방이 입장하여 연습을 종료합니다!');
       }
 
-      if (!isRoomPractice) {
-        document.getElementById('pvp-opp-name').innerText = oppName || '상대방 대기중';
-      }
+      if (!isRoomPractice) document.getElementById('pvp-opp-name').innerText = oppName || '상대방 대기중';
       if (oppId) loadOpponentRecord(oppId);
       else document.getElementById('pvp-opp-rec').innerText = '-';
+      document.getElementById('pvp-opp-pill').innerText = !oppId ? '입장 대기' : (oppReady ? '준비 완료!' : '대기중');
 
-      const oppPill = document.getElementById('pvp-opp-pill');
-      oppPill.innerText = !oppId ? '입장 대기' : (oppReady ? '준비 완료!' : '대기중');
-
-      const centerBox = document.getElementById('pvp-center-box');
-      const centerMsg = document.getElementById('pvp-center-msg');
-      const centerBtn = document.getElementById('pvp-center-btn');
-      const pracBtn = document.getElementById('pvp-practice-btn');
+      const centerBox = document.getElementById('pvp-center-box'), centerMsg = document.getElementById('pvp-center-msg');
+      const centerBtn = document.getElementById('pvp-center-btn'), pracBtn = document.getElementById('pvp-practice-btn');
       const hudMsg = document.getElementById('pvp-hud-msg');
 
       if (room.status === 'waiting') {
@@ -560,40 +809,29 @@
             centerBtn.style.display = 'none';
             pracBtn.style.display = 'block';
             hudMsg.className = 'hud-msg';
-            hudMsg.innerText = '[초대하기]를 보내거나 [연습하기]로 몸을 풀어보세요!';
+            hudMsg.innerText = '[초대하기]를 보내거나 [AI 연승 연습하기]를 눌러보세요!';
           }
           return;
         }
-
-        // 상대 입장 완료
         setPvpHandsEnabled(false);
-        centerBox.style.display = 'block';
-        pracBtn.style.display = 'none';
-        centerBtn.style.display = 'block';
+        centerBox.style.display = 'block'; pracBtn.style.display = 'none'; centerBtn.style.display = 'block';
         centerBtn.disabled = myReady;
         centerBtn.innerText = myReady ? '⏳ 상대방 시작 버튼 대기중...' : '🎮 게임 시작';
         centerBtn.onclick = pressPvpReady;
-
         if (myReady && !oppReady) centerMsg.innerText = `${oppName}님이 [게임 시작]을 누르길 기다리는 중...`;
         else if (!myReady && oppReady) centerMsg.innerText = `🎉 ${oppName}님이 준비 완료! [게임 시작]을 누르세요!`;
         else centerMsg.innerText = `🎉 상대방이 입장했습니다!\n양쪽 모두 [게임 시작]을 누르면 시작합니다.`;
-        hudMsg.className = 'hud-msg';
-        hudMsg.innerText = '중앙의 [게임 시작] 버튼을 눌러주세요!';
-
+        hudMsg.className = 'hud-msg'; hudMsg.innerText = '중앙의 [게임 시작] 버튼을 눌러주세요!';
         if (room.host_ready && room.guest_ready && isHost) {
           sb.from('rps_rooms').update({ status: 'countdown', host_choice: null, guest_choice: null }).eq('room_code', pvpRoomCode).then();
         }
       } else if (room.status === 'countdown') {
         centerBox.style.display = 'none';
-        if (pvpLastRound !== room.round_num) {
-          pvpLastRound = room.round_num;
-          startPvpCountdown();
-        }
+        if (pvpLastRound !== room.round_num) { pvpLastRound = room.round_num; startPvpCountdown(); }
       } else if (room.status === 'result') {
         showPvpResult(room);
       }
     }
-
     function setPvpHandsEnabled(en) {
       ['scissors', 'rock', 'paper'].forEach(k => {
         const b = document.getElementById('pvp-btn-' + k);
@@ -611,7 +849,7 @@
       clearInterval(pvpTimer);
       document.getElementById('pvp-center-box').style.display = 'none';
       const myHand = document.getElementById('pvp-my-hand'), oppHand = document.getElementById('pvp-opp-hand');
-      myHand.className = 'hand-bottom swinging'; oppHand.className = 'hand-top swinging';
+      myHand.className = 'hand-bottom beat-up'; oppHand.className = 'hand-top beat-up';
       myHand.innerText = '✊'; oppHand.innerText = '✊';
       const charEl = document.getElementById('pvp-center-char');
       charEl.className = 'result-char-stage'; charEl.innerHTML = '';
@@ -626,6 +864,10 @@
         sec -= 1;
         if (sec > 0) {
           timerEl.innerText = sec;
+          myHand.className = (sec % 2 === 1) ? 'hand-bottom beat-up' : 'hand-bottom beat-down';
+          oppHand.className = (sec % 2 === 1) ? 'hand-top beat-up' : 'hand-top beat-down';
+          if (sec === 2) speakChantWord('가위', false);
+          if (sec === 1) speakChantWord('바위', false);
           playTone(sec <= 2 ? 980 : 660, 0.12, 'triangle', 0.18);
         } else {
           clearInterval(pvpTimer); timerEl.style.display = 'none';
@@ -648,6 +890,7 @@
       const field = (pvpRole === 'host') ? { host_choice: choice } : { guest_choice: choice };
       await sb.from('rps_rooms').update(field).eq('room_code', pvpRoomCode);
     }
+
     function showPvpResult(room) {
       clearInterval(pvpTimer);
       document.getElementById('pvp-timer').style.display = 'none';
@@ -660,6 +903,7 @@
       myHandEl.innerText = myPick ? HANDS[myPick].emoji : '❌';
       oppHandEl.innerText = oppPick ? HANDS[oppPick].emoji : '❌';
       myHandEl.className = 'hand-bottom show'; oppHandEl.className = 'hand-top show';
+      speakChantWord('보!', true);
 
       const arenaEl = document.getElementById('pvp-arena');
       arenaEl.classList.remove('arena-shake'); void arenaEl.offsetWidth; arenaEl.classList.add('arena-shake');
@@ -672,8 +916,7 @@
       else if ((myPick === 'scissors' && oppPick === 'paper') || (myPick === 'rock' && oppPick === 'scissors') || (myPick === 'paper' && oppPick === 'rock')) outcome = 'win';
       else outcome = 'lose';
 
-      const alreadyAwarded = (pvpAwardedRound === room.round_num);
-      if (!alreadyAwarded) {
+      if (pvpAwardedRound !== room.round_num) {
         pvpAwardedRound = room.round_num;
         if (outcome === 'win') { playerState.pvp_win += 1; playerState.pvp_score += 30; }
         else if (outcome === 'lose') { playerState.pvp_loss += 1; }
@@ -687,7 +930,8 @@
         if (outcome === 'win') {
           hudMsg.className = 'hud-msg win'; hudMsg.innerText = '🎉 1:1 초청 승부 승리! (+30점)';
           charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
-          launchConfetti('pvp-confetti'); playWinFanfare();
+          triggerVictoryCeremony('pvp-confetti', 'pvp-arena', 'pvp-victory-banner');
+          playWinFanfare();
         } else if (outcome === 'lose') {
           hudMsg.className = 'hud-msg lose'; hudMsg.innerText = myPick ? '😭 아쉽게 패배했습니다...' : '⏰ 시간 초과 패배!';
           charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
@@ -696,19 +940,14 @@
           hudMsg.className = 'hud-msg draw'; hudMsg.innerText = '🤝 비겼습니다! (+5점)';
         }
 
-        // 모든 이벤트 후 중앙에 [다시 한판 하기] 버튼 생성
         setTimeout(() => {
-          const centerBox = document.getElementById('pvp-center-box');
-          const centerMsg = document.getElementById('pvp-center-msg');
-          const centerBtn = document.getElementById('pvp-center-btn');
+          const centerBox = document.getElementById('pvp-center-box'), centerMsg = document.getElementById('pvp-center-msg'), centerBtn = document.getElementById('pvp-center-btn');
           document.getElementById('pvp-practice-btn').style.display = 'none';
           centerBox.style.display = 'block';
           centerMsg.innerText = outcome === 'win' ? '🏆 멋진 승리였습니다!' : outcome === 'lose' ? '🔥 설욕전에 도전하세요!' : '🤝 막상막하 승부입니다!';
-          centerBtn.style.display = 'block';
-          centerBtn.disabled = false;
-          centerBtn.innerText = '🔄 다시 한판 하기';
-          centerBtn.onclick = resetPvpRound;
-        }, 1200);
+          centerBtn.style.display = 'block'; centerBtn.disabled = false;
+          centerBtn.innerText = '🔄 다시 한판 하기'; centerBtn.onclick = resetPvpRound;
+        }, 1400);
       }, 650);
     }
 
@@ -782,40 +1021,56 @@
 
     async function saveToServer() {
       if (!sb || !playerState.nickname) return;
-      await sb.from('rps_players').upsert({
+      const fullPayload = {
         player_id: playerState.player_id, nickname: playerState.nickname,
         best_streak: playerState.best_streak, total_score: playerState.total_score,
         win_count: playerState.win_count, loss_count: playerState.loss_count, draw_count: playerState.draw_count, play_count: playerState.play_count,
         pvp_win: playerState.pvp_win, pvp_loss: playerState.pvp_loss, pvp_draw: playerState.pvp_draw, pvp_score: playerState.pvp_score,
         updated_at: new Date().toISOString()
-      }, { onConflict: 'player_id' });
+      };
+      const res = await sb.from('rps_players').upsert(fullPayload, { onConflict: 'player_id' });
+      if (res.error) {
+        await sb.from('rps_players').upsert({
+          player_id: playerState.player_id, nickname: playerState.nickname,
+          best_streak: playerState.best_streak, total_score: playerState.total_score,
+          win_count: playerState.win_count, play_count: playerState.play_count,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'player_id' });
+      }
     }
 
     async function loadLeaderboards() {
       const soloBox = document.getElementById('solo-rank-list');
       const pvpBox = document.getElementById('pvp-rank-list');
-      if (!sb) return;
-
-      const { data: soloData } = await sb.from('rps_players')
-        .select('player_id, nickname, best_streak, total_score')
-        .order('total_score', { ascending: false }).order('best_streak', { ascending: false }).limit(10);
-      if (soloBox && soloData) {
-        soloBox.innerHTML = soloData.length === 0
+      let soloRows = [];
+      if (sb) {
+        const { data } = await sb.from('rps_players').select('player_id, nickname, best_streak, total_score').order('total_score', { ascending: false }).order('best_streak', { ascending: false }).limit(10);
+        if (data) soloRows = data;
+      }
+      if (playerState.nickname && !soloRows.some(r => r.player_id === playerState.player_id)) {
+        soloRows.push({ player_id: playerState.player_id, nickname: playerState.nickname, best_streak: playerState.best_streak, total_score: playerState.total_score });
+        soloRows.sort((a, b) => (b.total_score || 0) - (a.total_score || 0) || (b.best_streak || 0) - (a.best_streak || 0));
+        soloRows = soloRows.slice(0, 10);
+      }
+      if (soloBox) {
+        soloBox.innerHTML = soloRows.length === 0
           ? '<p style="font-size:12px; color:#64748b; text-align:center; padding:8px;">첫 기록의 주인공이 되어보세요!</p>'
-          : soloData.map((r, i) => {
+          : soloRows.map((r, i) => {
               const isMe = r.player_id === playerState.player_id;
               const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}위`;
-              return `<div class="rank-row ${isMe ? 'me' : ''}"><span><strong>${medal}</strong> ${r.nickname} ${isMe ? '(나)' : ''}</span><span style="color:#dc2626; font-weight:900;">최고 ${r.best_streak}연승 · ${(r.total_score || 0).toLocaleString()}점</span></div>`;
+              return `<div class="rank-row ${isMe ? 'me' : ''}"><span><strong>${medal}</strong> ${r.nickname} ${isMe ? '(나)' : ''}</span><span style="color:#dc2626; font-weight:900;">최고 ${r.best_streak || 0}연승 · ${(r.total_score || 0).toLocaleString()}점</span></div>`;
             }).join('');
       }
 
-      const { data: pvpDataList } = await sb.from('rps_players')
-        .select('player_id, nickname, pvp_win, pvp_loss, pvp_score')
-        .order('pvp_score', { ascending: false }).order('pvp_win', { ascending: false }).limit(10);
-      if (pvpBox && pvpDataList) {
-        pvpBox.innerHTML = pvpDataList.length === 0
+      let pvpRows = [];
+      if (sb) {
+        const { data } = await sb.from('rps_players').select('player_id, nickname, pvp_win, pvp_loss, pvp_score').order('pvp_score', { ascending: false }).order('pvp_win', { ascending: false }).limit(10);
+        if (data) pvpRows = data;
+      }
+      if (pvpBox) {
+        pvpBox.innerHTML = pvpRows.length === 0
           ? '<p style="font-size:12px; color:#94a3b8; text-align:center; padding:8px;">첫 1:1 승부 랭킹에 도전하세요!</p>'
-          : pvpDataList.map((r, i) => {
+          : pvpRows.map((r, i) => {
               const isMe = r.player_id === playerState.player_id;
               const medal = i === 0 ? '👑' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}위`;
               return `<div class="rank-row ${isMe ? 'me' : ''}"><span><strong>${medal}</strong> ${r.nickname} ${isMe ? '(나)' : ''}</span><span style="color:#38bdf8; font-weight:900;">${r.pvp_win || 0}승 ${r.pvp_loss || 0}패 · ${(r.pvp_score || 0).toLocaleString()}점</span></div>`;
