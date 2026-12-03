@@ -504,15 +504,9 @@
       if (playerState.nickname) {
         document.getElementById('nick-input').value = playerState.nickname;
         showGameScreen();
-        if (roomParam || savedRoom) {
-          document.getElementById('tab-solo').classList.remove('active');
-          document.getElementById('tab-pvp').classList.add('active');
-          await syncFromServer();
-          await joinPvpRoom(roomParam || savedRoom);
-        } else {
-          if (savedTab === 'pvp') switchMode('pvp');
-          await syncFromServer();
-        }
+        if (roomParam || savedRoom || savedTab === 'pvp') switchMode('pvp');
+        await syncFromServer();
+        if (roomParam || savedRoom) await joinPvpRoom(roomParam || savedRoom);
       }
       delete document.documentElement.dataset.boot;
       await loadLeaderboards();
