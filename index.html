@@ -504,6 +504,7 @@
       if (playerState.nickname) {
         document.getElementById('nick-input').value = playerState.nickname;
         showGameScreen();
+        if (sessionStorage.getItem('rps_active_title')) document.getElementById('pvp-room-title').innerText = sessionStorage.getItem('rps_active_title');
         if (roomParam || savedRoom || savedTab === 'pvp') switchMode('pvp');
         await syncFromServer();
         if (roomParam || savedRoom) await joinPvpRoom(roomParam || savedRoom);
@@ -741,6 +742,7 @@
 
     function enterPvpBattle(room) {
       sessionStorage.setItem('rps_active_room', room.room_code);
+      sessionStorage.setItem('rps_active_title', room.room_title || '전설의 승부사');
       pvpRoomCode = room.room_code;
       pvpLastRound = 0; pvpAwardedRound = 0; isRoomPractice = false;
       clearInterval(lobbyPollTimer);
@@ -1034,6 +1036,7 @@
 
     async function leavePvpRoom() {
       sessionStorage.removeItem('rps_active_room');
+      sessionStorage.removeItem('rps_active_title');
       clearInterval(pvpTimer); pvpTimer = null; isRoomPractice = false; isBusy = false; lastNotifiedGuestId = '';
       const closingCode = pvpRoomCode;
       const prevRole = pvpRole;
