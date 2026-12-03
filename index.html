@@ -522,7 +522,7 @@
     }
 
     function switchMode(mode) {
-      sessionStorage.setItem('rps_last_mode', mode);
+      sessionStorage.setItem('rps_active_tab', mode);
       document.getElementById('tab-solo').classList.toggle('active', mode === 'solo');
       document.getElementById('tab-pvp').classList.toggle('active', mode === 'pvp');
       document.getElementById('solo-section').style.display = (mode === 'solo') ? 'block' : 'none';
