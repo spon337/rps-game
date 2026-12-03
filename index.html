@@ -108,7 +108,7 @@
   .hand-bottom.show { opacity: 1; transform: translate3d(-50%, 0px, 0) rotate(0deg) scale(1.14); }
   /* 우측 결과 캐릭터 배치 */
   .result-char-stage { position: absolute; top: 52%; right: 6px; left: auto; transform: translateY(-50%) scale(0); width: 114px; height: 114px; z-index: 12; pointer-events: none; transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .result-char-stage svg { width: 114px; height: 114px; }
+  .result-char-stage img { width: 122px; height: 122px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
   .result-char-stage.show { transform: translateY(-50%) scale(1); }
   .char-win-anim { animation: rightHurray 0.36s infinite alternate ease-in-out; }
   @keyframes rightHurray { 0% { transform: translateY(-44%) scale(1) rotate(-4deg); } 100% { transform: translateY(-62%) scale(1.09) rotate(4deg); } }
@@ -324,31 +324,10 @@
 
     function getCharSvg(state) {
       if (state === 'win') {
-        return `<svg viewBox="0 0 160 160" width="114" height="114">
-          <text x="14" y="42" font-size="22">✨</text><text x="124" y="38" font-size="22">⭐</text>
-          <path d="M56 32 L64 16 L80 28 L96 16 L104 32 Z" fill="#facc15" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M52 102 Q24 72 22 44 M108 102 Q136 72 138 44" stroke="#fde047" stroke-width="15" stroke-linecap="round" fill="none"/>
-          <path d="M52 102 Q24 72 22 44 M108 102 Q136 72 138 44" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <circle cx="22" cy="42" r="9" fill="#fde047" stroke="#0f172a" stroke-width="3.5"/><circle cx="138" cy="42" r="9" fill="#fde047" stroke="#0f172a" stroke-width="3.5"/>
-          <rect x="52" y="96" width="56" height="44" rx="18" fill="#3b82f6" stroke="#0f172a" stroke-width="4"/>
-          <path d="M72 96 L80 112 L88 96" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
-          <circle cx="80" cy="66" r="34" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
-          <ellipse cx="58" cy="72" rx="6" ry="4" fill="#fb7185" opacity="0.75"/><ellipse cx="102" cy="72" rx="6" ry="4" fill="#fb7185" opacity="0.75"/>
-          <path d="M62 62 Q68 53 74 62 M86 62 Q92 53 98 62" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M67 74 Q80 92 93 74 Z" fill="#ef4444" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
-        </svg>`;
+        return `<img src="win_char.png" alt="승리" />`;
       }
       if (state === 'lose') {
-        return `<svg viewBox="0 0 160 160" width="114" height="114">
-          <text x="64" y="26" font-size="24">🌧️</text>
-          <path d="M52 106 Q36 126 42 144 M108 106 Q124 126 118 144" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" fill="none"/>
-          <path d="M52 106 Q36 126 42 144 M108 106 Q124 126 118 144" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <rect x="52" y="100" width="56" height="42" rx="18" fill="#64748b" stroke="#0f172a" stroke-width="4"/>
-          <circle cx="80" cy="72" r="34" fill="#e2e8f0" stroke="#0f172a" stroke-width="4"/>
-          <path d="M60 64 L71 70 L60 76 M100 64 L89 70 L100 76" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M62 77 Q56 105 60 132 M98 77 Q104 105 100 132" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none"/>
-          <path d="M69 89 Q80 80 91 89" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
-        </svg>`;
+        return `<img src="lose_char.png" alt="패배" />`;
       }
       return '';
     }
