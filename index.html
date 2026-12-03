@@ -462,6 +462,7 @@
     async function saveSettings() {
       const nextNick = document.getElementById('setting-nick-input').value.trim().slice(0, 12);
       if (!nextNick) { alert('닉네임을 입력해 주세요!'); return; }
+      if (await isDuplicateNickname(nextNick)) { alert('이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해 주세요!'); return; }
       playerState.nickname = nextNick;
       voiceGender = tempVoiceGender;
       localStorage.setItem('rps_voice_gender', voiceGender);
@@ -492,6 +493,26 @@
       }
       await loadLeaderboards();
     });
+
+    async function isDuplicateNickname(nick) {
+      if (!sb) return false;
+      const { data } = await sb.from('rps_players')
+        .select('player_id')
+        .eq('nickname', nick)
+        .neq('player_id', playerState.player_id)
+        .limit(1);
+      return data && data.length > 0;
+    }
+
+    async function enterGame() {
+      const nick = document.getElementById('nick-input').value.trim().slice(0, 12);
+      if (!nick) { alert('사용할 닉네임을 입력해 주세요!'); return; }
+      if (await isDuplicateNickname(nick)) { alert('이미 사용 중인 닉네임입니다. 다른 닉네임을 입력해 주세요!'); return; }
+      playerState.nickname = nick; saveLocalState(); showGameScreen();
+      await saveToServer(); await loadLeaderboards();
+      const roomParam = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
+      if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
+    }
 
     function showGameScreen() {
       document.getElementById('entry-view').style.display = 'none';
@@ -794,6 +815,7 @@
         playJoinChime();
         showToast(`🎉 ${oppName || '상대방'}님이 입장했습니다!`);
       }
+      if (!oppId) lastNotifiedGuestId = '';
 
       if (oppId && isRoomPractice) {
         isRoomPractice = false; isBusy = false;
@@ -996,12 +1018,24 @@
       sessionStorage.removeItem('rps_active_room');
       clearInterval(pvpTimer); pvpTimer = null; isRoomPractice = false; isBusy = false; lastNotifiedGuestId = '';
       const closingCode = pvpRoomCode;
-      const wasHost = (pvpRole === 'host');
+      const prevRole = pvpRole;
       if (pvpChannel && sb) {
         try { await sb.removeChannel(pvpChannel); } catch (e) {}
       }
-      if (sb && closingCode && wasHost) {
-        await sb.from('rps_rooms').delete().eq('room_code', closingCode);
+      if (sb && closingCode) {
+        if (prevRole === 'host') {
+          await sb.from('rps_rooms').delete().eq('room_code', closingCode);
+        } else if (prevRole === 'guest') {
+          await sb.from('rps_rooms').update({
+            status: 'waiting',
+            guest_id: null,
+            guest_name: null,
+            guest_ready: false,
+            host_ready: false,
+            host_choice: null,
+            guest_choice: null
+          }).eq('room_code', closingCode);
+        }
       }
       pvpChannel = null; pvpRoomCode = ''; pvpRole = '';
       if (location.search.includes('room=')) history.replaceState(null, '', location.pathname);
