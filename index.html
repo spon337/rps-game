@@ -486,6 +486,7 @@
       if (playerState.nickname) {
         document.getElementById('nick-input').value = playerState.nickname;
         showGameScreen();
+        if (roomParam || savedRoom || savedTab === 'pvp') switchMode('pvp');
         await syncFromServer();
         if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
         else if (savedRoom) { switchMode('pvp'); await joinPvpRoom(savedRoom); }
