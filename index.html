@@ -638,7 +638,8 @@
         .select('*')
         .eq('status', 'waiting')
         .is('guest_id', null)
-        .limit(15);
+        .neq('host_id', playerState.player_id)
+        .limit(10);
 
       if (error || !data || data.length === 0) {
         cachedOpenTitles = [];
@@ -659,6 +660,13 @@
 
     async function createPvpRoom() {
       if (!sb) { alert('DB 연결을 확인해 주세요.'); return; }
+      await sb.from('rps_rooms').delete().eq('host_id', playerState.player_id).eq('status', 'waiting');
+      await sb.from('rps_rooms').update({ status: 'closed' }).eq('host_id', playerState.player_id).eq('status', 'waiting');
+      const titleInput = document.getElementById('pvp-title-input').value.trim();
+      await sb.from('rps_rooms').delete().eq('host_id', playerState.player_id).eq('status', 'waiting');
+      // 내가 기존에 열어둔 대기방이 있다면 먼저 정리 (유령방 중복 방지)
+      await sb.from('rps_rooms').update({ status: 'closed' }).eq('host_id', playerState.player_id).eq('status', 'waiting');
+
       const titleInput = document.getElementById('pvp-title-input').value.trim();
       const roomTitle = titleInput || generateUniqueRoomTitle();
       const code = Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -993,11 +1001,13 @@
 
     async function leavePvpRoom() {
       clearInterval(pvpTimer); pvpTimer = null; isRoomPractice = false; isBusy = false; lastNotifiedGuestId = '';
+      const closingCode = pvpRoomCode;
+      const wasHost = (pvpRole === 'host');
       if (pvpChannel && sb) {
         try { await sb.removeChannel(pvpChannel); } catch (e) {}
-        if (pvpRole === 'host' && pvpRoomCode) {
-          await sb.from('rps_rooms').update({ status: 'closed' }).eq('room_code', pvpRoomCode);
-        }
+      }
+      if (sb && closingCode && wasHost) {
+        await sb.from('rps_rooms').delete().eq('room_code', closingCode);
       }
       pvpChannel = null; pvpRoomCode = ''; pvpRole = '';
       if (location.search.includes('room=')) history.replaceState(null, '', location.pathname);
@@ -1006,8 +1016,15 @@
       document.getElementById('pvp-lobby-box').style.display = 'block';
       document.getElementById('pvp-center-box').style.display = 'none';
       setPvpHandsEnabled(false);
-      loadOpenRooms();
+      await loadOpenRooms();
     }
+
+    window.addEventListener('beforeunload', () => {
+      if (sb && pvpRoomCode && pvpRole === 'host') {
+        sb.from('rps_rooms').delete().eq('room_code', pvpRoomCode).then();
+      }
+    });
+
     async function syncFromServer() {
       if (!sb || !playerState.player_id) return;
       const { data } = await sb.from('rps_players').select('*').eq('player_id', playerState.player_id).maybeSingle();
