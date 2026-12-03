@@ -157,7 +157,23 @@
 
   .toast-popup { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(15, 23, 42, 0.95); color: #fef08a; padding: 11px 18px; border-radius: 24px; font-size: 13.5px; font-weight: 600; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 9999; white-space: nowrap; }
   .toast-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  html[data-boot="pvp"] #solo-section,
+  html[data-boot="room"] #solo-section,
+  html[data-boot="room"] #mode-tabs,
+  html[data-boot="room"] #pvp-lobby-box { display: none !important; }
+  html[data-boot="pvp"] #pvp-section,
+  html[data-boot="room"] #pvp-section,
+  html[data-boot="room"] #pvp-battle-box { display: block !important; }
 </style>
+<script>
+  (function(){
+    var r = new URLSearchParams(location.search).get('room') || sessionStorage.getItem('rps_active_room');
+    var t = sessionStorage.getItem('rps_active_tab');
+    if (r) document.documentElement.dataset.boot = 'room';
+    else if (t === 'pvp') document.documentElement.dataset.boot = 'pvp';
+  })();
+</script>
 </head>
 <body>
   <div id="app-shell" class="app-shell">
@@ -486,11 +502,15 @@
       if (playerState.nickname) {
         document.getElementById('nick-input').value = playerState.nickname;
         showGameScreen();
-        if (roomParam || savedRoom || savedTab === 'pvp') switchMode('pvp');
-        await syncFromServer();
-        if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
-        else if (savedRoom) { switchMode('pvp'); await joinPvpRoom(savedRoom); }
-        else if (savedTab === 'pvp') { switchMode('pvp'); }
+        if (roomParam || savedRoom) {
+          document.getElementById('tab-solo').classList.remove('active');
+          document.getElementById('tab-pvp').classList.add('active');
+          await syncFromServer();
+          await joinPvpRoom(roomParam || savedRoom);
+        } else {
+          if (savedTab === 'pvp') switchMode('pvp');
+          await syncFromServer();
+        }
       }
       await loadLeaderboards();
     });
