@@ -454,11 +454,24 @@ function playTone(freq, dur, type = 'sine', vol = 0.15) {
       updateStatUI();
     }
 
+    // 1. 모드 전환 시 혼자하기 버튼 잠금 무조건 해제
     function switchMode(mode) {
       document.getElementById('tab-solo').classList.toggle('active', mode === 'solo');
       document.getElementById('tab-pvp').classList.toggle('active', mode === 'pvp');
       document.getElementById('solo-section').style.display = (mode === 'solo') ? 'block' : 'none';
       document.getElementById('pvp-section').style.display = (mode === 'pvp') ? 'block' : 'none';
+
+      if (mode === 'solo') {
+        resetSoloButtons();
+      }
+    }
+
+    // 혼자하기 구역 내 모든 가위/바위/보/시작 버튼 잠금 해제 헬퍼
+    function resetSoloButtons() {
+      const soloBtns = document.querySelectorAll('#solo-section button');
+      soloBtns.forEach(btn => {
+        btn.disabled = false;
+      });
     }
 
     function updateStatUI() {
@@ -805,28 +818,51 @@ async function startPvpGame() {
     .eq('room_code', pvpRoomCode);
 }
 
-// 4. 카톡에서 브라우저로 복귀했을 때 실시간 채널 재연결 및 최신 상태 즉시 동기화
-document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState === 'visible' && pvpRoomCode && sb) {
-    // 끊어졌을 수 있는 실시간 채널 재구독
-    if (pvpChannel && pvpChannel.state !== 'joined') {
-      pvpChannel.subscribe();
-    }
-    // DB에서 최신 방 상태 즉시 조회하여 화면 갱신
-    const { data: room } = await sb.from('rps_rooms')
-      .select('*')
-      .eq('room_code', pvpRoomCode)
-      .maybeSingle();
-    if (room) syncPvpState(room);
-  }
-});
+    // 2. 카톡에서 브라우저로 복귀 시 기존 깨진 채널 제거 후 새로 구독 + DB 최신화
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState === 'visible' && pvpRoomCode && sb) {
+        try {
+          if (pvpChannel) {
+            await sb.removeChannel(pvpChannel);
+            pvpChannel = null;
+          }
+          // enterPvpBattle과 동일한 방식으로 실시간 채널 새로 구독
+          pvpChannel = sb.channel('pvp_' + pvpRoomCode)
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'rps_rooms', filter: 'room_code=eq.' + pvpRoomCode },
+              payload => { if (payload.new) syncPvpState(payload.new); })
+            .subscribe();
+        } catch (e) {}
 
-    function leavePvpRoom() {
+        const { data: room } = await sb.from('rps_rooms')
+          .select('*')
+          .eq('room_code', pvpRoomCode)
+          .maybeSingle();
+        if (room) syncPvpState(room);
+      }
+    });
+
+    // 3. 방 나가기 시 채널·변수·버튼 상태 완전 초기화
+    async function leavePvpRoom() {
       clearInterval(pvpTimer);
-      if (pvpChannel) sb.removeChannel(pvpChannel);
+      pvpTimer = null;
+      if (pvpChannel && sb) {
+        try { await sb.removeChannel(pvpChannel); } catch (e) {}
+      }
+      pvpChannel = null;
       pvpRoomCode = '';
+
       document.getElementById('pvp-battle-box').style.display = 'none';
       document.getElementById('pvp-lobby-box').style.display = 'block';
+
+      // PvP 버튼 및 혼자하기 버튼 잠금 모두 초기화
+      ['pvp-btn-scissors', 'pvp-btn-rock', 'pvp-btn-paper'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
+      });
+      const readyBtn = document.getElementById('pvp-ready-btn');
+      if (readyBtn) readyBtn.disabled = false;
+
+      resetSoloButtons();
     }
 
     async function syncFromServer() {
