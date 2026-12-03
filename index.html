@@ -474,6 +474,8 @@
     }
     window.addEventListener('DOMContentLoaded', async () => {
       const roomParam = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
+      const savedTab = sessionStorage.getItem('rps_active_tab') || 'solo';
+      const savedRoom = sessionStorage.getItem('rps_active_room') || '';
       let savedId = localStorage.getItem('rps_player_id');
       if (!savedId) { savedId = 'p_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8); localStorage.setItem('rps_player_id', savedId); }
       playerState.player_id = savedId;
@@ -485,18 +487,11 @@
         showGameScreen();
         await syncFromServer();
         if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
+        else if (savedRoom) { switchMode('pvp'); await joinPvpRoom(savedRoom); }
+        else if (savedTab === 'pvp') { switchMode('pvp'); }
       }
       await loadLeaderboards();
     });
-
-    async function enterGame() {
-      const nick = document.getElementById('nick-input').value.trim().slice(0, 12);
-      if (!nick) { alert('사용할 닉네임을 입력해 주세요!'); return; }
-      playerState.nickname = nick; saveLocalState(); showGameScreen();
-      await saveToServer(); await loadLeaderboards();
-      const roomParam = (new URLSearchParams(location.search).get('room') || '').trim().toUpperCase();
-      if (roomParam) { switchMode('pvp'); await joinPvpRoom(roomParam); }
-    }
 
     function showGameScreen() {
       document.getElementById('entry-view').style.display = 'none';
@@ -506,6 +501,7 @@
     }
 
     function switchMode(mode) {
+      sessionStorage.setItem('rps_last_mode', mode);
       document.getElementById('tab-solo').classList.toggle('active', mode === 'solo');
       document.getElementById('tab-pvp').classList.toggle('active', mode === 'pvp');
       document.getElementById('solo-section').style.display = (mode === 'solo') ? 'block' : 'none';
@@ -705,6 +701,7 @@
     }
 
     function enterPvpBattle(room) {
+      sessionStorage.setItem('rps_active_room', room.room_code);
       pvpRoomCode = room.room_code;
       pvpLastRound = 0; pvpAwardedRound = 0; isRoomPractice = false;
       clearInterval(lobbyPollTimer);
@@ -713,6 +710,7 @@
       document.getElementById('pvp-battle-box').style.display = 'block';
       document.getElementById('pvp-room-title').innerText = room.room_title || '전설의 승부사';
       document.getElementById('practice-badge').style.display = 'none';
+      history.replaceState(null, '', location.pathname + '?room=' + pvpRoomCode);
 
       if (pvpChannel) sb.removeChannel(pvpChannel);
       pvpChannel = sb.channel('pvp_' + pvpRoomCode)
@@ -995,6 +993,7 @@
     });
 
     async function leavePvpRoom() {
+      sessionStorage.removeItem('rps_active_room');
       clearInterval(pvpTimer); pvpTimer = null; isRoomPractice = false; isBusy = false; lastNotifiedGuestId = '';
       const closingCode = pvpRoomCode;
       const wasHost = (pvpRole === 'host');
@@ -1013,12 +1012,6 @@
       setPvpHandsEnabled(false);
       await loadOpenRooms();
     }
-
-    window.addEventListener('beforeunload', () => {
-      if (sb && pvpRoomCode && pvpRole === 'host') {
-        sb.from('rps_rooms').delete().eq('room_code', pvpRoomCode).then();
-      }
-    });
 
     async function syncFromServer() {
       if (!sb || !playerState.player_id) return;
