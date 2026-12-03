@@ -186,6 +186,7 @@
 </head>
 <body>
   <div id="app-shell" class="app-shell">
+    <script>if (document.documentElement.dataset.boot) document.getElementById('app-shell').classList.add('pvp-theme');</script>
     <div class="header">
       <div class="header-icons">✌️✊🖐️</div>
       <button type="button" id="sound-toggle" class="sound-btn" onclick="toggleSound()">🔊 효과음 ON</button>
@@ -263,7 +264,7 @@
 
         <div id="pvp-battle-box" style="display:none;">
           <div class="room-bar">
-          <div class="room-title-line">방이름 - <strong id="pvp-room-title">&nbsp;</strong></div>
+          <div id="pvp-room-title-line" class="room-title-line" style="visibility:hidden;">방이름 - <strong id="pvp-room-title">&nbsp;</strong></div>
             <div class="room-btn-row">
               <button type="button" class="room-big-btn invite" onclick="sharePvpLink()">📢 초대하기</button>
               <button type="button" class="room-big-btn leave" onclick="leavePvpRoom()">🚪 방 나가기</button>
@@ -757,6 +758,7 @@
       document.getElementById('pvp-lobby-box').style.display = 'none';
       document.getElementById('pvp-battle-box').style.display = 'block';
       document.getElementById('pvp-room-title').innerText = room.room_title || '전설의 승부사';
+      document.getElementById('pvp-room-title-line').style.visibility = 'visible';
       document.getElementById('practice-badge').style.display = 'none';
       history.replaceState(null, '', location.pathname + '?room=' + pvpRoomCode);
 
