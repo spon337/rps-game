@@ -163,12 +163,14 @@
   html.has-user #entry-view { display: none !important; }
   html.has-user #game-view { display: flex !important; }
   html[data-boot], html[data-boot] body { background: #0f172a !important; }
+  html[data-boot] .tab-btn { transition: none !important; }
   html[data-boot] #solo-section { display: none !important; }
   html[data-boot] #pvp-section { display: block !important; }
   html[data-boot="room"] #mode-tabs,
   html[data-boot="room"] #pvp-lobby-box { display: none !important; }
   html[data-boot="room"] #pvp-battle-box,
-  html[data-boot="room"] #pvp-center-box { display: block !important; }
+  html[data-boot="room"] #pvp-center-box,
+  html[data-boot="room"] #pvp-practice-btn { display: block !important; }
 </style>
 <script>
   (function(){
@@ -211,6 +213,7 @@
         <button type="button" id="tab-solo" class="tab-btn active" onclick="switchMode('solo')">🤖 AI 연승 도전</button>
         <button type="button" id="tab-pvp" class="tab-btn pvp-tab" onclick="switchMode('pvp')">⚔️ 초청 승부</button>
       </div>
+      <script>if (document.documentElement.dataset.boot) { document.getElementById('tab-solo').classList.remove('active'); document.getElementById('tab-pvp').classList.add('active'); }</script>
 
       <div id="solo-section">
         <div class="score-grid">
