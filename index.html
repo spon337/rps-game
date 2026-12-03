@@ -294,7 +294,8 @@
   <div id="toast-msg" class="toast-popup"></div>
   <script src="supabase.min.js"></script>
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
+    const SB_ID = 'xqmewwygavkqyxenkunv';
+    const SUPABASE_URL = 'https://' + SB_ID + '.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_h9DiJFft5Jz4_qj_QX2fug_WBK9jqEt';
     let sb = null;
     try { if (SUPABASE_URL.startsWith('https://')) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) {}
