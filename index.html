@@ -663,11 +663,6 @@
       await sb.from('rps_rooms').delete().eq('host_id', playerState.player_id).eq('status', 'waiting');
       await sb.from('rps_rooms').update({ status: 'closed' }).eq('host_id', playerState.player_id).eq('status', 'waiting');
       const titleInput = document.getElementById('pvp-title-input').value.trim();
-      await sb.from('rps_rooms').delete().eq('host_id', playerState.player_id).eq('status', 'waiting');
-      // 내가 기존에 열어둔 대기방이 있다면 먼저 정리 (유령방 중복 방지)
-      await sb.from('rps_rooms').update({ status: 'closed' }).eq('host_id', playerState.player_id).eq('status', 'waiting');
-
-      const titleInput = document.getElementById('pvp-title-input').value.trim();
       const roomTitle = titleInput || generateUniqueRoomTitle();
       const code = Math.random().toString(36).substring(2, 6).toUpperCase();
 
