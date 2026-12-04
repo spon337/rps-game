@@ -239,6 +239,21 @@
     85%  { transform: scale(0.95) rotate(-2deg); opacity: 1; }
     100% { transform: scale(1) rotate(0deg); opacity: 1; }
   }
+  /* VICTORY 배지를 경기장 정중앙으로 이동 & 크기 확대 */
+  .victory-banner {
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    padding: 10px 24px !important;
+    letter-spacing: 1px !important;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85), 0 0 18px rgba(250, 204, 21, 0.95) !important;
+    z-index: 22 !important;
+    white-space: nowrap !important;
+  }
 </style>
 <script>
   (function(){
@@ -892,6 +907,40 @@
         setTimeout(() => modeTabs.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       }
     }
+    function playWinFanfare() {
+      if (!soundOn) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        setTimeout(() => {
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+            setTimeout(() => playTone(f, 0.36, 'triangle', 0.34), i * 85);
+          });
+          const bufSize = Math.floor(audioCtx.sampleRate * 0.12);
+          const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+          for (let c = 0; c < 18; c++) {
+            const delay = 0.06 + c * 0.08;
+            const src = audioCtx.createBufferSource();
+            const band = audioCtx.createBiquadFilter();
+            const cGain = audioCtx.createGain();
+            src.buffer = noiseBuf;
+            band.type = 'bandpass';
+            band.frequency.value = 1300 + Math.random() * 700;
+            band.Q.value = 1.6;
+            cGain.gain.setValueAtTime(0.32, now + delay);
+            cGain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.11);
+            src.connect(band);
+            band.connect(cGain);
+            cGain.connect(audioCtx.destination);
+            src.start(now + delay);
+          }
+        }, 200);
+      } catch (e) {}
+    }
+    
     function playRound(myChoice) {
       if (isBusy) return;
       isBusy = true;
@@ -955,11 +1004,18 @@
     async function loadOpenRooms() {
       const box = document.getElementById('open-rooms-list');
       if (!sb || !box) return;
+      const cutoffIso = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+
+      // 15분 이상 방치된 유령 방은 자동 종료 처리
+      await sb.from('rps_rooms').update({ status: 'closed' }).eq('status', 'waiting').lt('created_at', cutoffIso);
+
       const { data, error } = await sb.from('rps_rooms')
         .select('*')
         .eq('status', 'waiting')
         .is('guest_id', null)
         .neq('host_id', playerState.player_id)
+        .gte('created_at', cutoffIso)
+        .order('created_at', { ascending: false })
         .limit(10);
 
       if (error || !data || data.length === 0) {
@@ -1126,10 +1182,8 @@
           updateStatUI();
           saveLocalState();
           isBusy = false;
-          await saveToServer();
-          await loadLeaderboards();
 
-          // 연습 1판 종료 후 상대가 아직 없으면 다시 [AI와 연습하기] 버튼 표시
+          // 통신 상태와 무관하게 1.1초 뒤 [AI와 계속 연습하기] 버튼 100% 표시
           setTimeout(() => {
             if (!isRoomPractice) return;
             isRoomPractice = false;
@@ -1144,7 +1198,12 @@
               pracBtn.style.display = 'block';
               pracBtn.innerText = '🤖 AI와 계속 연습하기';
             }
-          }, 1200);
+          }, 1100);
+
+          try {
+            await saveToServer();
+            await loadLeaderboards();
+          } catch (e) {}
         }
       );
     }
