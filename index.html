@@ -892,7 +892,54 @@
         setTimeout(() => modeTabs.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       }
     }
+    function playRound(myChoice) {
+      if (isBusy) return;
+      isBusy = true;
+      setSoloHandsEnabled(false);
 
+      const hudMsg = document.getElementById('hud-msg');
+      const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
+
+      runThreeBeatSwing(
+        document.getElementById('my-hand'), document.getElementById('opp-hand'),
+        document.getElementById('center-char'), document.getElementById('solo-arena'),
+        hudMsg, '', myChoice, cpuChoice,
+        async () => {
+          playerState.play_count += 1;
+          const charEl = document.getElementById('center-char');
+          if (myChoice === cpuChoice) {
+            playerState.draw_count += 1;
+            hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 무승부! (${playerState.current_streak}연승 유지)`;
+            playTone(480, 0.18);
+          } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
+            playerState.current_streak += 1; playerState.win_count += 1;
+            if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
+            const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
+            hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 승리! AI ${playerState.current_streak}연승 (+${gained}점)`;
+            charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
+            triggerVictoryCeremony('confetti-canvas', 'solo-arena', 'solo-victory-banner');
+            playWinFanfare();
+          } else {
+            playerState.current_streak = 0; playerState.loss_count += 1;
+            hudMsg.className = 'hud-msg lose'; hudMsg.innerText = '😭 패배! 다시 도전해 보세요.';
+            charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
+            playLoseSound();
+          }
+
+          updateStatUI(); saveLocalState(); isBusy = false;
+          await saveToServer(); await loadLeaderboards();
+
+          setTimeout(() => {
+            const startBox = document.getElementById('solo-start-box');
+            const startBtn = document.getElementById('solo-start-btn');
+            if (startBox && startBtn) {
+              startBtn.innerText = '🔄 다시 하기';
+              startBox.style.display = 'flex';
+            }
+          }, 1200);
+        }
+      );
+    }
     function generateUniqueRoomTitle() {
       const prefixes = ['피튀기는', '자존심 건', '주먹만 믿는', '연승 파괴자', '전설의', '무자비한', '초고수 전용', '손모가지 건', '짜릿한', '한방 역전', '불꽃 튀는', '진검승부'];
       const suffixes = ['1:1 단판 승부!', '가위바위보 혈투장', '맞대결 덤벼라!', '챔피언 결정전', '최후의 결투장', '스피드 한판승!', '승부사 집합소', '끝장 대결방', '쫄지 말고 입장!', '가위바위보 정면승부', '자존심 대격돌!', '왕좌 쟁탈전'];
@@ -1057,15 +1104,6 @@
           }
           updateStatUI(); saveLocalState(); isBusy = false;
           await saveToServer(); await loadLeaderboards();
-      setSoloHandsEnabled(false);
-        setTimeout(() => {
-          const startBox = document.getElementById('solo-start-box');
-          const startBtn = document.getElementById('solo-start-btn');
-          if (startBox && startBtn) {
-            startBtn.innerText = '🔄 다시 하기';
-            startBox.style.display = 'flex';
-          }
-        }, 1200);
       });
     }
 
