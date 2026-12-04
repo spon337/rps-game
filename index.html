@@ -53,7 +53,7 @@
   .room-big-btn.invite { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); box-shadow: 0 3px 8px rgba(22, 163, 74, 0.35); }
   .room-big-btn.leave { background: #475569; }
   /* 경기장 무대 (초청승부·AI연승도전 모두 동일한 클래식 그린 테이블 + 1.5px 외곽선 통일) */
-  .arena-stage { position: relative; height: 280px; width: 100%; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); border: 1.5px solid #22c55e; box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.7), 0 4px 10px rgba(15, 23, 42, 0.22); border-radius: 16px; overflow: hidden; margin-bottom: 8px; transition: box-shadow 0.3s, border-color 0.3s; }
+  .arena-stage { position: relative; height: 335px; width: 100%; background: radial-gradient(circle at center, #15803d 0%, #14532d 85%, #052e16 100%); border: 1.5px solid #22c55e; box-shadow: inset 0 0 25px rgba(5, 46, 22, 0.7), 0 4px 10px rgba(15, 23, 42, 0.22); border-radius: 16px; overflow: hidden; margin-bottom: 8px; transition: box-shadow 0.3s, border-color 0.3s; }
   .arena-stage.victory-glow { box-shadow: inset 0 0 35px rgba(250, 204, 21, 0.85), 0 0 24px rgba(250, 204, 21, 0.9); border-color: #facc15; }
   .arena-shake { animation: stageShake 0.28s ease-in-out; }
   @keyframes stageShake { 0%, 100% { transform: translate(0,0); } 25% { transform: translate(-4px, 4px); } 50% { transform: translate(4px, -3px); } 75% { transform: translate(-3px, -2px); } }
@@ -110,42 +110,34 @@
   .result-char-stage { position: absolute; top: 52%; right: 6px; left: auto; transform: translateY(-50%) scale(0); width: 114px; height: 114px; z-index: 12; pointer-events: none; transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .result-char-stage img { width: 122px; height: 122px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
   .result-char-stage.show { transform: translateY(-50%) scale(1); }
-    /* 뾰족 별 모양 폭발 말풍선 (승 / 패) */
-  .spiky-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 66px;
-    height: 66px;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: -1px;
-    clip-path: polygon(
-      50% 0%, 63% 16%, 84% 7%, 82% 28%, 100% 38%,
-      86% 54%, 98% 74%, 77% 76%, 79% 97%, 60% 85%,
-      50% 100%, 40% 85%, 21% 97%, 23% 76%, 2% 74%,
-      14% 54%, 0% 38%, 18% 28%, 16% 7%, 37% 16%
-    );
-    animation: spikyPop 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  /* PC·스마트폰 공통 3D 입체 손 스타일 */
+  .hand-top, .hand-bottom {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif !important;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.35)) !important;
+  }
+  .hand-3d-img {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.38));
     user-select: none;
+    pointer-events: none;
   }
-  .spiky-win {
-    background: radial-gradient(circle, #fde047 0%, #f59e0b 65%, #dc2626 100%);
-    color: #7f1d1d;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+  /* 작은 점에서 빵! 하고 커지는 폭발 말풍선 이미지 (win_star / lose_star / draw) */
+  .spiky-img-badge {
+    width: 112px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+    transform-origin: center center;
+    animation: dotToPop 0.42s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+    user-select: none;
+    pointer-events: none;
   }
-  .spiky-lose {
-    background: radial-gradient(circle, #e2e8f0 0%, #94a3b8 70%, #475569 100%);
-    color: #1e293b;
-  }
-  .spiky-draw {
-    background: radial-gradient(circle, #bae6fd 0%, #38bdf8 70%, #0369a1 100%);
-    color: #0c4a6e;
-    font-size: 16px;
-  }
-  @keyframes spikyPop {
-    0% { transform: scale(0.2) rotate(-18deg); opacity: 0; }
-    75% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+  @keyframes dotToPop {
+    0%   { transform: scale(0.04) rotate(-14deg); opacity: 0.2; }
+    65%  { transform: scale(1.18) rotate(4deg); opacity: 1; }
+    85%  { transform: scale(0.95) rotate(-2deg); opacity: 1; }
     100% { transform: scale(1) rotate(0deg); opacity: 1; }
   }
   .char-win-anim { animation: rightHurray 0.36s infinite alternate ease-in-out; }
@@ -269,13 +261,18 @@
           <div id="center-char" class="result-char-stage"></div>
           <div id="my-hand" class="hand-bottom">✊</div>
           <div class="record-badge me">내 전적: <span id="solo-my-rec">0승 0무 0패</span></div>
-          <div class="center-hud"><div id="hud-msg" class="hud-msg">아래 가위·바위·보 중 하나를 선택하세요!</div></div>
+          <div class="center-hud"><div id="hud-msg" class="hud-msg">게임 시작 버튼을 눌러 도전을 시작하세요!</div></div>
+          <!-- AI 연승도전 중앙 게임 시작 오버레이 -->
+          <div id="solo-start-box" style="position:absolute; inset:0; background:rgba(5,46,22,0.72); z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px;">
+            <div style="color:#fef08a; font-size:16px; font-weight:800; text-shadow:0 2px 6px rgba(0,0,0,0.6);">🤖 AI 무제한 연승 도전</div>
+            <button type="button" id="solo-start-btn" onclick="startSoloGame()" style="padding:12px 26px; border:none; border-radius:12px; background:linear-gradient(135deg,#facc15,#f59e0b); color:#0f172a; font-size:16px; font-weight:900; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,0.4);">🎮 게임 시작</button>
+          </div>
         </div>
 
-        <div class="choice-bar">
-          <button type="button" class="hand-btn" onclick="playRound('scissors')"><span class="em">✌️</span><span class="lb">가위</span></button>
-          <button type="button" class="hand-btn" onclick="playRound('rock')"><span class="em">✊</span><span class="lb">바위</span></button>
-          <button type="button" class="hand-btn" onclick="playRound('paper')"><span class="em">🖐️</span><span class="lb">보</span></button>
+        <div class="choice-bar" id="solo-choice-bar">
+          <button type="button" class="hand-btn" disabled onclick="playRound('scissors')"><span class="em">✌️</span><span class="lb">가위</span></button>
+          <button type="button" class="hand-btn" disabled onclick="playRound('rock')"><span class="em">✊</span><span class="lb">바위</span></button>
+          <button type="button" class="hand-btn" disabled onclick="playRound('paper')"><span class="em">🖐️</span><span class="lb">보</span></button>
         </div>
 
         <div class="rank-box">
@@ -742,13 +739,41 @@
       return 'lose';
     }
 
-    // 묵직하고 긴장감 있는 3박자 스윙 + 스네어 드럼 롤 + 음성 싱크 + 뾰족 말풍선(승/패)
+    // PC·스마트폰 공통 3D 입체 손 SVG/렌더링 헬퍼
+    const HANDS_3D_IMG = {
+      rock: 'https://githubusercontent.com',
+      scissors: 'https://githubusercontent.com',
+      paper: 'https://githubusercontent.com'
+    };
+
+    function setHandVisual(el, key, fallbackText) {
+      if (!el) return;
+      const url = HANDS_3D_IMG[key];
+      if (url) {
+        el.innerHTML = `<img src="${url}" alt="${key}" class="hand-3d-img" onerror="this.outerHTML='${fallbackText || '✊'}'">`;
+      } else {
+        el.textContent = fallbackText || '⏰';
+      }
+    }
+
+    // 게임 시작 시 방이름 박스(또는 경기장 상단)가 화면 맨 위에 딱 오도록 자동 스크롤
+    function scrollArenaToTop(arenaEl) {
+      if (!arenaEl) return;
+      const panel = arenaEl.closest('.panel, .card, .game-box, section') || arenaEl.parentElement;
+      const target = (panel && panel.firstElementChild) ? panel.firstElementChild : arenaEl;
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    // 묵직하고 긴장감 있는 3박자 스윙 + 스네어 드럼 롤 + 음성 싱크 + 3종 폭발 말풍선(win_star / lose_star / draw)
     function runThreeBeatSwing(myHandEl, oppHandEl, charEl, arenaEl, hudEl, prefix, myChoice, oppChoice, onFinish) {
       charEl.className = 'result-char-stage'; charEl.innerHTML = '';
       const oldBadge = arenaEl ? arenaEl.querySelector('.spiky-overlay') : null;
       if (oldBadge) oldBadge.innerHTML = '';
 
-      myHandEl.innerText = '✊'; oppHandEl.innerText = '✊';
+      setHandVisual(myHandEl, 'rock', '✊');
+      setHandVisual(oppHandEl, 'rock', '✊');
 
       // 배경 스네어 드럼 롤 시작 (2.75초 뒤 "탕!!" 타격)
       startSuspenseDrumRoll(2.75);
@@ -771,14 +796,14 @@
         if (hudEl) { hudEl.className = 'hud-msg'; hudEl.innerText = `${prefix}바위...`; }
       }, 1650);
 
-      // [3박자] 2200ms 올림 -> 2750ms 강하게 내리꽂힘 + 힘찬 "보!" + 승/패 뾰족 말풍선
+      // [3박자] 2200ms 올림 -> 2750ms 강하게 내리꽂힘 + 힘찬 "보!" + 3종 폭발 말풍선 이미지
       setTimeout(() => {
         myHandEl.className = 'hand-bottom beat-up'; oppHandEl.className = 'hand-top beat-up';
       }, 2200);
       setTimeout(() => speakChantWord('보!', true), 2570);
       setTimeout(() => {
-        myHandEl.innerText = myChoice ? HANDS[myChoice].emoji : '⏰';
-        oppHandEl.innerText = oppChoice ? HANDS[oppChoice].emoji : '⏰';
+        setHandVisual(myHandEl, myChoice, myChoice ? HANDS[myChoice].emoji : '⏰');
+        setHandVisual(oppHandEl, oppChoice, oppChoice ? HANDS[oppChoice].emoji : '⏰');
         myHandEl.className = 'hand-bottom show'; oppHandEl.className = 'hand-top show';
         if (hudEl) { hudEl.className = 'hud-msg'; hudEl.innerText = `${prefix}보!`; }
 
@@ -787,16 +812,16 @@
         if (arenaEl && !badgeBox) {
           badgeBox = document.createElement('div');
           badgeBox.className = 'spiky-overlay';
-          badgeBox.style.cssText = 'position:absolute; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:18px 0; z-index:11;';
+          badgeBox.style.cssText = 'position:absolute; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding:26px 0 26px 22px; z-index:11;';
           arenaEl.appendChild(badgeBox);
         }
         if (badgeBox) {
           if (outcome === 'win') {
-            badgeBox.innerHTML = '<span class="spiky-badge spiky-lose">패</span><span class="spiky-badge spiky-win">승</span>';
+            badgeBox.innerHTML = '<img src="lose_star.webp" class="spiky-img-badge" alt="패"><img src="win_star.webp" class="spiky-img-badge" alt="승">';
           } else if (outcome === 'lose') {
-            badgeBox.innerHTML = '<span class="spiky-badge spiky-win">승</span><span class="spiky-badge spiky-lose">패</span>';
+            badgeBox.innerHTML = '<img src="win_star.webp" class="spiky-img-badge" alt="승"><img src="lose_star.webp" class="spiky-img-badge" alt="패">';
           } else {
-            badgeBox.innerHTML = '<div style="margin:auto;"><span class="spiky-badge spiky-draw">비김</span></div>';
+            badgeBox.innerHTML = '<div style="margin:auto 0 auto 8px;"><img src="draw.webp" class="spiky-img-badge" alt="비김"></div>';
           }
         }
 
@@ -804,7 +829,29 @@
         setTimeout(onFinish, 650);
       }, 2750);
     }
+    
+    function setSoloHandsEnabled(enabled) {
+      document.querySelectorAll('#solo-choice-bar .hand-btn').forEach(btn => {
+        btn.disabled = !enabled;
+      });
+    }
 
+    function startSoloGame() {
+      const startBox = document.getElementById('solo-start-box');
+      if (startBox) startBox.style.display = 'none';
+      const oldBadge = document.getElementById('solo-arena')?.querySelector('.spiky-overlay');
+      if (oldBadge) oldBadge.innerHTML = '';
+      setSoloHandsEnabled(true);
+
+      const hud = document.getElementById('hud-msg');
+      if (hud) { hud.className = 'hud-msg'; hud.innerText = '아래 가위·바위·보 중 하나를 선택하세요!'; }
+
+      // 전적/방이름 영역이 화면 맨 위에 딱 맞춰지도록 부드럽게 자동 스크롤
+      const soloSec = document.getElementById('solo-section');
+      if (soloSec) {
+        setTimeout(() => soloSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+    }
     async function playRound(myChoice) {
       if (isBusy) return;
       isBusy = true;
@@ -958,6 +1005,7 @@
     function startRoomPractice() {
       isRoomPractice = true;
       document.getElementById('pvp-center-box').style.display = 'none';
+      scrollArenaToTop(document.getElementById('pvp-arena'));
       document.getElementById('practice-badge').style.display = 'block';
       document.getElementById('pvp-opp-name').innerText = '🤖 연습용 AI (상대 대기중)';
       document.getElementById('pvp-hud-msg').className = 'hud-msg';
