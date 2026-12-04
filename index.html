@@ -1057,7 +1057,12 @@
     function startRoomPractice() {
       isRoomPractice = true;
       document.getElementById('pvp-center-box').style.display = 'none';
-      scrollArenaToTop(document.getElementById('pvp-arena'));
+      const oldBadge = document.getElementById('pvp-arena')?.querySelector('.spiky-overlay');
+      if (oldBadge) oldBadge.innerHTML = '';
+
+      const pvpTarget = document.getElementById('pvp-battle-box') || document.getElementById('pvp-section');
+      if (pvpTarget) setTimeout(() => pvpTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+
       document.getElementById('practice-badge').style.display = 'block';
       document.getElementById('pvp-opp-name').innerText = '🤖 연습용 AI (상대 대기중)';
       document.getElementById('pvp-hud-msg').className = 'hud-msg';
@@ -1073,6 +1078,8 @@
     async function playRoomPracticeRound(myChoice) {
       if (isBusy || !isRoomPractice) return;
       isBusy = true;
+      setPvpHandsEnabled(false);
+
       const hudMsg = document.getElementById('pvp-hud-msg');
       const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
 
@@ -1084,27 +1091,62 @@
           if (!isRoomPractice) { isBusy = false; return; }
           playerState.play_count += 1;
           const charEl = document.getElementById('pvp-center-char');
+
           if (myChoice === cpuChoice) {
             playerState.draw_count += 1;
-            hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 [연습] 무승부! (${playerState.current_streak}연승 유지)`;
+            hudMsg.className = 'hud-msg draw';
+            hudMsg.innerText = `🤝 [연습] 무승부! (${playerState.current_streak}연승 유지)`;
             playTone(480, 0.18);
-          } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
-            playerState.current_streak += 1; playerState.win_count += 1;
-            if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
-            const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
-            hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 [연습] 승리! AI ${playerState.current_streak}연승 (+${gained}점)`;
-            charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
+          } else if ((myChoice === 'scissors' && cpuChoice === 'paper') ||
+                     (myChoice === 'rock' && cpuChoice === 'scissors') ||
+                     (myChoice === 'paper' && cpuChoice === 'rock')) {
+            playerState.current_streak += 1;
+            playerState.win_count += 1;
+            if (playerState.current_streak > playerState.best_streak) {
+              playerState.best_streak = playerState.current_streak;
+            }
+            const gained = calcWinPoints(playerState.current_streak);
+            playerState.total_score += gained;
+            hudMsg.className = 'hud-msg win';
+            hudMsg.innerText = `🎉 [연습] 승리! AI ${playerState.current_streak}연승 (+${gained}점)`;
+            charEl.innerHTML = getCharSvg('win');
+            charEl.className = 'result-char-stage show char-win-anim';
             triggerVictoryCeremony('pvp-confetti', 'pvp-arena', 'pvp-victory-banner');
             playWinFanfare();
           } else {
-            playerState.current_streak = 0; playerState.loss_count += 1;
-            hudMsg.className = 'hud-msg lose'; hudMsg.innerText = '😭 [연습] 패배! 다시 골라보세요.';
-            charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
+            playerState.current_streak = 0;
+            playerState.loss_count += 1;
+            hudMsg.className = 'hud-msg lose';
+            hudMsg.innerText = '😭 [연습] 패배! 다시 골라보세요.';
+            charEl.innerHTML = getCharSvg('lose');
+            charEl.className = 'result-char-stage show char-lose-anim';
             playLoseSound();
           }
-          updateStatUI(); saveLocalState(); isBusy = false;
-          await saveToServer(); await loadLeaderboards();
-      });
+
+          updateStatUI();
+          saveLocalState();
+          isBusy = false;
+          await saveToServer();
+          await loadLeaderboards();
+
+          // 연습 1판 종료 후 상대가 아직 없으면 다시 [AI와 연습하기] 버튼 표시
+          setTimeout(() => {
+            if (!isRoomPractice) return;
+            isRoomPractice = false;
+            const centerBox = document.getElementById('pvp-center-box');
+            const centerMsg = document.getElementById('pvp-center-msg');
+            const centerBtn = document.getElementById('pvp-center-btn');
+            const pracBtn = document.getElementById('pvp-practice-btn');
+            if (centerBox && pracBtn) {
+              centerBox.style.display = 'block';
+              if (centerMsg) centerMsg.innerHTML = '상대를 기다리는 중<span class="wait-dots"><span>.</span><span>.</span><span>.</span><span>.</span><span>.</span></span>';
+              if (centerBtn) centerBtn.style.display = 'none';
+              pracBtn.style.display = 'block';
+              pracBtn.innerText = '🤖 AI와 계속 연습하기';
+            }
+          }, 1200);
+        }
+      );
     }
 
     function syncPvpState(room) {
@@ -1148,7 +1190,12 @@
             centerMsg.innerHTML = '상대를 기다리는 중<span class="wait-dots"><span>.</span><span>.</span><span>.</span><span>.</span><span>.</span></span>';
             centerBtn.style.display = 'none';
             pracBtn.style.display = 'block';
-            setMarqueeHud(hudMsg, '[초대하기]를 보내거나 [AI와 연습하기]를 눌러 AI 연승에 도전하세요!');
+            if (typeof setMarqueeHud === 'function') {
+              setMarqueeHud(hudMsg, '[초대하기]를 보내거나 [AI와 연습하기]를 눌러 AI 연승에 도전하세요!');
+            } else {
+              hudMsg.className = 'hud-msg';
+              hudMsg.innerText = '[초대하기]를 보내거나 [AI와 연습하기]를 눌러 AI 연승에 도전하세요!';
+            }
           }
           return;
         }
