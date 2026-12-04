@@ -201,6 +201,44 @@
   html[data-boot="room"] #pvp-battle-box,
   html[data-boot="room"] #pvp-center-box,
   html[data-boot="room"] #pvp-practice-btn { display: block !important; }
+
+  /* 전적 배지를 오른쪽 끝으로 이동 (왼쪽 승/패 별풍선과 겹침 방지) */
+  .record-badge {
+    left: auto !important;
+    right: 12px !important;
+  }
+
+  /* PC·스마트폰 공통 3D 입체 손 스타일 (크기 102px로 확대) */
+  .hand-top, .hand-bottom {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif !important;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.35)) !important;
+  }
+  .hand-3d-img {
+    width: 102px;
+    height: 102px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.42));
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* 작은 점에서 빵! 하고 커지는 폭발 말풍선 이미지 (크기 136px로 확대) */
+  .spiky-img-badge {
+    width: 136px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+    transform-origin: center center;
+    animation: dotToPop 0.42s cubic-bezier(0.22, 1.45, 0.36, 1) forwards;
+    user-select: none;
+    pointer-events: none;
+  }
+  @keyframes dotToPop {
+    0%   { transform: scale(0.04) rotate(-14deg); opacity: 0.2; }
+    65%  { transform: scale(1.18) rotate(4deg); opacity: 1; }
+    85%  { transform: scale(0.95) rotate(-2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
 </style>
 <script>
   (function(){
@@ -658,15 +696,16 @@
     function calcWinPoints(s) { return s === 1 ? 10 : s === 2 ? 20 : s === 3 ? 35 : s === 4 ? 50 : 50 + (s - 4) * 25; }
 
     // 서바이벌 방송식 스네어 드럼 롤 + 마지막 큰북/심벌 타격음 합성기
+    // 서바이벌 방송식 스네어 드럼 롤(볼륨 3배 강화 + 묵직한 북울림) + 마지막 큰북/심벌("탕!!")
     function startSuspenseDrumRoll(durationSec = 2.75) {
       if (!soundOn || typeof audioCtx === 'undefined') return null;
       try {
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime;
-        const interval = 0.068;
+        const interval = 0.065;
         const steps = Math.floor(durationSec / interval);
 
-        const bufSize = Math.floor(audioCtx.sampleRate * 0.055);
+        const bufSize = Math.floor(audioCtx.sampleRate * 0.06);
         const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
         const ch = noiseBuf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) ch[i] = Math.random() * 2 - 1;
@@ -674,24 +713,35 @@
         for (let s = 0; s < steps; s++) {
           const t = now + s * interval;
           const progress = s / steps;
-          const gainVal = 0.035 + progress * 0.14;
+          const gainVal = 0.14 + progress * 0.34; // 볼륨 대폭 강화 (0.14 -> 0.48)
 
+          // 1) 스네어 찰진 노이즈 타격
           const src = audioCtx.createBufferSource();
           src.buffer = noiseBuf;
-
           const filter = audioCtx.createBiquadFilter();
           filter.type = 'bandpass';
-          filter.frequency.value = 950 + progress * 450;
-          filter.Q.value = 1.4;
-
+          filter.frequency.value = 1100 + progress * 550;
+          filter.Q.value = 1.1;
           const g = audioCtx.createGain();
           g.gain.setValueAtTime(gainVal, t);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
           src.connect(filter);
           filter.connect(g);
           g.connect(audioCtx.destination);
           src.start(t);
+
+          // 2) 스마트폰 스피커에서도 묵직하게 들리는 스네어 북통(Body) 저음 보강
+          const drumOsc = audioCtx.createOscillator();
+          const drumGain = audioCtx.createGain();
+          drumOsc.type = 'triangle';
+          drumOsc.frequency.setValueAtTime(195 + progress * 35, t);
+          drumOsc.frequency.exponentialRampToValueAtTime(110, t + 0.05);
+          drumGain.gain.setValueAtTime(gainVal * 0.65, t);
+          drumGain.gain.exponentialRampToValueAtTime(0.001, t + 0.052);
+          drumOsc.connect(drumGain);
+          drumGain.connect(audioCtx.destination);
+          drumOsc.start(t);
+          drumOsc.stop(t + 0.055);
         }
 
         // 마지막 "보!" 순간 웅장한 큰북(Kick) + 심벌 크래시("탕!!")
@@ -699,16 +749,16 @@
         const kickOsc = audioCtx.createOscillator();
         const kickGain = audioCtx.createGain();
         kickOsc.type = 'sine';
-        kickOsc.frequency.setValueAtTime(150, hitTime);
-        kickOsc.frequency.exponentialRampToValueAtTime(42, hitTime + 0.35);
-        kickGain.gain.setValueAtTime(0.42, hitTime);
-        kickGain.gain.exponentialRampToValueAtTime(0.001, hitTime + 0.38);
+        kickOsc.frequency.setValueAtTime(165, hitTime);
+        kickOsc.frequency.exponentialRampToValueAtTime(40, hitTime + 0.4);
+        kickGain.gain.setValueAtTime(0.85, hitTime);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, hitTime + 0.42);
         kickOsc.connect(kickGain);
         kickGain.connect(audioCtx.destination);
         kickOsc.start(hitTime);
-        kickOsc.stop(hitTime + 0.4);
+        kickOsc.stop(hitTime + 0.45);
 
-        const crashLen = Math.floor(audioCtx.sampleRate * 0.55);
+        const crashLen = Math.floor(audioCtx.sampleRate * 0.65);
         const crashBuf = audioCtx.createBuffer(1, crashLen, audioCtx.sampleRate);
         const cData = crashBuf.getChannelData(0);
         for (let i = 0; i < crashLen; i++) cData[i] = Math.random() * 2 - 1;
@@ -716,10 +766,10 @@
         crashSrc.buffer = crashBuf;
         const hp = audioCtx.createBiquadFilter();
         hp.type = 'highpass';
-        hp.frequency.value = 2400;
+        hp.frequency.value = 2100;
         const cGain = audioCtx.createGain();
-        cGain.gain.setValueAtTime(0.24, hitTime);
-        cGain.gain.exponentialRampToValueAtTime(0.001, hitTime + 0.52);
+        cGain.gain.setValueAtTime(0.55, hitTime);
+        cGain.gain.exponentialRampToValueAtTime(0.001, hitTime + 0.62);
         crashSrc.connect(hp);
         hp.connect(cGain);
         cGain.connect(audioCtx.destination);
@@ -739,7 +789,7 @@
       return 'lose';
     }
 
-    // PC·스마트폰 공통 3D 입체 손 SVG/렌더링 헬퍼
+    // PC·스마트폰 공통 3D 입체 손 렌더링 헬퍼
     const HANDS_3D_IMG = {
       rock: 'https://githubusercontent.com',
       scissors: 'https://githubusercontent.com',
@@ -756,17 +806,7 @@
       }
     }
 
-    // 게임 시작 시 방이름 박스(또는 경기장 상단)가 화면 맨 위에 딱 오도록 자동 스크롤
-    function scrollArenaToTop(arenaEl) {
-      if (!arenaEl) return;
-      const panel = arenaEl.closest('.panel, .card, .game-box, section') || arenaEl.parentElement;
-      const target = (panel && panel.firstElementChild) ? panel.firstElementChild : arenaEl;
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    }
-
-    // 묵직하고 긴장감 있는 3박자 스윙 + 스네어 드럼 롤 + 음성 싱크 + 3종 폭발 말풍선(win_star / lose_star / draw)
+    // 묵직하고 긴장감 있는 3박자 스윙 + 강화된 스네어 드럼 롤 + 음성 싱크 + 확대된 3종 폭발 말풍선
     function runThreeBeatSwing(myHandEl, oppHandEl, charEl, arenaEl, hudEl, prefix, myChoice, oppChoice, onFinish) {
       charEl.className = 'result-char-stage'; charEl.innerHTML = '';
       const oldBadge = arenaEl ? arenaEl.querySelector('.spiky-overlay') : null;
@@ -812,7 +852,7 @@
         if (arenaEl && !badgeBox) {
           badgeBox = document.createElement('div');
           badgeBox.className = 'spiky-overlay';
-          badgeBox.style.cssText = 'position:absolute; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding:26px 0 26px 22px; z-index:11;';
+          badgeBox.style.cssText = 'position:absolute; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; padding:32px 0 38px 14px; z-index:11;';
           arenaEl.appendChild(badgeBox);
         }
         if (badgeBox) {
@@ -821,7 +861,7 @@
           } else if (outcome === 'lose') {
             badgeBox.innerHTML = '<img src="win_star.webp" class="spiky-img-badge" alt="승"><img src="lose_star.webp" class="spiky-img-badge" alt="패">';
           } else {
-            badgeBox.innerHTML = '<div style="margin:auto 0 auto 8px;"><img src="draw.webp" class="spiky-img-badge" alt="비김"></div>';
+            badgeBox.innerHTML = '<div style="margin:auto 0 auto 4px;"><img src="draw.webp" class="spiky-img-badge" alt="비김"></div>';
           }
         }
 
@@ -829,7 +869,7 @@
         setTimeout(onFinish, 650);
       }, 2750);
     }
-    
+
     function setSoloHandsEnabled(enabled) {
       document.querySelectorAll('#solo-choice-bar .hand-btn').forEach(btn => {
         btn.disabled = !enabled;
@@ -846,48 +886,13 @@
       const hud = document.getElementById('hud-msg');
       if (hud) { hud.className = 'hud-msg'; hud.innerText = '아래 가위·바위·보 중 하나를 선택하세요!'; }
 
-      // 전적/방이름 영역이 화면 맨 위에 딱 맞춰지도록 부드럽게 자동 스크롤
-      const soloSec = document.getElementById('solo-section');
-      if (soloSec) {
-        setTimeout(() => soloSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      // 도전자 닉네임 박스 하단까지만 가려지고 [AI 연승 도전 / 초청 승부] 탭 버튼부터 화면 맨 위에 보이도록 이동
+      const modeTabs = document.getElementById('mode-tabs');
+      if (modeTabs) {
+        setTimeout(() => modeTabs.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       }
     }
-    async function playRound(myChoice) {
-      if (isBusy) return;
-      isBusy = true;
-      const hudMsg = document.getElementById('hud-msg');
-      const cpuChoice = HAND_KEYS[Math.floor(Math.random() * 3)];
 
-      runThreeBeatSwing(
-        document.getElementById('my-hand'), document.getElementById('opp-hand'),
-        document.getElementById('center-char'), document.getElementById('solo-arena'),
-        hudMsg, '', myChoice, cpuChoice,
-        async () => {
-          playerState.play_count += 1;
-          const charEl = document.getElementById('center-char');
-          if (myChoice === cpuChoice) {
-            playerState.draw_count += 1;
-            hudMsg.className = 'hud-msg draw'; hudMsg.innerText = `🤝 비겼습니다! (${playerState.current_streak}연승 유지)`;
-            playTone(480, 0.18);
-          } else if ((myChoice === 'scissors' && cpuChoice === 'paper') || (myChoice === 'rock' && cpuChoice === 'scissors') || (myChoice === 'paper' && cpuChoice === 'rock')) {
-            playerState.current_streak += 1; playerState.win_count += 1;
-            if (playerState.current_streak > playerState.best_streak) playerState.best_streak = playerState.current_streak;
-            const gained = calcWinPoints(playerState.current_streak); playerState.total_score += gained;
-            hudMsg.className = 'hud-msg win'; hudMsg.innerText = `🎉 승리! ${playerState.current_streak}연승 달성 (+${gained}점)`;
-            charEl.innerHTML = getCharSvg('win'); charEl.className = 'result-char-stage show char-win-anim';
-            triggerVictoryCeremony('confetti-canvas', 'solo-arena', 'solo-victory-banner');
-            playWinFanfare();
-          } else {
-            const prev = playerState.current_streak; playerState.current_streak = 0; playerState.loss_count += 1;
-            hudMsg.className = 'hud-msg lose'; hudMsg.innerText = prev > 0 ? `😭 패배! ${prev}연승에서 마감` : '😭 졌습니다! 다시 도전하세요!';
-            charEl.innerHTML = getCharSvg('lose'); charEl.className = 'result-char-stage show char-lose-anim';
-            playLoseSound();
-          }
-          updateStatUI(); saveLocalState(); isBusy = false;
-          await saveToServer(); await loadLeaderboards();
-        }
-      );
-    }
     function generateUniqueRoomTitle() {
       const prefixes = ['피튀기는', '자존심 건', '주먹만 믿는', '연승 파괴자', '전설의', '무자비한', '초고수 전용', '손모가지 건', '짜릿한', '한방 역전', '불꽃 튀는', '진검승부'];
       const suffixes = ['1:1 단판 승부!', '가위바위보 혈투장', '맞대결 덤벼라!', '챔피언 결정전', '최후의 결투장', '스피드 한판승!', '승부사 집합소', '끝장 대결방', '쫄지 말고 입장!', '가위바위보 정면승부', '자존심 대격돌!', '왕좌 쟁탈전'];
@@ -1052,8 +1057,16 @@
           }
           updateStatUI(); saveLocalState(); isBusy = false;
           await saveToServer(); await loadLeaderboards();
-        }
-      );
+      setSoloHandsEnabled(false);
+        setTimeout(() => {
+          const startBox = document.getElementById('solo-start-box');
+          const startBtn = document.getElementById('solo-start-btn');
+          if (startBox && startBtn) {
+            startBtn.innerText = '🔄 다시 하기';
+            startBox.style.display = 'flex';
+          }
+        }, 1200);
+      });
     }
 
     function syncPvpState(room) {
@@ -1133,12 +1146,42 @@
       await sb.from('rps_rooms').update(field).eq('room_code', pvpRoomCode);
     }
 
+    // 5초 선택 카운트다운용 긴장감 있는 시계 초침(틱-톡) 소리
+    function playTickSound(secLeft) {
+      if (!soundOn || typeof audioCtx === 'undefined') return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        // 홀수초(5,3,1)는 높은 틱, 짝수초(4,2)는 낮은 톡 + 2초 이하는 강조음
+        const freq = secLeft <= 2 ? 1280 : (secLeft % 2 === 1 ? 1050 : 840);
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.65, now + 0.06);
+        gain.gain.setValueAtTime(secLeft <= 2 ? 0.32 : 0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      } catch (e) {}
+    }
+
     function startPvpCountdown() {
       clearInterval(pvpTimer);
       document.getElementById('pvp-center-box').style.display = 'none';
+
+      // 초청승부방 게임 시작 시 방이름 영역(#pvp-battle-box)이 화면 맨 위에 딱 오도록 자동 스크롤
+      const pvpTarget = document.getElementById('pvp-battle-box') || document.getElementById('pvp-section');
+      if (pvpTarget) {
+        setTimeout(() => pvpTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+
       const myHand = document.getElementById('pvp-my-hand'), oppHand = document.getElementById('pvp-opp-hand');
       myHand.className = 'hand-bottom beat-up'; oppHand.className = 'hand-top beat-up';
-      myHand.innerText = '✊'; oppHand.innerText = '✊';
+      setHandVisual(myHand, 'rock', '✊');
+      setHandVisual(oppHand, 'rock', '✊');
       const charEl = document.getElementById('pvp-center-char');
       charEl.className = 'result-char-stage'; charEl.innerHTML = '';
       const oldBadge = document.getElementById('pvp-arena')?.querySelector('.spiky-overlay');
@@ -1150,10 +1193,12 @@
       timerEl.style.display = 'block';
 
       let sec = 5; timerEl.innerText = sec;
+      playTickSound(sec);
       pvpTimer = setInterval(async () => {
         sec -= 1;
         if (sec > 0) {
           timerEl.innerText = sec;
+          playTickSound(sec);
         } else {
           clearInterval(pvpTimer); timerEl.style.display = 'none';
           setPvpHandsEnabled(false);
